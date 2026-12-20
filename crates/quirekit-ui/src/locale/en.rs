@@ -1,0 +1,322 @@
+//! English.
+use super::{
+    Locale,
+    text::{
+        Attachment, ChoicePicker, Color, Comment, Common, Date, Diff, Display, Emoji, Files, Form,
+        Grid, Hierarchy, Image, Page, Review, Selection, Table, Toolbar, Value,
+    },
+};
+use jiff::civil::Weekday;
+
+pub(super) static ENGLISH: Locale = Locale {
+    code: "en",
+    comma: ", ",
+    separator: ", ",
+    colon: ": ",
+    name: |named| named.english,
+    common: Common {
+        cancel: "Cancel",
+        confirm: "Confirm",
+        close: "Close",
+        done: "Done",
+        retry: "Retry",
+        reload: "Reload",
+        edit: "Edit",
+        delete: "Delete",
+        more: "More",
+        start: "Start",
+        end: "End",
+        placeholder: "Select",
+        loading: "Loading…",
+        updating: "Updating…",
+        submitting: "Submitting…",
+        working: "Working…",
+        failed: "Couldn't complete the action. Try again.",
+        no_actions: "No actions available",
+        no_matches: "No matches",
+        clear: |label| format!("Clear {label}"),
+        remove: |label| format!("Remove {label}"),
+        and_more: |first, all| format!("{first} and {} more", all.saturating_sub(1)),
+        more_options: |label| format!("More options for {label}"),
+    },
+    attachment: Attachment {
+        label: "Attachments",
+        open: "Open",
+        download: "Download",
+        remove: "Remove",
+        uploading: "Uploading",
+        failed: "Upload failed",
+        unavailable: "Attachment unavailable",
+        no_thumbnail: "Thumbnail failed to load",
+        earlier: "Show earlier attachments",
+        later: "Show later attachments",
+    },
+    files: Files {
+        types: |names| format!("supports {names}"),
+        size: |most| format!("up to {most} each"),
+        count: |most| format!("up to {}", counted(most, "file", "files")),
+        too_many: |most| format!("You can add up to {}", counted(most, "file", "files")),
+        only_one: "Only one file can be chosen at a time",
+        unreadable: "This file can't be read",
+        unavailable: "Files can't be chosen in a browser",
+        folder: "Folders can't be added",
+        wrong_type: |names| format!("Unsupported file type. Use {names}."),
+        too_large: |most| format!("File is larger than {most}"),
+    },
+    choice: ChoicePicker {
+        search: "Search options",
+        loading: "Loading options…",
+        empty: "No matching options",
+        unknown: "Some selected values have no matching option and are kept as is.",
+        selected: |count| format!("{count} selected"),
+        preset: "Preset selected",
+        no_preset: "No preset selected",
+    },
+    color: Color {
+        label: "Choose color",
+        current: "Current color",
+        recent: "Recent colors",
+        presets: "Preset colors",
+        none: "No color",
+        automatic: "Automatic",
+        more: "More colors",
+        editor: "Custom color",
+        back: "Back to colors",
+        apply: "Apply",
+        format: "Format",
+        format_label: "Color input format",
+        value: "Value",
+        hex: "HEX color value",
+        eyedropper: "Pick from screen",
+        area: "Saturation and brightness",
+        hue: "Hue",
+        opacity: "Opacity",
+        area_value: |saturation, brightness| {
+            format!("Saturation {saturation}%, brightness {brightness}%")
+        },
+    },
+    comment: Comment {
+        label: "Comment",
+        by: |author| format!("Comment by {author}"),
+        reply: "Reply",
+        save: "Save",
+        edited: "Edited",
+        more: "More actions",
+        resolve: "Resolve",
+        reopen: "Reopen",
+        resolved: "Resolved",
+        previous: "Previous comment",
+        next: "Next comment",
+        position: |at, of| format!("Comment {at} of {of}"),
+        replies: |count| counted(count, "reply", "replies"),
+        point: "Comment on a position",
+        deleted: "Original text was deleted",
+        unavailable: "Original text can't be found",
+        send_command: "⌘ + Enter to send",
+        send_control: "Ctrl + Enter to send",
+        mention: "Mention someone",
+        finding: "Searching…",
+        not_found: "Could not find people. Type or click in the field to retry.",
+        nobody: "No matching people",
+    },
+    review: Review {
+        label: "Comments & revisions",
+        count: |count| counted(count, "comment or revision", "comments and revisions"),
+        previous: "Previous revision",
+        next: "Next revision",
+        accept: "Accept",
+        reject: "Reject",
+        expand: "Show full change",
+        collapse: "Collapse change",
+        separate: "Handle separately",
+    },
+    diff: Diff {
+        diff: "Diff",
+        source: "Source",
+        view: "View",
+        broken: "Not a valid unified diff, showing source",
+        copy: "Copy diff",
+        before: |count| format!("Show {} above", counted(count, "line", "lines")),
+        after: |count| format!("Show {} below", counted(count, "line", "lines")),
+        added: "Added",
+        removed: "Removed",
+        unchanged: "Unchanged",
+    },
+    table: Table {
+        empty: "No data",
+        ascending: "ascending",
+        descending: "descending",
+        unsorted: "not sorted",
+    },
+    date: Date {
+        calendar: "Calendar",
+        previous: "Previous",
+        next: "Next",
+        week_start: Weekday::Sunday,
+        weekdays: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+        year: |year| format!("{year}"),
+        year_month: |year, month| format!("{} {year}", month_name(month)),
+        month: |month| month_name(month)[..3].to_owned(),
+        day: |month, day| format!("{} {day}", month_name(month)),
+        units: ["Hour", "Minute", "Second"],
+        hour: |at| format!("{at:02} {}", plural(at, "hour", "hours")),
+        minute: |at| format!("{at:02} {}", plural(at, "minute", "minutes")),
+        second: |at| format!("{at:02} {}", plural(at, "second", "seconds")),
+        date: "YYYY-MM-DD",
+        time: "hh:mm",
+        exact_time: "hh:mm:ss",
+        now: "Now",
+        side: "Start or end",
+        incomplete_range: "Choose both complete date-times before confirming.",
+        incomplete_times: "Choose both complete times before confirming.",
+        incomplete_date: "Choose a date and time",
+        incomplete_time: "Select a complete time",
+        refused: "This date is unavailable",
+        reversed: "End must not be before start",
+    },
+    display: Display {
+        online: "Online",
+        away: "Away",
+        busy: "Busy",
+        offline: "Offline",
+        failed: "Failed",
+        completed: "Completed",
+        active: "In progress",
+        waiting: "Not started",
+        dismiss: "Dismiss alert",
+        path: "Breadcrumb",
+        current_page: "current page",
+        mixed: "Selected objects have different values",
+    },
+    emoji: Emoji {
+        label: "Emoji",
+        search: "Search emoji",
+        results: "Search results",
+        empty: "No matching emoji",
+        common: "Common",
+        recent: "Recently used",
+    },
+    form: Form {
+        required: |label| format!("Enter {label}"),
+        unchecked: "Validation failed. Try again.",
+        failed: "Submission failed. Try again.",
+        show_password: "Show password",
+        hide_password: "Hide password",
+    },
+    hierarchy: Hierarchy {
+        search: "Search",
+        back: |branch| format!("Back from {branch}"),
+    },
+    grid: Grid {
+        size: |rows, columns| {
+            format!(
+                "{} × {}",
+                counted(rows, "row", "rows"),
+                counted(columns, "column", "columns")
+            )
+        },
+        spoken_size: |rows, columns| {
+            format!(
+                "{}, {}",
+                counted(rows, "row", "rows"),
+                counted(columns, "column", "columns")
+            )
+        },
+        custom: "Custom size…",
+        rows: "Rows",
+        columns: "Columns",
+        back: "Back to grid",
+        insert: "Insert",
+    },
+    page: Page {
+        label: "Pagination",
+        previous: "Previous page",
+        next: "Next page",
+        number: |page| format!("Page {page}"),
+    },
+    selection: Selection {
+        caret: "Move cursor",
+        start: "Adjust selection start",
+        end: "Adjust selection end",
+    },
+    toolbar: Toolbar {
+        back: "Scroll back",
+        forward: "Scroll forward",
+        keyboard: "Keyboard",
+        hide_keyboard: "Hide keyboard",
+    },
+    value: Value {
+        increase: "Increase",
+        decrease: "Decrease",
+        step_up: |value| format!("Increase, now {value}"),
+        step_down: |value| format!("Decrease, now {value}"),
+        range_start: |label| format!("{label} start"),
+        range_end: |label| format!("{label} end"),
+        rating: |value, count| format!("{value} of {}", counted(count, "star", "stars")),
+        copied: "Copied",
+        not_set: "Not set",
+        edit: |label| format!("Edit {}", within(label)),
+        click_to_edit: "click to edit",
+    },
+    image: Image {
+        open: "Preview image",
+        open_named: |name| format!("Preview image: {name}"),
+        hint: "Preview",
+        loading: "Loading image",
+        failed: "Image failed to load",
+        reload_thumbnail: |name| format!("Reload thumbnail {name}"),
+        preview: "Image preview",
+        close: "Close preview",
+        previous: "Previous image",
+        next: "Next image",
+        toolbar: "Image tools",
+        zoom_out: "Zoom out",
+        zoom_in: "Zoom in",
+        fit: "Fit to window",
+        rotate_left: "Rotate left",
+        rotate_right: "Rotate right",
+        download: "Download image",
+        list: "Image list",
+        view: |at, name| format!("View image {at}: {name}"),
+        empty: "No images to preview",
+        opening: "Loading image…",
+    },
+};
+
+const MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
+
+fn month_name(month: i8) -> &'static str {
+    MONTHS[usize::from(month.unsigned_abs()).clamp(1, 12) - 1]
+}
+
+fn plural(count: usize, one: &'static str, many: &'static str) -> &'static str {
+    if count == 1 { one } else { many }
+}
+
+fn counted(count: usize, one: &'static str, many: &'static str) -> String {
+    format!("{count} {}", plural(count, one, many))
+}
+
+/// A label inside a sentence. Abbreviations keep their capitals.
+fn within(label: &str) -> String {
+    let mut letters = label.chars();
+    match (letters.next(), letters.next()) {
+        (Some(first), Some(next)) if first.is_uppercase() && next.is_lowercase() => {
+            first.to_lowercase().chain(label.chars().skip(1)).collect()
+        }
+        _ => label.to_owned(),
+    }
+}

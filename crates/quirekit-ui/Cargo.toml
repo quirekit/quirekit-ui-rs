@@ -1,0 +1,27 @@
+[package]
+name = "quirekit-ui"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT"
+authors = ["Wang Yishuai (王一帅)"]
+description = "Native controls for editors and document tools, built on GPUI Kit"
+keywords = ["gpui", "ui", "gui", "editor", "components"]
+categories = ["gui"]
+
+[dependencies]
+futures-channel = "0.3"
+gpui-kit.workspace = true
+# Turns previewed pictures.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+jiff = "1"
+serde_json = "1"
+# The clock of the standard library, or of the browser.
+web-time = "1"
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6.2"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSAccessibility", "NSColor", "NSColorSampler", "NSColorSpace", "NSWorkspace", "block2"] }

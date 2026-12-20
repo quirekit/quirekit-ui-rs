@@ -1,0 +1,417 @@
+//! The display pages.
+use super::Words;
+
+pub(super) const WORDS: Words = &[
+    ("徽标", "Badge"),
+    ("显示数量或简短状态。", "Shows a number or a short status."),
+    (
+        "标记关键词，可以带图标，也可以移除。",
+        "Marks a keyword, with an icon or a remove button if needed.",
+    ),
+    ("按键", "Keys"),
+    ("用键帽表示快捷键。", "Shows a shortcut as keycaps."),
+    ("头像", "Avatar"),
+    (
+        "显示成员头像、在线状态和成员组。",
+        "Shows people, whether they are online, and groups of them.",
+    ),
+    (
+        "把属于同一主题的内容放在一起。",
+        "Keeps content about one subject together.",
+    ),
+    ("统计数值", "Statistic"),
+    (
+        "突出一个数字，并说明它的变化。",
+        "Highlights a number and says how it changed.",
+    ),
+    ("描述列表", "Description list"),
+    (
+        "成对展示名称和内容，适合文件属性。",
+        "Shows names and values in pairs. Good for the properties of a file.",
+    ),
+    ("时间线", "Timeline"),
+    (
+        "按先后顺序展示发生过的事。",
+        "Shows what happened, in order.",
+    ),
+    ("轮播", "Carousel"),
+    (
+        "在同一位置逐页查看内容。",
+        "Shows content page by page in one place.",
+    ),
+    ("草稿", "Draft"),
+    ("审阅中", "In review"),
+    ("有更新", "Updated"),
+    ("已发布", "Published"),
+    ("即将到期", "Expiring soon"),
+    ("已拒绝", "Rejected"),
+    (
+        "用于未读数量和文档状态。需要点击或移除时使用标签。",
+        "For unread counts and the status of documents. Use a tag when it can be clicked or removed.",
+    ),
+    (
+        "徽标不响应点击，指针保持不变。",
+        "A badge takes no clicks and does not change the pointer.",
+    ),
+    (
+        "桌面高 18，小尺寸 16，大尺寸 20。字号 12。",
+        "18 high on the desktop, 16 when small, 20 when large. Text 12.",
+    ),
+    (
+        "状态文字，尽量不超过四个字。",
+        "The status. Keep it to one or two words.",
+    ),
+    (
+        "数量超过上限时显示为“99+”的形式。",
+        "A number above the limit is shown like “99+”.",
+    ),
+    (
+        "在文字前显示圆点，适合与列表混排。",
+        "Shows a dot before the text, for use in lists.",
+    ),
+    ("状态颜色", "Status colors"),
+    (
+        "三行依次是浅底、描边和实底。一处界面只用一种，重要状态才用实底。",
+        "The rows are soft, outlined and solid. Use one kind per screen, and solid only for what matters most.",
+    ),
+    ("数量与圆点", "Numbers and dots"),
+    (
+        "数量超过上限时显示加号。圆点与文字一起出现，不单靠颜色表达状态。",
+        "A number above the limit gets a plus sign. Dots come with text, so the status does not depend on color alone.",
+    ),
+    ("在线", "Online"),
+    ("同步中", "Syncing"),
+    (
+        "用于文档分类和筛选条件。只显示状态时使用徽标。",
+        "For document categories and filters. Use a badge to only show a status.",
+    ),
+    (
+        "标签本身不响应点击。移除按钮显示手形，悬停时加深。",
+        "The tag itself takes no clicks. The remove button shows a hand and darkens on hover.",
+    ),
+    (
+        "聚焦移除按钮。没有移除按钮的标签不接收焦点。",
+        "Focuses the remove button. Tags without one take no focus.",
+    ),
+    ("移除当前标签。", "Removes the tag."),
+    (
+        "高度比同尺寸控件小 4，默认 24。文字过长时截断。",
+        "4 less than a control of the same size, 24 by default. Long text is cut off.",
+    ),
+    ("圆角 5", "Radius 5"),
+    ("改为两端全圆。", "Rounds both ends fully."),
+    (
+        "显示移除按钮，由宿主从列表中删除。",
+        "Shows a remove button. The host deletes it from the list.",
+    ),
+    ("园林", "Gardens"),
+    ("清晨", "Early morning"),
+    ("散步", "Walking"),
+    ("移除标签", "Removing tags"),
+    (
+        "点击叉号移除标签，重置后恢复。",
+        "Click the cross to remove a tag, and reset to restore them.",
+    ),
+    ("颜色、图标与圆角", "Colors, icons and corners"),
+    (
+        "颜色用来区分类别。同一组标签保持相同的圆角和填充方式。",
+        "Colors tell categories apart. Keep the same corners and fill within a set of tags.",
+    ),
+    ("摄影", "Photography"),
+    ("两日", "Two days"),
+    (
+        "用于帮助说明和命令列表。按钮的快捷键写进悬停提示。",
+        "For help texts and lists of commands. Put the shortcut of a button in its tooltip.",
+    ),
+    (
+        "键帽不响应点击，指针保持不变。",
+        "Keycaps take no clicks and do not change the pointer.",
+    ),
+    (
+        "键帽高 21，大尺寸 25。底部较深的一线表示厚度。",
+        "Keycaps are 21 high, or 25 when large. The darker line at the bottom shows their thickness.",
+    ),
+    (
+        "每个按键一项，按按下的顺序排列。",
+        "One entry per key, in the order they are pressed.",
+    ),
+    ("搜索", "Search"),
+    ("粘贴为纯文本", "Paste as plain text"),
+    ("插入换行", "Insert a line break"),
+    ("快捷键列表", "List of shortcuts"),
+    (
+        "说明在左，按键在右，方便对照。",
+        "Descriptions on the left and keys on the right, easy to compare.",
+    ),
+    ("不同尺寸", "Different sizes"),
+    (
+        "键帽跟随当前控件尺寸，可以直接放进说明文字。",
+        "Keycaps follow the size of the controls, and fit within a sentence.",
+    ),
+    (
+        "用于评论、协作者和成员列表。没有照片时，中文显示姓名的末两个字，英文显示前两个词的首字母。",
+        "For comments, collaborators and lists of people. Without a photo, Chinese names show their last two characters and English names the initials of the first two words.",
+    ),
+    (
+        "头像本身不响应点击。需要操作时放进按钮，详细资料可用悬停卡片。",
+        "The avatar itself takes no clicks. Put it in a button for an action, or use a hover card for details.",
+    ),
+    (
+        "默认 32，可用 .side 设置任意边长。在线标记约为边长的三成。",
+        "32 by default, or any side with .side. The online mark is about a third of the side.",
+    ),
+    (
+        "用于读屏和缩写。同一姓名的底色始终相同。",
+        "Read by screen readers and used for the initials. The same name always has the same background.",
+    ),
+    (
+        "显示照片，裁切后填满头像。",
+        "Shows a photo, cropped to fill the avatar.",
+    ),
+    ("在线、离开、忙碌或离线。", "Online, away, busy or offline."),
+    ("头像边长。", "Side of the avatar."),
+    ("圆形", "Round"),
+    (
+        "改为圆角方形，适合团队和空间。",
+        "Makes it a rounded square, for teams and spaces.",
+    ),
+    (
+        "成员组最多显示的人数，其余合并为数字。",
+        "The most people to show in a group. The rest become a number.",
+    ),
+    ("在线状态", "Online status"),
+    (
+        "圆点表示在线、离开、忙碌与离线，读屏软件会一起读出。",
+        "The dot means online, away, busy or offline, and screen readers announce it.",
+    ),
+    ("设计组", "Design team"),
+    ("成员组", "A group of people"),
+    (
+        "超过上限的成员合并为一个数字。",
+        "People beyond the limit become a number.",
+    ),
+    (
+        "用于并列的条目和设置分组。页面上只有一块内容时不需要卡片。",
+        "For entries side by side and groups of settings. A page with a single piece of content needs no card.",
+    ),
+    (
+        "绑定点击后，整张卡片是一个按钮，悬停时略微加深。卡片内不再放其他按钮。",
+        "With a click handler the whole card is a button and darkens a little on hover. Do not put other buttons inside.",
+    ),
+    (
+        "内边距 16，圆角 10，标题字号 15。底栏高度随按钮变化。",
+        "Padding 16, radius 10, title 15. The height of the footer follows its buttons.",
+    ),
+    ("卡片标题。", "Title of the card."),
+    ("标题下方的说明。", "Description below the title."),
+    (
+        "描边 Outline，浅底 Soft，或浮起 Raised。",
+        "Outline, Soft or Raised.",
+    ),
+    ("放在标题右侧的操作。", "Action to the right of the title."),
+    ("放在底栏的按钮。", "Buttons in the footer."),
+    ("有内边距", "Padded"),
+    (
+        "内容贴到边缘，适合图片和表格。",
+        "Content reaches the edges, for pictures and tables.",
+    ),
+    ("显示选中底色。", "Shows the selected background."),
+    ("让整张卡片可以点击。", "Makes the whole card clickable."),
+    ("3 篇文档等待上传", "3 documents waiting to be uploaded"),
+    ("已全部上传", "All uploaded"),
+    ("一小时后再提醒", "Reminding you in an hour"),
+    (
+        "已暂停，3 篇文档等待上传",
+        "Paused, with 3 documents waiting",
+    ),
+    ("适合表格和演示", "For tables and slides"),
+    ("适合正文和打印", "For text and printing"),
+    ("标题、操作与底栏", "Title, action and footer"),
+    (
+        "常用操作放在标题右侧，确认类操作放在底栏。",
+        "Put frequent actions to the right of the title, and confirmations in the footer.",
+    ),
+    ("云端同步", "Cloud sync"),
+    ("暂停同步", "Pause syncing"),
+    (
+        "连接网络后自动继续，也可以现在上传。",
+        "Continues once you are online. You can also upload now.",
+    ),
+    ("稍后", "Later"),
+    ("立即上传", "Upload now"),
+    ("选择卡片", "Choosing a card"),
+    (
+        "整张卡片可以点击。选中状态由宿主保存。",
+        "The whole card can be clicked. The host keeps which one is selected.",
+    ),
+    ("三种层次", "Three levels"),
+    (
+        "描边用于一般内容，浅底用于次级分组，浮起用于需要突出的内容。",
+        "Outlined for ordinary content, soft for secondary groups, raised for what should stand out.",
+    ),
+    ("描边", "Outlined"),
+    ("浅底", "Soft"),
+    ("浮起", "Raised"),
+    (
+        "用于概览页。数字由宿主格式化，包括千分位和小数。",
+        "For overview pages. The host formats the number, including separators and decimals.",
+    ),
+    (
+        "数值不响应点击，指针保持不变。",
+        "The number takes no clicks and does not change the pointer.",
+    ),
+    (
+        "数字字号 26，小尺寸 20，大尺寸 34。",
+        "The number is 26, or 20 when small and 34 when large.",
+    ),
+    ("数值的名称。", "Name of the value."),
+    ("已经格式化的数字。", "The formatted number."),
+    ("跟在数字后的单位。", "Unit after the number."),
+    (
+        "变化百分比。第二项表示上升是否为好消息。",
+        "Change in percent. The second value says whether a rise is good news.",
+    ),
+    (
+        "变化的比较对象，例如“较上周”。",
+        "What the change is compared with, such as “vs last week”.",
+    ),
+    (
+        "用占位图形代替数字，保持高度不变。",
+        "Shows a placeholder instead of the number, at the same height.",
+    ),
+    ("变化趋势", "Trends"),
+    (
+        "箭头表示升降，颜色表示好坏。处理时长上升显示为红色。",
+        "Arrows show up or down, colors show good or bad. A longer handling time is red.",
+    ),
+    ("本周新增文档", "New documents this week"),
+    ("篇", "docs"),
+    ("较上周", "vs last week"),
+    ("平均处理时长", "Average handling time"),
+    ("分钟", "min"),
+    ("加载状态", "Loading state"),
+    (
+        "占位图形与数字同高，加载完成时页面不会跳动。",
+        "The placeholder is as high as the number, so the page does not jump when it arrives.",
+    ),
+    ("存储空间", "Storage"),
+    ("正在加载", "Loading"),
+    (
+        "用于查看一条记录的多项属性。多条记录对比时使用表格。",
+        "For the properties of one record. Use a table to compare several.",
+    ),
+    (
+        "内容不响应点击，指针保持不变。",
+        "The content takes no clicks and does not change the pointer.",
+    ),
+    (
+        "名称宽 80，行高 20，行距 8。",
+        "Names are 80 wide, lines 20 high and 8 apart.",
+    ),
+    (
+        "名称和内容。内容为空时显示短横线。",
+        "Names and values. An empty value shows a dash.",
+    ),
+    (
+        "列数。窄窗口应改为一列。",
+        "Number of columns. Use one in narrow windows.",
+    ),
+    ("在各行之间添加分隔线。", "Adds lines between the rows."),
+    ("左右排列", "Side by side"),
+    ("名称放在内容上方。", "Puts the name above the value."),
+    ("今天 09:32", "Today 09:32"),
+    ("审阅人", "Reviewer"),
+    ("文件属性", "File properties"),
+    (
+        "没有填写的项目显示短横线，不会留下空白。",
+        "Entries without a value show a dash instead of a gap.",
+    ),
+    (
+        "ui.descriptions([\n    (\"文件名\", \"苏州两日行程.docx\"),\n    (\"审阅人\", \"\"),\n]).divided()",
+        "ui.descriptions([\n    (\"File name\", \"Two days in Suzhou.docx\"),\n    (\"Reviewer\", \"\"),\n]).divided()",
+    ),
+    ("两列与上下排列", "Two columns, stacked"),
+    (
+        "横向空间充足时使用两列，名称放在内容上方。",
+        "Use two columns when there is enough width, with names above the values.",
+    ),
+    (
+        "分隔线中间可以放一个词，说明下一组内容。",
+        "A word in the middle of the divider can introduce what comes next.",
+    ),
+    ("更早", "Earlier"),
+    (
+        "用于版本记录和审批过程。需要标出当前进度时使用步骤条。",
+        "For version histories and approvals. Use steps to mark the current progress.",
+    ),
+    (
+        "图标圆底 24，圆点 9，连线宽 2，每项间隔 16。",
+        "Icons in circles of 24, dots of 9, lines of 2, and 16 between entries.",
+    ),
+    ("发生了什么。", "What happened."),
+    ("显示在右侧的时间。", "Time shown on the right."),
+    ("补充说明。", "More details."),
+    ("圆点", "Dot"),
+    ("用图标代替圆点。", "Uses an icon instead of a dot."),
+    ("审批过程", "Approval"),
+    (
+        "图标说明动作，颜色只强调结果。",
+        "Icons show what was done. Colors only stress the result.",
+    ),
+    ("审阅通过", "Approved"),
+    (
+        "周远：行程安排合理，可以发布。",
+        "Zhou Yu: The plan looks good and can be published.",
+    ),
+    ("退回修改", "Returned for changes"),
+    (
+        "补充第二天的交通方式。",
+        "Add how to get around on the second day.",
+    ),
+    ("提交审阅", "Submitted for review"),
+    ("简洁版本", "Simple version"),
+    (
+        "只记录时间和标题时，用圆点更轻。",
+        "Dots are lighter when there is only a time and a title.",
+    ),
+    ("当前版本", "Current version"),
+    ("刚刚", "Just now"),
+    ("保存版本 3", "Saved version 3"),
+    ("今天 14:02", "Today 14:02"),
+    ("创建文档", "Document created"),
+    ("直接在页面上编辑", "Edit right on the page"),
+    ("邀请同伴一起修改", "Invite others to edit with you"),
+    ("随时回到旧版本", "Go back to an older version at any time"),
+    (
+        "用于新手引导和图片浏览。重要内容不要只放在后面的页里。",
+        "For introductions and browsing pictures. Do not leave important content only on later pages.",
+    ),
+    (
+        "可以左右拖动，也可以点击箭头和圆点。到达两端时箭头禁用。",
+        "Drag left and right, or click the arrows and dots. The arrow is disabled at either end.",
+    ),
+    (
+        "聚焦内容区、箭头。",
+        "Focuses the content, then the arrows.",
+    ),
+    ("查看上一页或下一页。", "Shows the previous or next page."),
+    ("跳到第一页或最后一页。", "Jumps to the first or last page."),
+    (
+        "圆点 6，当前页为 18 × 6。箭头按钮 28，触控时 44。",
+        "Dots are 6, and 18 × 6 for the current page. Arrow buttons are 28, or 44 for touch.",
+    ),
+    (
+        "由宿主创建，页数必须与内容一致。",
+        "Created by the host, with the same number of pages as the content.",
+    ),
+    (
+        "每页内容，高度应保持一致。",
+        "Content of each page. Keep the heights equal.",
+    ),
+    ("功能引导", "Introducing features"),
+    (
+        "拖动内容、点击箭头或圆点都能翻页。",
+        "Drag the content, or click an arrow or a dot, to turn the page.",
+    ),
+    ("已完成", "Done"),
+];

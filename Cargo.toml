@@ -1,0 +1,31 @@
+[workspace]
+members = ["crates/quirekit-ui", "apps/gallery", "apps/gallery-web"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+gpui-kit = { version = "1.0.0", default-features = false, features = ["gpui-pre", "component", "assets"] }
+quirekit-gallery = { path = "apps/gallery" }
+quirekit-ui = { path = "crates/quirekit-ui" }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+# Layout, text and rendering run in dependencies; optimizing them keeps debug runs at the display's rate.
+[profile.dev.package."*"]
+opt-level = 2
+
+# The gallery in a browser, where the size of the download matters most.
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+# wasm-bindgen reads the features of the code from a section that a full strip removes.
+strip = "debuginfo"

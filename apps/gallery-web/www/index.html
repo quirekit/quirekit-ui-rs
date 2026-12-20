@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>QuireKit UI</title>
+    <link rel="icon" href="icon.svg">
+    <link rel="preload" href="gallery_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+    <style>
+      :root { color-scheme: light dark; }
+      html, body { height: 100%; margin: 0; overflow: hidden; background: Canvas; }
+      #status { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; font: 14px/22px system-ui, sans-serif; color: GrayText; }
+    </style>
+  </head>
+  <body>
+    <p id="status" role="status"></p>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

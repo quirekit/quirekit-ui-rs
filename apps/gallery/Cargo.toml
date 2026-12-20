@@ -1,0 +1,23 @@
+[package]
+name = "quirekit-gallery"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT"
+authors = ["Wang Yishuai (王一帅)"]
+description = "Examples, parameters and interaction notes for every QuireKit UI component"
+
+[features]
+# Opens pages and reads cursors in tests, also for the applications that add pages.
+test-support = ["gpui-kit/test-support"]
+
+[dependencies]
+# On Linux, windows open under X11 as well as Wayland.
+gpui-kit = { workspace = true, features = ["x11"] }
+quirekit-ui.workspace = true
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["runtime_shaders"] }
