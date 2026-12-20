@@ -1,15 +1,15 @@
 use crate::words::{named, t};
 use crate::{Gallery, INKS, MAX_SIZE, MIN_SIZE, TitleStyle, settings::Spacing};
 use gpui_kit::{
-    AnyElement, App, ClipboardItem, Context, TextAlign, Window,
+    AnyElement, App, Context, TextAlign, Window,
     component::{ActiveTheme, Theme, ThemeMode},
     div,
     prelude::*,
     px,
 };
 use quirekit_ui::{
-    Choice, Colors, Controls, IconChoice, IconName, MenuItem, ToolStyle, apply_theme, icon_choices,
-    ink_button, menu_button, stepper, swatches, toggle_button, tool_button,
+    Choice, Colors, Controls, IconChoice, IconName, MenuItem, ToolStyle, apply_theme, copy_text,
+    icon_choices, ink_button, menu_button, stepper, swatches, toggle_button, tool_button,
 };
 
 /// Labels and families. A browser only has the fonts that come with the page.
@@ -344,9 +344,9 @@ impl Gallery {
             [
                 MenuItem::new(t("复制标题"))
                     .icon(IconName::Copy)
-                    .on_select(self.command(cx, |this, _, cx| {
+                    .on_select(self.command(cx, |this, window, cx| {
                         let title = this.title.read(cx).value().to_string();
-                        cx.write_to_clipboard(ClipboardItem::new_string(title));
+                        copy_text(title, window, cx, |_, _| ());
                     })),
                 MenuItem::new(t("版式设置"))
                     .icon(IconName::SlidersHorizontal)

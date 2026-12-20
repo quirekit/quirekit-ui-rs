@@ -1,4 +1,5 @@
 //! Controls for numbers, short codes, keywords and files.
+mod clipboard;
 mod copy;
 mod editable;
 mod files;
@@ -10,6 +11,7 @@ mod tags;
 mod toggles;
 mod zone;
 
+pub use clipboard::copy_text;
 pub use copy::CopyButton;
 pub use editable::{Editable, EditableVariant};
 pub use files::{FileChoice, FileRule, pick_files};

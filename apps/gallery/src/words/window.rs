@@ -36,6 +36,7 @@ pub(super) const WORDS: Words = &[
     ("深色", "Dark"),
     ("重置样式", "Reset styles"),
     ("搜索组件　⌘K", "Search   ⌘K"),
+    ("搜索组件　Ctrl K", "Search   Ctrl K"),
     ("搜索组件", "Search components"),
     ("返回组件", "Back to components"),
     ("组件目录", "Components"),

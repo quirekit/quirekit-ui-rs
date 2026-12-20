@@ -240,6 +240,7 @@ pub(super) static CHINESE: Locale = Locale {
         range_end: |label| format!("{label}终点"),
         rating: |value, count| format!("{value} 分，共 {count} 分"),
         copied: "已复制",
+        copy_refused: "没能复制，浏览器不允许写入剪贴板",
         not_set: "未填写",
         edit: |label| format!("编辑{label}"),
         click_to_edit: "点击编辑",

@@ -17,8 +17,8 @@ pub use docs::{
 pub use words::{Words, fill, t};
 
 use gpui_kit::{
-    App, Application, Context, Entity, FocusHandle, ScrollHandle, Subscription, TextAlign, Window,
-    WindowOptions,
+    App, Application, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, TextAlign,
+    Window, WindowOptions,
     component::input::{InputEvent, InputState},
     div,
     prelude::*,
@@ -100,6 +100,7 @@ pub struct Gallery {
     docs_focus: FocusHandle,
     guide: Option<Entity<docs::Guide>>,
     reading: bool,
+    embedded: bool,
     ink_open: bool,
     _title_changes: Subscription,
 }
@@ -128,6 +129,7 @@ impl Gallery {
             docs_focus: cx.focus_handle(),
             guide: None,
             reading: false,
+            embedded: false,
             style: TitleStyle::default(),
             _title_changes: changes,
         }
@@ -198,7 +200,7 @@ impl Render for Gallery {
             .flex_col()
             .text_color(colors.text)
             .text_size(px(14.))
-            .when(visible.size.height >= px(300.), |v| {
+            .when(visible.size.height >= px(300.) && !self.embedded, |v| {
                 v.child(self.header(colors, compact, visible.size.width < px(360.), cx))
             });
         if self.reading
@@ -247,12 +249,25 @@ pub(crate) const MONO: &str = if cfg!(any(target_os = "macos", target_os = "ios"
 };
 
 /// What the window shows first.
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Default)]
 pub struct Start {
     /// The component guide in place of the title sample.
     pub docs: bool,
     /// English in place of Chinese.
     pub english: bool,
+    /// Dark or light whatever the system uses.
+    pub dark: Option<bool>,
+    /// The page of this component, in place of the first one.
+    pub component: Option<String>,
+    /// Only the examples of the page, for use inside another document.
+    pub embed: Option<Embed>,
+}
+
+/// Where the examples stand inside another document.
+#[derive(Clone, Copy)]
+pub struct Embed {
+    /// Gets how far the document should scroll, for a wheel turned past either end.
+    pub scroll: fn(Pixels, &mut App),
 }
 
 /// Opens the gallery in `application`. `prepare` runs before anything is drawn.
@@ -268,6 +283,9 @@ pub fn launch(
         if start.english {
             quirekit_ui::set_locale(quirekit_ui::Locale::english(), cx);
         }
+        if let Some(dark) = start.dark {
+            use_dark(dark, cx);
+        }
         quirekit_ui::apply_theme(cx);
         if let Some(extension) = extension {
             extend(extension, cx);
@@ -276,8 +294,14 @@ pub fn launch(
             window.set_window_title(extension.map_or("QuireKit UI", |it| it.title));
             cx.new(|cx| {
                 let mut gallery = Gallery::new(window, cx);
-                if start.docs {
+                gallery.embedded = start.embed.is_some();
+                if start.docs || gallery.embedded || start.component.is_some() {
                     gallery.open_guide(window, cx);
+                }
+                if let Some(guide) = &gallery.guide {
+                    guide.update(cx, |guide, cx| {
+                        guide.begin(start.component.as_deref(), start.embed, cx);
+                    });
                 }
                 gallery
             })
@@ -286,6 +310,20 @@ pub fn launch(
         #[cfg(target_os = "ios")]
         cx.activate(true);
     });
+}
+
+/// Changes every window to the dark or the light theme.
+pub fn use_dark(dark: bool, cx: &mut App) {
+    use gpui_kit::component::{Theme, ThemeMode};
+
+    let mode = if dark {
+        ThemeMode::Dark
+    } else {
+        ThemeMode::Light
+    };
+    Theme::change(mode, None, cx);
+    quirekit_ui::apply_theme(cx);
+    cx.refresh_windows();
 }
 
 /// Opens the window, with the pages of `extension` after those of this library.
@@ -300,6 +338,7 @@ pub fn run(extension: Option<&'static Extension>) {
     let start = Start {
         docs: asked("--docs"),
         english: asked("--english"),
+        ..Start::default()
     };
     launch(application(), start, extension, |_| ());
 }

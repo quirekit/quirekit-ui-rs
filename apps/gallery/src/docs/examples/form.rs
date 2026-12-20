@@ -1,10 +1,10 @@
 use super::{Guide, Layout, TITLE};
-use crate::words::t;
+use crate::words::{is_english, t};
 use gpui_kit::{AnyElement, Context, TextAlign, div, prelude::*, px};
 use quirekit_ui::{Choice, Feedback};
 
 impl Guide {
-    pub(super) fn inputs(&self, layout: Layout) -> AnyElement {
+    pub(in crate::docs) fn inputs(&self, layout: Layout) -> AnyElement {
         let Layout { colors, ui, narrow } = layout;
         let row = |text: &'static str, control: quirekit_ui::TextInput| {
             div()
@@ -15,7 +15,8 @@ impl Guide {
                 .child(
                     div()
                         .flex_none()
-                        .w(px(46.))
+                        // The English names are longer.
+                        .w(px(if is_english() { 62. } else { 46. }))
                         .text_size(px(13.))
                         .text_color(colors.muted)
                         .child(text),
@@ -45,7 +46,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn field(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn field(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let title = &self.samples.field;
         let feedback = if title.read(cx).value().trim().is_empty() {
             Feedback::Error(t("请输入文档标题").into())
@@ -67,7 +68,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn radios(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn radios(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let spacing = self.samples.spacing;
         let group = layout
             .ui
@@ -103,7 +104,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn segments(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn segments(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let align = self.samples.align;
         let group = layout.ui.segmented(
             "demo-segment",

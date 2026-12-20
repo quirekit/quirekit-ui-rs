@@ -15,18 +15,7 @@ const SIZES: [(ControlSize, &str); 5] = [
 ];
 
 impl Guide {
-    pub(in crate::docs) fn further(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
-        match self.current.demo {
-            Demo::Button => self.button_looks(layout),
-            Demo::Input => self.input_looks(layout),
-            Demo::Switch => self.switch_looks(layout, cx),
-            Demo::Segmented => self.segment_looks(layout, cx),
-            Demo::RadioGroup => self.radio_looks(layout, cx),
-            _ => Vec::new(),
-        }
-    }
-
-    fn button_looks(&self, layout: Layout) -> Vec<Story> {
+    pub(super) fn button_looks(&self, layout: Layout) -> Vec<Story> {
         let ui = layout.ui;
         let looks = [
             (t("实底"), ButtonLook::Solid),
@@ -90,7 +79,7 @@ impl Guide {
         ]
     }
 
-    fn input_looks(&self, layout: Layout) -> Vec<Story> {
+    pub(super) fn input_looks(&self, layout: Layout) -> Vec<Story> {
         let ui = layout.ui;
         let kit = &self.samples.kit;
         vec![
@@ -135,7 +124,7 @@ impl Guide {
         ]
     }
 
-    fn switch_looks(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
+    pub(super) fn switch_looks(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
         let ui = layout.ui;
         let on = self.samples.kit.is("switch.on", true);
         vec![story(
@@ -162,7 +151,7 @@ impl Guide {
         )]
     }
 
-    fn segment_looks(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
+    pub(super) fn segment_looks(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
         let ui = layout.ui;
         let at = self.samples.kit.index("segments.at", 0);
         let choices = |slot: usize| {
@@ -208,7 +197,7 @@ impl Guide {
         ]
     }
 
-    fn radio_looks(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
+    pub(super) fn radio_looks(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
         let ui = layout.ui;
         let at = self.samples.kit.index("radio.at", 0);
         let plans = [

@@ -38,7 +38,7 @@ jobs:
       - run: cargo fmt --all -- --check
         if: runner.os == 'Linux'
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - run: cargo test --locked --workspace
+      - run: cargo test --locked --workspace --no-fail-fast
       - run: cargo doc --locked --no-deps -p quirekit-ui
         env:
           RUSTDOCFLAGS: -D warnings
@@ -47,3 +47,9 @@ jobs:
         run: |
           rustup target add wasm32-unknown-unknown
           cargo clippy --locked -p quirekit-gallery-web --target wasm32-unknown-unknown -- -D warnings
+      # Stops when a text is missing or a link leads nowhere. Nothing is published.
+      - name: Build the pages of the documentation
+        if: runner.os == 'Linux'
+        run: sh scripts/docs-site.sh https://example.com
+        env:
+          PAGES_ONLY: 1

@@ -3,7 +3,7 @@ use super::{Guide, Layout, Story, variants::stack};
 use crate::INKS;
 use crate::words::{fill, named, t};
 use gpui_kit::{
-    AnyElement, AppContext, ClipboardItem, Context, Entity, SharedString, Subscription, Window,
+    AnyElement, AppContext, Context, Entity, SharedString, Subscription, Window,
     base::TestSupportExt,
     component::{
         Icon, Sizable,
@@ -15,7 +15,7 @@ use gpui_kit::{
 };
 use quirekit_ui::{
     AccentIcon, ButtonKind, Choice, FileIcon, FileKind, IconName, Logo, Spinner, SpinnerSize,
-    Tooltip, swatches,
+    Tooltip, copy_text, swatches,
 };
 
 const FILE: &str = "苏州两日行程.docx";
@@ -28,7 +28,7 @@ const LAYERS: [IconName; 4] = [
     IconName::OutlineColor,
 ];
 
-pub(super) struct Marks {
+pub(in crate::docs) struct Marks {
     query: Entity<InputState>,
     group: usize,
     copied: Option<IconName>,
@@ -101,7 +101,7 @@ fn row() -> gpui_kit::Div {
 }
 
 impl Guide {
-    pub(super) fn icon_catalog(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn icon_catalog(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let marks = &self.samples.marks;
         let query = marks.query.read(cx).value().trim().to_lowercase();
         let found: Vec<_> = if query.is_empty() {
@@ -163,10 +163,14 @@ impl Guide {
                         .truncate(),
                 )
                 .tooltip(Tooltip::new(format!("{}  {icon:?}", icon.label())).build())
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    cx.write_to_clipboard(ClipboardItem::new_string(format!("IconName::{icon:?}")));
-                    this.samples.marks.copied = Some(icon);
-                    cx.notify();
+                .on_click(cx.listener(move |_, _, window, cx| {
+                    let guide = cx.weak_entity();
+                    copy_text(format!("IconName::{icon:?}"), window, cx, move |_, cx| {
+                        let _ = guide.update(cx, |this, cx| {
+                            this.samples.marks.copied = Some(icon);
+                            cx.notify();
+                        });
+                    });
                 }))
         });
         div()
@@ -200,7 +204,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn icon_layers(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn icon_layers(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let accent = self.samples.marks.accent;
         let layered = stack()
             .child(row().children(LAYERS.map(|icon| {
@@ -260,7 +264,7 @@ impl Guide {
         ]
     }
 
-    pub(super) fn file_icon(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn file_icon(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let file = &self.samples.marks.file;
         let name = file.read(cx).value();
         div()
@@ -278,7 +282,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn file_variants(&self, layout: Layout) -> [Story; 2] {
+    pub(in crate::docs) fn file_variants(&self, layout: Layout) -> [Story; 2] {
         let list = [
             (t("会议纪要.ofd"), t("12 分钟前")),
             (t("第四季度预算.xlsx"), t("昨天")),
@@ -323,7 +327,11 @@ impl Guide {
         ]
     }
 
-    pub(super) fn refresh_preview(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn refresh_preview(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> AnyElement {
         let busy = self.samples.marks.refreshing;
         stack()
             .child(
@@ -352,7 +360,11 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn spinner_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn spinner_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let busy = self.samples.marks.exporting;
         let sizes = [
             (t("小"), SpinnerSize::Small),
@@ -402,7 +414,7 @@ impl Guide {
         ]
     }
 
-    pub(super) fn logo(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn logo(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let side = self.samples.marks.side;
         stack()
             .child(
@@ -431,7 +443,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn logo_variants(&self, layout: Layout) -> [Story; 2] {
+    pub(in crate::docs) fn logo_variants(&self, layout: Layout) -> [Story; 2] {
         let lockup = div()
             .flex()
             .items_center()

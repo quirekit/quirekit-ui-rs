@@ -5,7 +5,7 @@ use gpui_kit::{AnyElement, Context, FontWeight, div, prelude::*, px, rgb};
 use quirekit_ui::{icon_choices, stepper, swatches};
 
 impl Guide {
-    pub(super) fn stepper(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn stepper(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let points = self.samples.style.points;
         let control = stepper(
             "demo-stepper",
@@ -36,7 +36,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn alignment(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn alignment(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let align = self.samples.style.align;
         let alignments = named(ALIGNMENTS);
         let group = icon_choices(
@@ -66,7 +66,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn palette(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn palette(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let ink = self.samples.style.ink;
         let palette = swatches(
             "demo-ink",

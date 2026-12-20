@@ -254,6 +254,7 @@ pub(super) static ENGLISH: Locale = Locale {
         range_end: |label| format!("{label} end"),
         rating: |value, count| format!("{value} of {}", counted(count, "star", "stars")),
         copied: "Copied",
+        copy_refused: "Couldn't copy. The browser doesn't allow it",
         not_set: "Not set",
         edit: |label| format!("Edit {}", within(label)),
         click_to_edit: "click to edit",

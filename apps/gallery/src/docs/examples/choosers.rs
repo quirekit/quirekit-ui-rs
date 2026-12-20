@@ -23,7 +23,7 @@ const SIZES: [(&str, u16); 12] = [
 ];
 
 impl Guide {
-    pub(super) fn fonts(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn fonts(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let font = self.samples.over.font;
         let select = layout
             .ui
@@ -53,7 +53,11 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn select_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn select_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let over = &self.samples.over;
         let ui = layout.ui;
         let city = ui
@@ -139,7 +143,7 @@ impl Guide {
         ]
     }
 
-    pub(super) fn sidebar(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn sidebar(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let current = self.samples.over.panel;
         let tabs = layout.ui.tabs(
             "demo-tabs",
@@ -173,7 +177,7 @@ impl Guide {
             .shadow_sm()
     }
 
-    pub(super) fn tab_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn tab_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let over = &self.samples.over;
         let section = over.section;
         let vertical = layout

@@ -429,7 +429,7 @@ static RESULTS: Sheet = Sheet {
     signature: "ui.result_list(id, label, count, current, draw, choose)",
     usage: "放在查找框下方，列出每处匹配。让用户挑选选项时使用列表框。",
     pointer: "点击一行跳到那一处，焦点留在查找框里。",
-    keyboard: &[],
+    keyboard: STILL,
     sizes: "行高 28，字号 12，最高 320，超出后滚动。没有结果时不占位置。",
     parameters: &[
         ID,

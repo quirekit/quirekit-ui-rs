@@ -102,7 +102,7 @@ pub use toolbar::{
 };
 pub use value::{
     CopyButton, DropZone, Editable, EditableVariant, FileChoice, FileRule, NumberField, Pagination,
-    PinField, Rating, Slider, TagsField, ToggleGroup, pick_files,
+    PinField, Rating, Slider, TagsField, ToggleGroup, copy_text, pick_files,
 };
 pub use viewer::{Image, ImagePreview, PreviewImage};
 

@@ -23,11 +23,7 @@ impl Guide {
         }
     }
 
-    pub(in crate::docs::examples) fn rename(
-        &self,
-        layout: Layout,
-        cx: &Context<Self>,
-    ) -> AnyElement {
+    pub(in crate::docs) fn rename(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let over = &self.samples.over;
         let ui = layout.ui;
         let empty = over.name.read(cx).value().trim().is_empty();
@@ -73,7 +69,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(in crate::docs::examples) fn dialog_variants(
+    pub(in crate::docs) fn dialog_variants(
         &self,
         layout: Layout,
         cx: &Context<Self>,

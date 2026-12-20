@@ -27,7 +27,8 @@ pub fn untranslated(dir: &Path) -> Vec<String> {
             missing.extend(untranslated(&path));
             continue;
         }
-        let code = fs::read_to_string(&path).unwrap();
+        // Git may have written the lines for Windows; the compiler reads them alike.
+        let code = fs::read_to_string(&path).unwrap().replace("\r\n", "\n");
         for text in literals(&code) {
             let code = words::english_snippet(&text);
             // The header names the language in that language.

@@ -4,13 +4,13 @@ use super::*;
 fn guide_examples_leave_the_edited_title_and_formatting_alone(cx: &mut TestAppContext) {
     with_gallery(cx, |window, cx, view| {
         window.click("title", cx);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         window.input("排版示例里的标题", cx);
         window.click("underline", cx);
         let style = view.read(cx).style;
         window.click("docs", cx);
         window.click("demo-input", cx);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         window.input("试用输入框", cx);
         open_page(window, "Checkbox", cx);
         window.click("demo-check", cx);
@@ -35,7 +35,7 @@ fn guide_search_opens_a_component_by_chinese_or_english_name(cx: &mut TestAppCon
     // Deliver the input events across real window updates so the window-bound
     // search subscription can move focus when the user presses Enter.
     for (term, id) in [("分段", "demo-segment-0"), ("rAdIo", "demo-radio-0")] {
-        cx.simulate_keystrokes(window.into(), "cmd-k");
+        cx.simulate_keystrokes(window.into(), "secondary-k");
         cx.simulate_input(window.into(), term);
         cx.simulate_keystrokes(window.into(), "enter");
         cx.update_window(window.into(), |_, w, cx| {
@@ -123,7 +123,7 @@ fn changing_an_example_preserves_other_pages_and_reset_only_affects_the_current_
         assert_eq!(window.find("demo-check").indeterminate(), Some(true));
         open_page(window, "Field", cx);
         window.click("demo-field", cx);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         window.press("backspace", cx);
         assert!(
             window
@@ -215,4 +215,29 @@ fn segmented_sizes_to_labels_in_both_docs_and_settings(cx: &mut TestAppContext) 
             assert_eq!(window.find(id).bounds().size, face, "{id}");
         }
     });
+}
+
+#[gpui_kit::test]
+fn the_search_shortcut_follows_the_system(cx: &mut TestAppContext) {
+    use gpui_kit::{OperatingSystem, PlatformInfo};
+
+    for (os, key, other) in [
+        (OperatingSystem::Mac, "cmd-k", "ctrl-k"),
+        (OperatingSystem::Windows, "ctrl-k", "super-k"),
+        (OperatingSystem::Linux, "ctrl-k", "super-k"),
+    ] {
+        let info = cx.read(|cx| cx.platform_info());
+        cx.set_platform_info(PlatformInfo { os, ..info });
+        let (window, _) = open_gallery(cx, 1060., 700.);
+        cx.update_window(window.into(), |_, w, cx| {
+            w.render_frame(cx);
+            w.click("docs", cx);
+            w.press(other, cx);
+            assert_ne!(w.find("docs-search").focused(), Some(true), "{other}");
+            w.press(key, cx);
+            assert_eq!(w.find("docs-search").focused(), Some(true), "{key}");
+            w.remove_window();
+        })
+        .unwrap();
+    }
 }

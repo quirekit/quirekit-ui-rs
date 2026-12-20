@@ -22,6 +22,11 @@ web-time = "1"
 [dev-dependencies]
 gpui-kit = { workspace = true, features = ["test-support"] }
 
+[target.'cfg(target_family = "wasm")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Clipboard", "Navigator", "Window"] }
+
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6.2"
 objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSAccessibility", "NSColor", "NSColorSampler", "NSColorSpace", "NSWorkspace", "block2"] }

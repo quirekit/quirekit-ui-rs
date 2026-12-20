@@ -4,7 +4,7 @@ use gpui_kit::{AnyElement, Context, FontWeight, div, prelude::*, px};
 use quirekit_ui::{ButtonKind, IconName, toggle_button, tool_button};
 
 impl Guide {
-    pub(super) fn buttons(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn buttons(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         use ButtonKind::*;
         let buttons = [
             ("demo-button", t("保存"), Primary),
@@ -47,7 +47,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn zoom(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn zoom(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let zoom = self.samples.zoom;
         let action = |id: &'static str, name: &'static str, icon, next| {
             tool_button(id, name, icon)
@@ -84,7 +84,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn toggles(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn toggles(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let style = self.samples.style;
         let tools = layout.tools();
         let buttons = div()

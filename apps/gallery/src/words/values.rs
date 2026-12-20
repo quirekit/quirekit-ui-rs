@@ -2,6 +2,7 @@
 use super::Words;
 
 pub(super) const WORDS: Words = &[
+    ("仅桌面程序可用", "Only in desktop applications"),
     ("游记", "Travel notes"),
     ("输入后按回车", "Add a word"),
     ("输入标题", "Enter a title"),

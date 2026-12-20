@@ -62,12 +62,14 @@ impl Guide {
             )
             .child(self.tabs(layout, cx));
         // Preserve the full viewport for the content in short or phone-sized windows.
-        let (fixed, inline) = if pin_header {
+        let (fixed, inline) = if self.embed.is_some() {
+            (None, None)
+        } else if pin_header {
             (Some(header), None)
         } else {
             (None, Some(header))
         };
-        let content = column().pb(px(36.));
+        let content = column().pb(px(if self.embed.is_some() { 16. } else { 36. }));
         let content = match self.section {
             Section::Examples => content.children(
                 self.stories(layout, cx)

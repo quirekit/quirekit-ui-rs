@@ -375,32 +375,35 @@ static EMPTY: Sheet = Sheet {
                                     g.samples.kit.put_names("empty.made", &[name]);
                                 })),
                         )
-                        .action(
-                            ui.button("empty-import", t("导入文件"), ButtonKind::Neutral)
-                                .on_click(move |_, window, cx| {
-                                    let add = add.clone();
-                                    let rule = quirekit_ui::FileRule::default();
-                                    quirekit_ui::pick_files(
-                                        t("导入"),
-                                        &rule,
-                                        window,
-                                        cx,
-                                        move |picked, _, cx| {
-                                            let file = picked.into_iter().flatten().next();
-                                            let Some(name) =
-                                                file.as_ref().and_then(|it| it.file_name())
-                                            else {
-                                                return;
-                                            };
-                                            let name = name.to_string_lossy().into_owned().into();
-                                            let _ = add.update(cx, |g, cx| {
-                                                g.samples.kit.put_names("empty.made", &[name]);
-                                                cx.notify();
-                                            });
-                                        },
-                                    );
-                                }),
-                        )
+                        .when(TAKES_FILES, |s| {
+                            s.action(
+                                ui.button("empty-import", t("导入文件"), ButtonKind::Neutral)
+                                    .on_click(move |_, window, cx| {
+                                        let add = add.clone();
+                                        let rule = quirekit_ui::FileRule::default();
+                                        quirekit_ui::pick_files(
+                                            t("导入"),
+                                            &rule,
+                                            window,
+                                            cx,
+                                            move |picked, _, cx| {
+                                                let file = picked.into_iter().flatten().next();
+                                                let Some(name) =
+                                                    file.as_ref().and_then(|it| it.file_name())
+                                                else {
+                                                    return;
+                                                };
+                                                let name =
+                                                    name.to_string_lossy().into_owned().into();
+                                                let _ = add.update(cx, |g, cx| {
+                                                    g.samples.kit.put_names("empty.made", &[name]);
+                                                    cx.notify();
+                                                });
+                                            },
+                                        );
+                                    }),
+                            )
+                        })
                         .into_any_element(),
                 },
                 |g, _, _| g.samples.kit.clear("empty.made"),

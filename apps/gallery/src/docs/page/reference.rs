@@ -14,7 +14,7 @@ fn subtitle(text: &'static str) -> impl IntoElement {
 impl Guide {
     pub(super) fn api(&self, layout: Layout) -> impl IntoElement + use<> {
         let Layout { colors, narrow, .. } = layout;
-        let demo = self.current.demo;
+        let sheet = self.current.sheet;
         let columns = !narrow;
         let signature = div()
             .id("signature")
@@ -25,11 +25,11 @@ impl Guide {
             .font_family(crate::MONO)
             .text_size(px(12.))
             .line_height(px(20.))
-            .child(t(demo.signature()));
-        let params = demo
-            .parameters()
-            .into_iter()
-            .map(move |(name, ty, default, help)| {
+            .child(t(sheet.signature));
+        let params = sheet
+            .parameters
+            .iter()
+            .map(move |&(name, ty, default, help)| {
                 let identity = div()
                     .flex()
                     .flex_col()
@@ -115,7 +115,7 @@ impl Guide {
         cx: &Context<Self>,
     ) -> impl IntoElement + use<> {
         let colors = layout.colors;
-        let demo = self.current.demo;
+        let sheet = self.current.sheet;
         let touch = self.preview_touch.unwrap_or(layout.narrow);
         let preview = Layout::new(colors, touch);
         let size_picker = layout.ui.segmented(
@@ -141,7 +141,7 @@ impl Guide {
             .flex()
             .flex_col()
             .child(subtitle(t("使用场景")))
-            .child(body().child(t(demo.usage())))
+            .child(body().child(t(sheet.usage)))
             .child(
                 div()
                     .flex()
@@ -161,7 +161,7 @@ impl Guide {
                 body()
                     .id("pointer-guide")
                     .test_support()
-                    .child(t(demo.pointer())),
+                    .child(t(sheet.pointer)),
             )
             .child(
                 div()
@@ -180,11 +180,11 @@ impl Guide {
                             .flex()
                             .flex_col()
                             .items_center()
-                            .child(self.basic(preview, cx)),
+                            .child(self.stories(preview, cx).remove(0).preview),
                     ),
             )
             .child(subtitle(t("键盘操作")))
-            .children(demo.keyboard().iter().map(|&(key, action)| {
+            .children(sheet.keyboard.iter().map(|&(key, action)| {
                 div()
                     .flex()
                     .items_start()
@@ -204,6 +204,6 @@ impl Guide {
                     .child(body().flex_1().min_w_0().child(t(action)))
             }))
             .child(subtitle(t("尺寸与点击范围")))
-            .child(body().child(t(demo.dimensions())))
+            .child(body().child(t(sheet.sizes)))
     }
 }

@@ -428,6 +428,7 @@ impl CommentThread {
                     (false, ready, busy),
                     save,
                     cancel,
+                    cx,
                 ));
             return apart("comment-editing", content).into_any_element();
         }
@@ -497,6 +498,7 @@ impl CommentThread {
                     (true, ready, busy),
                     reply,
                     cancel,
+                    cx,
                 ))
             });
         apart("comment-reply-box", content).into_any_element()

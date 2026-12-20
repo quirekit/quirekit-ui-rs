@@ -491,6 +491,8 @@ pub struct Value {
     pub rating: fn(value: &str, count: usize) -> String,
     /// “Copied”
     pub copied: &'static str,
+    /// “Couldn't copy. The browser doesn't allow it”
+    pub copy_refused: &'static str,
     /// “Not set”
     pub not_set: &'static str,
     /// “Edit title”

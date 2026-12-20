@@ -4,7 +4,7 @@ use gpui_kit::{Context, prelude::*};
 use quirekit_ui::Choice;
 
 impl Guide {
-    pub(super) fn radio_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn radio_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let more = &self.samples.more;
         let ui = layout.ui;
         let radio = ui
@@ -71,7 +71,11 @@ impl Guide {
         ]
     }
 
-    pub(super) fn segment_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn segment_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let more = &self.samples.more;
         let ui = layout.ui;
         let full = ui

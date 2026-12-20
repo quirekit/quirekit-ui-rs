@@ -2,22 +2,41 @@
 #![cfg(target_family = "wasm")]
 
 use gpui_kit::{
-    App, Application, KeyBinding,
+    App, Application, AsyncApp, KeyBinding, NoAction,
     component::input::{
-        Copy, Cut, MoveEnd, MoveHome, MoveToEnd, MoveToNextWord, MoveToPreviousWord, MoveToStart,
-        Paste, Redo, SelectAll, SelectToEnd, SelectToEndOfLine, SelectToNextWordEnd,
+        Copy, Cut, Enter, MoveEnd, MoveHome, MoveToEnd, MoveToNextWord, MoveToPreviousWord,
+        MoveToStart, Paste, Redo, SelectAll, SelectToEnd, SelectToEndOfLine, SelectToNextWordEnd,
         SelectToPreviousWordStart, SelectToStart, SelectToStartOfLine, Undo,
     },
     web::{CanvasFontFallback, WebBackendPreference, WebPlatform},
 };
-use quirekit_gallery::{Start, launch};
-use std::{borrow::Cow, rc::Rc};
+use quirekit_gallery::{Embed, Start, launch, use_dark};
+use std::{borrow::Cow, cell::RefCell, rc::Rc};
 use wasm_bindgen::prelude::*;
 
-/// Opens the gallery. `fonts` are whole font files: the browser's own fonts only
-/// stand in for Chinese characters and emoji that these lack.
 #[wasm_bindgen]
-pub fn start(fonts: Vec<js_sys::Uint8Array>, docs: bool, english: bool) {
+extern "C" {
+    /// The page passes the distance on to the document around it.
+    #[wasm_bindgen(js_namespace = globalThis, js_name = scrollOuterPage)]
+    fn scroll_outer_page(by: f32);
+}
+
+thread_local! {
+    static OPEN: RefCell<Option<AsyncApp>> = const { RefCell::new(None) };
+}
+
+/// Opens the gallery. `fonts` are whole font files: the browser's own fonts only
+/// stand in for Chinese characters and emoji that these lack. `component` names
+/// the page to open, and `embed` leaves only its examples.
+#[wasm_bindgen]
+pub fn start(
+    fonts: Vec<js_sys::Uint8Array>,
+    docs: bool,
+    english: bool,
+    dark: Option<bool>,
+    component: Option<String>,
+    embed: bool,
+) {
     gpui_kit::platform::web_init();
     // Threads need a nightly compiler and response headers for isolation.
     let platform = WebPlatform::new_with_backend_and_font_fallback(
@@ -27,12 +46,32 @@ pub fn start(fonts: Vec<js_sys::Uint8Array>, docs: bool, english: bool) {
     );
     let application = Application::with_platform(Rc::new(platform));
     let fonts = fonts.iter().map(|font| Cow::Owned(font.to_vec())).collect();
-    launch(application, Start { docs, english }, None, move |cx| {
+    let start = Start {
+        docs,
+        english,
+        dark,
+        component,
+        embed: embed.then_some(Embed {
+            scroll: |by, _| scroll_outer_page(by.as_f32()),
+        }),
+    };
+    launch(application, start, None, move |cx| {
+        OPEN.set(Some(cx.to_async()));
         cx.text_system()
             .add_fonts(fonts)
             .expect("the fonts of the page can be read");
         if cx.platform_info().is_mac() {
             bind_mac_keys(cx);
+        }
+    });
+}
+
+/// Changes the theme of the open gallery.
+#[wasm_bindgen]
+pub fn appearance(dark: bool) {
+    OPEN.with_borrow(|open| {
+        if let Some(cx) = open {
+            cx.update(|cx| use_dark(dark, cx));
         }
     });
 }
@@ -59,6 +98,16 @@ fn bind_mac_keys(cx: &mut App) {
         KeyBinding::new("cmd-shift-down", SelectToEnd, field),
         KeyBinding::new("alt-shift-left", SelectToPreviousWordStart, field),
         KeyBinding::new("alt-shift-right", SelectToNextWordEnd, field),
+        KeyBinding::new(
+            "cmd-enter",
+            Enter {
+                secondary: true,
+                shift: false,
+            },
+            field,
+        ),
+        // Sends on other systems only.
+        KeyBinding::new("ctrl-enter", NoAction, field),
         KeyBinding::new("cmd-a", SelectAll, Some("TextView")),
         KeyBinding::new("cmd-c", Copy, Some("TextView")),
     ]);

@@ -7,7 +7,11 @@ use quirekit_ui::{
 };
 
 impl Guide {
-    pub(super) fn checkbox_variants(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
+    pub(in crate::docs) fn checkbox_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> Vec<Story> {
         let more = &self.samples.more;
         let ui = layout.ui;
         let accept = ui
@@ -108,7 +112,11 @@ impl Guide {
         ]
     }
 
-    pub(super) fn switch_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn switch_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let more = &self.samples.more;
         let ui = layout.ui;
         let sync = |ui: Controls, id, label| {

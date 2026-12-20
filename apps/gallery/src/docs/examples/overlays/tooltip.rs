@@ -4,11 +4,7 @@ use gpui_kit::{AnyElement, Context, FontWeight, div, prelude::*, px};
 use quirekit_ui::{ButtonKind, IconName, Tooltip, toggle_button};
 
 impl Guide {
-    pub(in crate::docs::examples) fn named_icons(
-        &self,
-        layout: Layout,
-        cx: &Context<Self>,
-    ) -> AnyElement {
+    pub(in crate::docs) fn named_icons(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let over = &self.samples.over;
         let tools = layout.tools();
         let bold = toggle_button("demo-tip", t("加粗"), IconName::Bold, over.bold, tools)
@@ -41,7 +37,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(in crate::docs::examples) fn tooltip_variants(
+    pub(in crate::docs) fn tooltip_variants(
         &self,
         layout: Layout,
         _: &Context<Self>,

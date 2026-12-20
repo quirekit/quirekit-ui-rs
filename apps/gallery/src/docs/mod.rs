@@ -4,19 +4,21 @@ mod examples;
 mod kit;
 mod navigation;
 mod page;
+#[cfg(any(test, feature = "test-support"))]
+pub(crate) mod record;
 
 use crate::{
-    Gallery,
+    Embed, Gallery,
     words::{self, Words},
 };
-pub use catalog::{Entry, Group, Parameter};
+pub use catalog::{Entry, Group, Parameter, page};
 pub use examples::Story;
-pub use kit::{ID, PRESS, Sheet, keep, page, picture, story};
+pub use kit::{ID, PRESS, Sheet, keep, picture, story};
 
-use catalog::{Demo, entries};
+use catalog::entries;
 use examples::Samples;
 use gpui_kit::{
-    App, Context, Entity, FocusHandle, Focusable, Global, KeyDownEvent, ScrollHandle,
+    App, Context, Entity, FocusHandle, Focusable, Global, KeyDownEvent, ScrollEvent, ScrollHandle,
     StyleRefinement, Window, div, prelude::*, px,
 };
 use navigation::Directory;
@@ -81,6 +83,7 @@ pub struct Guide {
     copied: Option<usize>,
     samples: Samples,
     extra: Box<dyn Any>,
+    embed: Option<Embed>,
 }
 
 /// How often the directory rendered since the last reset.
@@ -99,15 +102,6 @@ pub(crate) fn pages(cx: &App) -> Vec<&'static str> {
     catalog::entries(cx).map(|entry| entry.name).collect()
 }
 
-/// Pages declared in `kit`, which all follow the same structure.
-#[cfg(any(test, feature = "test-support"))]
-pub(crate) fn kit_pages(cx: &App) -> Vec<&'static str> {
-    catalog::entries(cx)
-        .filter(|entry| matches!(entry.demo, catalog::Demo::Kit(_)))
-        .map(|entry| entry.name)
-        .collect()
-}
-
 impl Guide {
     /// Builds the examples again, in the current language.
     pub(crate) fn start_over(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -120,7 +114,7 @@ impl Guide {
 
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let current = entries(cx)
-            .find(|entry| entry.demo == Demo::Input)
+            .find(|entry| entry.name == "Input")
             .expect("Input page");
         let guide = cx.weak_entity();
         let directory = cx.new(|cx| Directory::new(current, guide, window, cx));
@@ -136,7 +130,44 @@ impl Guide {
             copied: None,
             samples: Samples::new(window, cx),
             extra: extra(window, cx),
+            embed: None,
         }
+    }
+
+    /// Opens the page of a component before anything is drawn.
+    pub(crate) fn begin(
+        &mut self,
+        component: Option<&str>,
+        embed: Option<Embed>,
+        cx: &mut Context<Self>,
+    ) {
+        self.embed = embed;
+        let asked =
+            |entry: &&Entry| component.is_some_and(|name| entry.name.eq_ignore_ascii_case(name));
+        if let Some(entry) = entries(cx).find(asked) {
+            self.current = entry;
+            self.directory.update(cx, |it, cx| it.reveal(entry, cx));
+        }
+    }
+
+    /// Hands what a wheel turns past the ends of the page on to the document around it.
+    fn scroll_past(&mut self, _: &ScrollEvent, _: &mut Window, cx: &mut Context<Self>) {
+        let Some(embed) = self.embed else {
+            return;
+        };
+        // The page has moved already, possibly too far.
+        let (mut at, most) = (self.page_scroll.offset(), self.page_scroll.max_offset().y);
+        let within = at.y.clamp(-most, px(0.));
+        let past = within - at.y;
+        if past != px(0.) {
+            at.y = within;
+            self.page_scroll.set_offset(at);
+            (embed.scroll)(past, cx);
+        }
+    }
+
+    fn stories(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
+        (self.current.sheet.stories)(self, layout, cx)
     }
 
     /// What the examples of an [`Extension`] keep.
@@ -162,7 +193,12 @@ impl Guide {
     fn shortcuts(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
         let key = &event.keystroke;
         let search = self.directory.read(cx).search.clone();
-        if key.modifiers.platform && key.key == "k" {
+        let held = if cx.platform_info().is_mac() {
+            key.modifiers.platform
+        } else {
+            key.modifiers.control
+        };
+        if held && key.key == "k" {
             self.show_list = true;
             search.update(cx, |s, cx| {
                 s.focus(window, cx);
@@ -214,6 +250,7 @@ impl Render for Guide {
         let narrow = gpui_kit::is_mobile() || window.fully_visible_bounds().size.width < px(720.);
         let layout = Layout::new(colors, narrow);
         let pin_header = !narrow && window.fully_visible_bounds().size.height >= px(500.);
+        let embedded = self.embed.is_some();
         div()
             .id("guide")
             .track_focus(&self.focus)
@@ -223,8 +260,11 @@ impl Render for Guide {
             .min_w_0()
             .text_color(colors.text)
             .on_key_down(cx.listener(Self::shortcuts))
-            .when(narrow, |s| s.flex_col().child(self.directory_button(cx)))
-            .when(!narrow || self.show_list, |s| {
+            .when(embedded, |s| s.on_scroll(cx.listener(Self::scroll_past)))
+            .when(narrow && !embedded, |s| {
+                s.flex_col().child(self.directory_button(cx))
+            })
+            .when(!embedded && (!narrow || self.show_list), |s| {
                 // A cached view needs its size from the parent: it is not measured from its content.
                 let mut place = StyleRefinement::default().min_h_0();
                 place = if narrow {

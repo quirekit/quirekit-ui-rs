@@ -1,7 +1,7 @@
 use super::state::{NAME, TAGS, TITLE, flag, number, toggle};
 use super::*;
 use crate::words::{fill, t};
-use quirekit_ui::{Choice, EditableVariant, FileRule, IconName, Tone};
+use quirekit_ui::{Choice, DropZone, EditableVariant, FileRule, IconName, Tone};
 
 pub(super) const ENTRIES: &[Entry] = &[
     page(&SLIDER, "滑块", "在范围内拖动选择一个数值或一段区间。"),
@@ -492,6 +492,15 @@ static EDITABLE: Sheet = Sheet {
     },
 };
 
+/// Says in a browser that the example only runs on a desktop.
+fn desktop_only(zone: DropZone) -> DropZone {
+    if TAKES_FILES {
+        zone
+    } else {
+        zone.hint(t("仅桌面程序可用")).disabled(true)
+    }
+}
+
 static DROP: Sheet = Sheet {
     name: "DropZone",
     signature: "ui.drop_zone(id, title, files)",
@@ -567,7 +576,8 @@ static DROP: Sheet = Sheet {
                                 FileRule::new()
                                     .types(["docx", "pdf", "ofd"])
                                     .max_size(50 << 20),
-                            ),
+                            )
+                            .map(desktop_only),
                     )
                     .children(list(document)),
                 |g, _, _| g.samples.kit.files[0].clear(),
@@ -581,7 +591,8 @@ static DROP: Sheet = Sheet {
                         ui.drop_zone("drop-compact", t("添加附件"), take(1))
                             .rule(FileRule::new().max_files(10))
                             .taken(added.len())
-                            .compact(),
+                            .compact()
+                            .map(desktop_only),
                     )
                     .children(list(added))
                     .child(

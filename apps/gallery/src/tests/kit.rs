@@ -305,7 +305,7 @@ fn combobox_offers_the_number_typed(cx: &mut TestAppContext) {
             labels.push(w.find(button()).label().unwrap().to_string());
         })
         .unwrap();
-        cx.simulate_keystrokes(handle.into(), "cmd-a backspace");
+        cx.simulate_keystrokes(handle.into(), "secondary-a backspace");
     }
     assert_eq!(labels, ["字号，12", "字号，13"]);
 }
@@ -542,12 +542,12 @@ fn grid_picker_covers_cells_by_pointer_keys_and_numbers(cx: &mut TestAppContext)
                 w.click("custom", cx);
             },
             &|w, cx| {
-                w.press("cmd-a", cx);
+                w.press("secondary-a", cx);
                 w.input("64", cx);
             },
             &|w, cx| {
                 assert_eq!(w.find("insert").disabled(), Some(true), "64 is too many");
-                w.press("cmd-a", cx);
+                w.press("secondary-a", cx);
                 w.input("12", cx);
             },
             &|w, cx| w.press("enter", cx),
@@ -693,13 +693,13 @@ fn textarea_keeps_line_breaks(cx: &mut TestAppContext) {
             let at = w.find("memo").bounds();
             assert!(at.size.height > px(60.), "{at:?}");
             w.click("memo", cx);
-            w.press("cmd-a", cx);
+            w.press("secondary-a", cx);
         }],
     );
     cx.simulate_input(handle.into(), "甲");
     cx.simulate_keystrokes(handle.into(), "enter");
     cx.simulate_input(handle.into(), "乙");
-    cx.simulate_keystrokes(handle.into(), "cmd-a cmd-c");
+    cx.simulate_keystrokes(handle.into(), "secondary-a secondary-c");
     let copied = cx.read_from_clipboard().and_then(|item| item.text());
     assert_eq!(copied.as_deref(), Some("甲\n乙"));
 }

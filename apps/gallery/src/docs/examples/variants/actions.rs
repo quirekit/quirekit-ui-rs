@@ -4,7 +4,11 @@ use gpui_kit::{Context, div, prelude::*, px};
 use quirekit_ui::{ButtonKind, IconName, toggle_button, tool_button};
 
 impl Guide {
-    pub(super) fn button_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn button_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let more = &self.samples.more;
         let ui = layout.ui;
         let saved = more.saved;
@@ -84,7 +88,7 @@ ui.button("submit", label, ButtonKind::Primary)
         ]
     }
 
-    pub(super) fn tool_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn tool_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let size = layout.tools().target();
         let pages = self.samples.more.pages;
         let expanded = self.samples.more.expanded;
@@ -151,7 +155,11 @@ ui.button("submit", label, ButtonKind::Primary)
         ]
     }
 
-    pub(super) fn toggle_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn toggle_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let more = &self.samples.more;
         let pressed = more.show_marks;
         let show = toggle_button(

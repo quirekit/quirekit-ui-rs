@@ -1,7 +1,7 @@
 use super::super::{Guide, Layout, examples::Story};
 use crate::words::{snippet, t};
-use gpui_kit::{ClipboardItem, Context, ElementId, FontWeight, div, prelude::*, px};
-use quirekit_ui::{ButtonKind, IconName, tool_button};
+use gpui_kit::{Context, ElementId, FontWeight, div, prelude::*, px};
+use quirekit_ui::{ButtonKind, IconName, copy_text, tool_button};
 
 fn action_id(slot: usize, first: &'static str, rest: &'static str) -> ElementId {
     if slot == 0 {
@@ -54,27 +54,32 @@ impl Guide {
                             },
                         )),
                     )
-                    .child(
-                        ui.button(
-                            action_id(slot, "demo-code", "code"),
-                            if expanded {
-                                t("收起代码")
-                            } else {
-                                t("查看代码")
-                            },
-                            ButtonKind::Ghost,
+                    // The document around the examples has their code.
+                    .when(self.embed.is_none(), |s| {
+                        s.child(
+                            ui.button(
+                                action_id(slot, "demo-code", "code"),
+                                if expanded {
+                                    t("收起代码")
+                                } else {
+                                    t("查看代码")
+                                },
+                                ButtonKind::Ghost,
+                            )
+                            .icon(IconName::CodeXml)
+                            .toggled(expanded)
+                            .when(narrow, |b| b.px(px(6.)))
+                            .on_click(cx.listener(
+                                move |this, _, _, cx| {
+                                    if !this.open_code.insert(slot) {
+                                        this.open_code.remove(&slot);
+                                    }
+                                    this.copied = None;
+                                    cx.notify();
+                                },
+                            )),
                         )
-                        .icon(IconName::CodeXml)
-                        .toggled(expanded)
-                        .when(narrow, |b| b.px(px(6.)))
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            if !this.open_code.insert(slot) {
-                                this.open_code.remove(&slot);
-                            }
-                            this.copied = None;
-                            cx.notify();
-                        })),
-                    ),
+                    }),
             );
         div()
             .id((self.current.name, slot))
@@ -149,10 +154,14 @@ impl Guide {
             } else {
                 IconName::Copy
             })
-            .on_click(cx.listener(move |this, _, _, cx| {
-                cx.write_to_clipboard(ClipboardItem::new_string(source.clone()));
-                this.copied = Some(slot);
-                cx.notify();
+            .on_click(cx.listener(move |_, _, window, cx| {
+                let guide = cx.weak_entity();
+                copy_text(source.clone(), window, cx, move |_, cx| {
+                    let _ = guide.update(cx, |this, cx| {
+                        this.copied = Some(slot);
+                        cx.notify();
+                    });
+                });
             }));
         div()
             .mt(px(6.))

@@ -1,18 +1,23 @@
 //! Pages that keep their entry, reference text and running examples in one place.
+mod buttons;
 mod comments;
 mod data;
 mod display;
 mod editor;
 mod extra;
 mod feedback;
+mod fields;
 mod files;
 mod forms;
+mod marks;
 mod nested;
 mod overlays;
 mod pickers;
+mod popups;
 mod presets;
 mod selecting;
 mod state;
+mod tools;
 mod values;
 mod viewing;
 
@@ -21,7 +26,7 @@ pub use viewing::picture;
 
 use super::{
     Guide, Layout,
-    catalog::{Demo, Entry, Parameter},
+    catalog::{Entry, Parameter, page},
     examples::Story,
 };
 use gpui_kit::{
@@ -41,14 +46,11 @@ pub struct Sheet {
     pub stories: fn(&Guide, Layout, &Context<Guide>) -> Vec<Story>,
 }
 
-impl PartialEq for Sheet {
-    fn eq(&self, other: &Self) -> bool {
-        self.name == other.name
-    }
-}
-
-impl Eq for Sheet {}
-
+pub(super) const BUTTONS: &[Entry] = buttons::ENTRIES;
+pub(super) const FIELDS: &[Entry] = fields::ENTRIES;
+pub(super) const POPUPS: &[Entry] = popups::ENTRIES;
+pub(super) const TOOLS: &[Entry] = tools::ENTRIES;
+pub(super) const MARKS: &[Entry] = marks::ENTRIES;
 pub(super) const DISPLAY: &[Entry] = display::ENTRIES;
 pub(super) const FEEDBACK: &[Entry] = feedback::ENTRIES;
 pub(super) const VALUES: &[Entry] = values::ENTRIES;
@@ -61,19 +63,12 @@ pub(super) const SHEETS: &[Entry] = forms::SHEETS;
 pub(super) const FILES: &[Entry] = files::ENTRIES;
 pub(super) const COMMENTS: &[Entry] = comments::ENTRIES;
 
-/// An entry of the directory that opens a sheet.
-pub const fn page(sheet: &'static Sheet, label: &'static str, summary: &'static str) -> Entry {
-    Entry {
-        demo: Demo::Kit(sheet),
-        name: sheet.name,
-        label,
-        summary,
-        tip: "",
-        code: "",
-    }
-}
-
 const STILL: &[(&str, &str)] = &[("Tab", "不接收焦点，直接跳到下一项控件。")];
+const ROW_OF_BUTTONS: &[(&str, &str)] = &[
+    ("Tab", "按顺序访问可用按钮。"),
+    ("Shift + Tab", "返回上一个可用按钮。"),
+    ("Space / Enter", "激活当前按钮。"),
+];
 /// The keys of anything that is pressed.
 pub const PRESS: &[(&str, &str)] = &[
     ("Tab", "按顺序访问可用按钮。"),
@@ -84,6 +79,24 @@ pub const ID: Parameter = (
     "Into<ElementId>",
     "必填",
     "同级唯一且稳定。重新渲染时沿用同一个标识。",
+);
+const STABLE_ID: Parameter = (
+    "id",
+    "Into<ElementId>",
+    "必填",
+    "同级唯一且稳定。修改标签或切换主题时沿用同一个标识。",
+);
+const INERT: Parameter = (
+    ".disabled",
+    "bool",
+    "false",
+    "保持当前值，阻止点击和键盘激活。",
+);
+const STYLE: Parameter = (
+    "style",
+    "Into<ToolStyle>",
+    "必填",
+    "传入主题色使用桌面密度，或传入 ToolStyle::touch(colors)。",
 );
 const LABEL: Parameter = (
     "label",
@@ -158,6 +171,9 @@ fn text(ui: quirekit_ui::Controls, text: impl Into<SharedString>) -> AnyElement 
         .child(text.into())
         .into_any_element()
 }
+
+/// A browser gives no path to a file, so examples that take files cannot run there.
+const TAKES_FILES: bool = !cfg!(target_family = "wasm");
 
 type Run = Box<dyn Fn(&mut Window, &mut App)>;
 

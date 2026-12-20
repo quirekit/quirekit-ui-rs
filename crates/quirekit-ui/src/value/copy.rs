@@ -1,5 +1,5 @@
 use crate::{ButtonKind, ControlSize, Controls, IconName};
-use gpui_kit::{App, ClipboardItem, ElementId, SharedString, Window, prelude::*};
+use gpui_kit::{App, ElementId, SharedString, Window, prelude::*};
 use std::time::Duration;
 
 /// How long the button shows that it has copied.
@@ -43,24 +43,26 @@ impl RenderOnce for CopyButton {
             .sized(ControlSize::Xs)
             .icon_button(self.id, label, icon, ButtonKind::Ghost)
             .text_color(self.ui.colors.menu_ink())
-            .on_click(move |_, _, cx| {
-                cx.write_to_clipboard(ClipboardItem::new_string(self.text.to_string()));
-                let press = copied.update(cx, |copied, cx| {
-                    *copied = copied.wrapping_add(1).max(1);
-                    cx.notify();
-                    *copied
-                });
-                let copied = copied.downgrade();
-                cx.spawn(async move |cx| {
-                    cx.background_executor().timer(COPIED).await;
-                    let _ = copied.update(cx, |copied, cx| {
-                        if *copied == press {
-                            *copied = 0;
-                            cx.notify();
-                        }
+            .on_click(move |_, window, cx| {
+                let copied = copied.clone();
+                crate::copy_text(self.text.to_string(), window, cx, move |_, cx| {
+                    let press = copied.update(cx, |copied, cx| {
+                        *copied = copied.wrapping_add(1).max(1);
+                        cx.notify();
+                        *copied
                     });
-                })
-                .detach();
+                    let copied = copied.downgrade();
+                    cx.spawn(async move |cx| {
+                        cx.background_executor().timer(COPIED).await;
+                        let _ = copied.update(cx, |copied, cx| {
+                            if *copied == press {
+                                *copied = 0;
+                                cx.notify();
+                            }
+                        });
+                    })
+                    .detach();
+                });
             })
     }
 }

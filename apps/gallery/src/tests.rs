@@ -3,6 +3,7 @@ mod cursors;
 mod dates;
 mod docs;
 mod editor;
+mod embed;
 mod kit;
 mod long;
 mod marks;
@@ -74,7 +75,7 @@ fn stepper_stops_at_both_ends(cx: &mut TestAppContext) {
 fn replacing_text_survives_style_reset_and_theme_change(cx: &mut TestAppContext) {
     with_gallery(cx, |window, cx, view| {
         window.click("title", cx);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         window.input("初雪 · QuireKit", cx);
         window.click("underline", cx);
         let dark = cx.theme().is_dark();

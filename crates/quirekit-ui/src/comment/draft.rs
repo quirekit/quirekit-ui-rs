@@ -122,6 +122,7 @@ impl RenderOnce for CommentDraft {
                 (true, ready, busy),
                 send,
                 self.cancel,
+                cx,
             )
         });
         let composer = div()

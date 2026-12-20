@@ -84,10 +84,7 @@ pub fn pages_show_all_sections(cx: &mut TestAppContext, of: impl Fn(&str) -> boo
     for (width, height) in [(1060., 1200.), (360., 740.)] {
         with_viewport(cx, width, height, |w, cx, _| {
             w.click("docs", cx);
-            for name in crate::docs::kit_pages(cx)
-                .into_iter()
-                .filter(|name| of(name))
-            {
+            for name in crate::docs::pages(cx).into_iter().filter(|name| of(name)) {
                 if width < 700. {
                     w.click("directory", cx);
                 }
@@ -113,4 +110,16 @@ pub fn pages_show_all_sections(cx: &mut TestAppContext, of: impl Fn(&str) -> boo
             }
         });
     }
+}
+
+/// The text of every page in both languages, for pages outside the window.
+pub fn guide_data() -> serde_json::Value {
+    let mut cx = TestAppContext::single();
+    let (handle, gallery) = open_gallery(&mut cx, 1060., 800.);
+    cx.update_window(handle.into(), |_, window, cx| {
+        gallery.update(cx, |gallery, cx| gallery.open_guide(window, cx));
+        let guide = gallery.read(cx).guide.clone().expect("the open guide");
+        crate::docs::record::record(&guide, cx)
+    })
+    .expect("the window of the gallery")
 }

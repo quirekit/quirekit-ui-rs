@@ -9,15 +9,22 @@ description = "Examples, parameters and interaction notes for every QuireKit UI 
 
 [features]
 # Opens pages and reads cursors in tests, also for the applications that add pages.
-test-support = ["gpui-kit/test-support"]
+test-support = ["gpui-kit/test-support", "dep:serde_json"]
 
 [dependencies]
 # On Linux, windows open under X11 as well as Wayland.
 gpui-kit = { workspace = true, features = ["x11"] }
 quirekit-ui.workspace = true
+serde_json = { version = "1", optional = true }
 
 [dev-dependencies]
 gpui-kit = { workspace = true, features = ["test-support"] }
+serde_json = "1"
 
 [target.'cfg(target_os = "ios")'.dependencies]
 gpui_platform = { version = "=0.3.0", default-features = false, features = ["runtime_shaders"] }
+
+# Writes the text of every page as data for the documentation site.
+[[example]]
+name = "guide-data"
+required-features = ["test-support"]

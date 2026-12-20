@@ -4,7 +4,7 @@ use gpui_kit::{Context, div, prelude::*, px};
 use quirekit_ui::{ButtonKind, Feedback};
 
 impl Guide {
-    pub(super) fn input_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn input_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let more = &self.samples.more;
         let ui = layout.ui;
         let search = ui
@@ -73,7 +73,7 @@ ui.input("query", "搜索文档标题", &self.query).clearable(true)"#,
         ]
     }
 
-    pub(super) fn field_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn field_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let more = &self.samples.more;
         let ui = layout.ui;
         let hint = ui.switch(

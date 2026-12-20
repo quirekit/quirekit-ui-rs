@@ -5,8 +5,8 @@ mod popover;
 mod tooltip;
 
 use super::{Guide, Layout, Story, variants::stack};
+use crate::INKS;
 use crate::words::t;
-use crate::{INKS, docs::catalog::Demo};
 use gpui_kit::{
     App, AppContext, Context, Entity, SharedString, Subscription, Window,
     component::input::{InputEvent, InputState},
@@ -25,13 +25,13 @@ pub(super) const FONTS: [(&str, &str); 6] = [
 ];
 
 #[derive(Clone, Copy, PartialEq)]
-pub(super) enum Panel {
+pub(in crate::docs) enum Panel {
     Outline,
     Comments,
     History,
 }
 
-pub(super) struct Overlays {
+pub(in crate::docs) struct Overlays {
     pub font: &'static str,
     pub city: Option<usize>,
     pub street: usize,
@@ -102,22 +102,29 @@ impl Overlays {
         }
     }
 
-    /// Restore the first example of a page. The others carry their own reset.
-    pub fn reset(&mut self, demo: Demo, _: &mut Window, _: &mut Context<Guide>) {
-        match demo {
-            Demo::Select => self.font = FONTS[0].0,
-            Demo::Tabs => self.panel = Panel::Outline,
-            Demo::Tooltip => (self.bold, self.italic) = (true, false),
-            Demo::Popover => {
-                (self.landscape, self.page_number, self.columns) = (false, true, 1);
-            }
-            Demo::Menu => self.last = t("尚未操作"),
-            Demo::Dialog => {
-                self.title = t(NAME).into();
-                self.renaming = false;
-            }
-            _ => {}
-        }
+    pub fn reset_select(&mut self) {
+        self.font = FONTS[0].0;
+    }
+
+    pub fn reset_tabs(&mut self) {
+        self.panel = Panel::Outline;
+    }
+
+    pub fn reset_tooltip(&mut self) {
+        (self.bold, self.italic) = (true, false);
+    }
+
+    pub fn reset_popover(&mut self) {
+        (self.landscape, self.page_number, self.columns) = (false, true, 1);
+    }
+
+    pub fn reset_menu(&mut self) {
+        self.last = t("尚未操作");
+    }
+
+    pub fn reset_dialog(&mut self) {
+        self.title = t(NAME).into();
+        self.renaming = false;
     }
 }
 

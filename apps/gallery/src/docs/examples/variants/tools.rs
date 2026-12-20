@@ -65,7 +65,11 @@ const HIGHLIGHT: [Swatch; 4] = [
 ];
 
 impl Guide {
-    pub(super) fn stepper_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn stepper_variants(
+        &self,
+        layout: Layout,
+        cx: &Context<Self>,
+    ) -> [Story; 2] {
         let more = &self.samples.more;
         let copies = stepper(
             "copies",
@@ -120,7 +124,7 @@ impl Guide {
         ]
     }
 
-    pub(super) fn icon_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn icon_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let more = &self.samples.more;
         let direction = named(DIRECTION);
         let pair = icon_choices(
@@ -179,7 +183,7 @@ impl Guide {
         ]
     }
 
-    pub(super) fn color_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
+    pub(in crate::docs) fn color_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let more = &self.samples.more;
         let paper = swatches(
             "paper",

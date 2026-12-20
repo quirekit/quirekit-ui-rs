@@ -5697,6 +5697,7 @@ dependencies = [
  "gpui-kit",
  "gpui_platform",
  "quirekit-ui",
+ "serde_json",
 ]
 
 [[package]]
@@ -5718,8 +5719,11 @@ dependencies = [
  "gpui-kit",
  "image",
  "jiff 1.1.1",
+ "js-sys",
  "objc2-app-kit 0.3.2",
  "serde_json",
+ "wasm-bindgen-futures",
+ "web-sys",
  "web-time",
 ]
 

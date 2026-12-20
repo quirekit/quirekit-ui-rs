@@ -38,14 +38,14 @@ fn a_form_is_checked_then_saved_once(cx: &mut TestAppContext) {
         &[
             &|w, cx| w.click("form-title", cx),
             &|w, cx| {
-                w.press("cmd-a", cx);
+                w.press("secondary-a", cx);
                 w.input("短题", cx);
             },
             &|w, cx| w.press("enter", cx),
             &|w, cx| {
                 assert_eq!(says(w, "form-saved"), "尚未保存", "too short to save");
                 // The field with the error has the keyboard.
-                w.press("cmd-a", cx);
+                w.press("secondary-a", cx);
                 w.input("年度设计回顾", cx);
             },
             &|w, cx| {
@@ -73,7 +73,7 @@ fn a_rule_may_take_time(cx: &mut TestAppContext) {
         assert!(w.try_find("field-busy").is_none());
         assert_eq!(says(w, wrong), wrong);
         // The field has the keyboard, and what it said stays while it is checked.
-        w.press("cmd-a", cx);
+        w.press("secondary-a", cx);
         w.input("年度设计", cx);
         w.render_frame(cx);
         assert!(w.try_find(wrong).is_some());
@@ -102,7 +102,7 @@ fn a_failed_save_keeps_what_was_typed(cx: &mut TestAppContext) {
     later(cx, handle, |w, cx| {
         assert_eq!(says(w, "form-saved"), "尚未保存");
         // The title has the keyboard again, for the host refused it.
-        w.press("cmd-a", cx);
+        w.press("secondary-a", cx);
         w.input("另一个标题", cx);
         w.click(("form-outcome", 0usize), cx);
         w.click("form-submit", cx);
@@ -296,7 +296,7 @@ fn a_discussion_is_answered_and_names_people(cx: &mut TestAppContext) {
             &|w, cx| w.press("enter", cx),
             &|w, cx| {
                 assert!(w.try_find("mentions").is_none(), "a name was put in");
-                w.press("cmd-enter", cx);
+                w.press("secondary-enter", cx);
             },
             &|w, cx| {
                 let mut thread = w.within("comment-demo");
@@ -325,13 +325,13 @@ fn a_person_named_stays_one_piece_while_edited(cx: &mut TestAppContext) {
         &[
             &|w, cx| w.within("comment-demo").click("comment-more-m2", cx),
             &|w, cx| w.click(("item", 0usize), cx),
-            &|w, cx| w.press("cmd-a", cx),
+            &|w, cx| w.press("secondary-a", cx),
             &|w, cx| w.press("right", cx),
             // Back over "，以公告为准。" and " 核对", then the name as a whole.
             &|w, cx| (0..10).for_each(|_| w.press("backspace", cx)),
             &|w, cx| w.press("backspace", cx),
             &|w, cx| w.input("大家", cx),
-            &|w, cx| w.press("cmd-enter", cx),
+            &|w, cx| w.press("secondary-enter", cx),
         ],
     );
     later(cx, handle, |w, _| {

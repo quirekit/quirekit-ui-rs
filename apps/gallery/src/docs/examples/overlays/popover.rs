@@ -5,11 +5,7 @@ use gpui_kit::{Anchor, AnyElement, Context, div, prelude::*, px, rgb};
 use quirekit_ui::{ButtonKind, Choice, IconName, swatches};
 
 impl Guide {
-    pub(in crate::docs::examples) fn page_options(
-        &self,
-        layout: Layout,
-        cx: &Context<Self>,
-    ) -> AnyElement {
+    pub(in crate::docs) fn page_options(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let over = &self.samples.over;
         let ui = layout.ui;
         let trigger = ui
@@ -82,7 +78,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(in crate::docs::examples) fn popover_variants(
+    pub(in crate::docs) fn popover_variants(
         &self,
         layout: Layout,
         cx: &Context<Self>,

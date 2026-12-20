@@ -4,12 +4,12 @@ mod groups;
 mod text;
 mod tools;
 
-use super::{Demo, Guide, Layout, Story};
+use super::{Guide, Layout, Story};
 use crate::words::t;
 use gpui_kit::{Context, Entity, Window, component::input::InputState, div, prelude::*, px};
 
 /// Values in secondary examples are independent, even for two examples of one control.
-pub(super) struct Variations {
+pub(in crate::docs) struct Variations {
     saved: bool,
     busy: bool,
     pages: u16,
@@ -96,34 +96,4 @@ pub(super) fn stack() -> gpui_kit::Div {
         .flex_col()
         .items_center()
         .gap(px(12.))
-}
-
-impl Guide {
-    pub(super) fn variations(&self, layout: Layout, cx: &Context<Self>) -> Vec<Story> {
-        match self.current.demo {
-            Demo::Button => self.button_variants(layout, cx).into(),
-            Demo::ToolButton => self.tool_variants(layout, cx).into(),
-            Demo::ToggleButton => self.toggle_variants(layout, cx).into(),
-            Demo::Input => self.input_variants(layout, cx).into(),
-            Demo::Field => self.field_variants(layout, cx).into(),
-            Demo::Checkbox => self.checkbox_variants(layout, cx),
-            Demo::Switch => self.switch_variants(layout, cx).into(),
-            Demo::RadioGroup => self.radio_variants(layout, cx).into(),
-            Demo::Segmented => self.segment_variants(layout, cx).into(),
-            Demo::Stepper => self.stepper_variants(layout, cx).into(),
-            Demo::IconChoices => self.icon_variants(layout, cx).into(),
-            Demo::Select => self.select_variants(layout, cx).into(),
-            Demo::Tabs => self.tab_variants(layout, cx).into(),
-            Demo::Tooltip => self.tooltip_variants(layout, cx).into(),
-            Demo::Popover => self.popover_variants(layout, cx).into(),
-            Demo::Menu => self.menu_variants(layout, cx).into(),
-            Demo::Dialog => self.dialog_variants(layout, cx).into(),
-            Demo::Swatches => self.color_variants(layout, cx).into(),
-            Demo::Icon => self.icon_layers(layout, cx).into(),
-            Demo::FileIcon => self.file_variants(layout).into(),
-            Demo::Spinner => self.spinner_variants(layout, cx).into(),
-            Demo::Logo => self.logo_variants(layout).into(),
-            Demo::Kit(_) => Vec::new(),
-        }
-    }
 }

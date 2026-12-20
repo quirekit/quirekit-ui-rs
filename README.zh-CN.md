@@ -149,13 +149,20 @@ sh scripts/web-gallery.sh
 python3 -m http.server 8473 --bind 127.0.0.1 --directory target/web-gallery
 ```
 
+文档站为每个组件准备了中英文页面，里面嵌入可操作的组件目录。构建需要同样的工具，参数是网站将来的地址：
+
+```sh
+sh scripts/docs-site.sh http://localhost:8474
+python3 -m http.server 8474 --bind 127.0.0.1 --directory target/docs-site
+```
+
 ## 平台
 
 | 平台 | 状态 |
 | --- | --- |
 | macOS（Apple 芯片） | 支持，界面在这里使用和检查。 |
-| Windows（x86-64） | 在 Mac 上通过了编译器检查，还没有在 Windows 上链接或打开过程序。 |
-| Linux（x86-64） | 在 Mac 上通过了编译器检查，还没有在 Linux 上链接或打开过程序。 |
+| Windows（x86-64） | 可以在 Windows 上编译，界面还没有人工打开检查过。 |
+| Linux（x86-64） | 可以在 Linux 上编译，界面还没有人工打开检查过。 |
 | iOS | 组件目录有 iOS 入口，代码通过了编译器检查，还没有在设备或模拟器上打开过。 |
 | 浏览器 | 组件目录可以在 Chromium 里运行。不能选择文件，读屏软件读不到内容。还没有在 Safari 和 Firefox 里试过。 |
 

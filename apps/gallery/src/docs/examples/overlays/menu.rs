@@ -4,11 +4,7 @@ use gpui_kit::{AnyElement, Context, prelude::*};
 use quirekit_ui::{ButtonKind, IconName, MenuItem};
 
 impl Guide {
-    pub(in crate::docs::examples) fn document_menu(
-        &self,
-        layout: Layout,
-        cx: &Context<Self>,
-    ) -> AnyElement {
+    pub(in crate::docs) fn document_menu(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         let choose = |label: &'static str| {
             MenuItem::new(label).on_select(run(cx, move |this, _, _| {
                 this.samples.over.last = label;
@@ -41,11 +37,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(in crate::docs::examples) fn menu_variants(
-        &self,
-        layout: Layout,
-        cx: &Context<Self>,
-    ) -> [Story; 2] {
+    pub(in crate::docs) fn menu_variants(&self, layout: Layout, cx: &Context<Self>) -> [Story; 2] {
         let over = &self.samples.over;
         let ui = layout.ui;
         let zoom = |value: u16| {

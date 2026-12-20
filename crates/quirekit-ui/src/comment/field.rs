@@ -302,6 +302,7 @@ pub(super) fn buttons(
     (hinted, ready, busy): (bool, bool, bool),
     submit: Run,
     cancel: Run,
+    cx: &App,
 ) -> Div {
     div()
         .flex()
@@ -311,7 +312,7 @@ pub(super) fn buttons(
         .justify_end()
         .gap(px(4.))
         .when(hinted && !ui.touch, |s| {
-            let keys = if cfg!(target_os = "macos") {
+            let keys = if cx.platform_info().is_mac() {
                 crate::locale().comment.send_command
             } else {
                 crate::locale().comment.send_control

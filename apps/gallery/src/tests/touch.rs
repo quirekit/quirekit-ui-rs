@@ -76,7 +76,7 @@ fn compose_chinese_and_extend_selection_by_touch(cx: &mut TestAppContext) {
             window.render_frame(cx);
             let field = window.find("title").bounds();
             tap(window, cx, field.center());
-            window.press("cmd-a", cx);
+            window.press("secondary-a", cx);
             let title = view.read(cx).title.clone();
             title.update(cx, |input, cx| {
                 input.replace_and_mark_text_in_range(None, "su", Some(2..2), window, cx);

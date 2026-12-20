@@ -4,7 +4,7 @@ use super::{
 };
 use crate::words::t;
 use gpui_kit::{
-    Context, FontWeight, ScrollHandle, Subscription, WeakEntity, Window,
+    App, Context, FontWeight, ScrollHandle, Subscription, WeakEntity, Window,
     base::TestSupportExt as _,
     component::{
         button::{Button, ButtonVariants},
@@ -26,11 +26,11 @@ pub(super) struct Directory {
     _search_events: Subscription,
 }
 
-fn hint() -> &'static str {
-    if cfg!(target_os = "macos") {
+fn hint(cx: &App) -> &'static str {
+    if cx.platform_info().is_mac() {
         t("搜索组件　⌘K")
     } else {
-        t("搜索组件")
+        t("搜索组件　Ctrl K")
     }
 }
 
@@ -41,7 +41,7 @@ impl Directory {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let search = cx.new(|cx| InputState::new(window, cx).placeholder(hint()));
+        let search = cx.new(|cx| InputState::new(window, cx).placeholder(hint(cx)));
         let events = cx.subscribe_in(
             &search,
             window,
@@ -70,9 +70,22 @@ impl Directory {
     }
 
     pub(super) fn relabel(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.search
-            .update(cx, |search, cx| search.set_placeholder(hint(), window, cx));
+        self.search.update(cx, |search, cx| {
+            search.set_placeholder(hint(cx), window, cx)
+        });
         cx.notify();
+    }
+
+    /// Mark an entry that was opened from elsewhere, and bring it into view.
+    pub(super) fn reveal(&mut self, entry: &'static Entry, cx: &mut Context<Self>) {
+        self.current = entry;
+        // The title of a group is a line of its own.
+        let mut lines = groups(cx).flat_map(|(_, parts)| {
+            std::iter::once(None).chain(parts.iter().copied().flatten().map(Some))
+        });
+        if let Some(line) = lines.position(|it| it.is_some_and(|it| it.name == entry.name)) {
+            self.list_scroll.scroll_to_item(line);
+        }
     }
 
     /// Mark the entry here, then open it in the guide, which must not update this view again.
@@ -203,7 +216,7 @@ impl Directory {
         cx: &Context<Self>,
     ) -> Button {
         let colors = layout.colors;
-        let selected = self.current.demo == entry.demo;
+        let selected = self.current.name == entry.name;
         Button::new(entry.name)
             .ghost()
             .cursor_pointer()

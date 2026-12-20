@@ -141,11 +141,11 @@ fn input_examples_support_clear_and_switching_to_read_only(cx: &mut TestAppConte
         assert_eq!(w.find("search-title").focused(), Some(true));
         assert_eq!(w.find("search-title").value(), Some(""));
         w.click("edit-name", cx);
-        w.press("cmd-a", cx);
+        w.press("secondary-a", cx);
         w.input("文集", cx);
         w.click("readonly", cx);
         w.click("edit-name", cx);
-        w.press("cmd-a", cx);
+        w.press("secondary-a", cx);
         w.input("改名", cx);
         assert_eq!(w.find("edit-name").value(), Some("文集"));
         w.click(("reset", 2usize), cx);

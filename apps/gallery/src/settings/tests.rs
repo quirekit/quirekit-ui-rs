@@ -12,7 +12,7 @@ fn formatting_draft_cancels_or_commits_as_one_change(cx: &mut TestAppContext) {
             window.click("settings", cx);
             assert_eq!(window.find("apply").disabled(), Some(true));
             window.click("draft-title", cx);
-            window.press("cmd-a", cx);
+            window.press("secondary-a", cx);
             window.input("雨后的平江路", cx);
             window.click("align-center", cx);
             window.click("spacing-loose", cx);
@@ -45,7 +45,7 @@ fn empty_draft_is_invalid_and_preview_can_be_paused(cx: &mut TestAppContext) {
         window.click("settings", cx);
         assert_eq!(window.find("draft-title").bounds().size.height, px(28.));
         window.click("draft-title", cx);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         window.press("backspace", cx);
         assert_eq!(window.find("apply").disabled(), Some(true));
         assert!(
@@ -171,7 +171,7 @@ fn applying_a_draft_waits_for_the_input_method_to_commit(cx: &mut TestAppContext
         window.click("settings", cx);
         window.click("align-right", cx);
         window.click("draft-title", cx);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         let title = view.read(cx).draft.as_ref().unwrap().title.clone();
         title.update(cx, |state, cx| {
             state.replace_and_mark_text_in_range(None, "ping", Some(4..4), window, cx);
@@ -182,7 +182,7 @@ fn applying_a_draft_waits_for_the_input_method_to_commit(cx: &mut TestAppContext
         window.press("escape", cx);
         assert!(view.read(cx).draft.is_some());
         assert!(!title.read(cx).is_composing());
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         title.update(cx, |state, cx| {
             state.replace_and_mark_text_in_range(None, "pingjiang", Some(9..9), window, cx);
             state.replace_text_in_range(None, "平江", window, cx);

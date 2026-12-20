@@ -4,7 +4,7 @@ use gpui_kit::{AnyElement, Context, div, prelude::*, px};
 use quirekit_ui::CheckboxState;
 
 impl Guide {
-    pub(super) fn checkboxes(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn checkboxes(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         use CheckboxState::{Checked, Indeterminate, Unchecked};
         let checks = self.samples.checks;
         let aggregate = match checks {
@@ -73,7 +73,7 @@ impl Guide {
             .into_any_element()
     }
 
-    pub(super) fn switches(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
+    pub(in crate::docs) fn switches(&self, layout: Layout, cx: &Context<Self>) -> AnyElement {
         div()
             .w_full()
             .max_w(px(268.))

@@ -149,13 +149,20 @@ sh scripts/web-gallery.sh
 python3 -m http.server 8473 --bind 127.0.0.1 --directory target/web-gallery
 ```
 
+The documentation site has a page for every component, in both languages, with the gallery running inside it. It needs the same tools. Give it the address it will have:
+
+```sh
+sh scripts/docs-site.sh http://localhost:8474
+python3 -m http.server 8474 --bind 127.0.0.1 --directory target/docs-site
+```
+
 ## Platforms
 
 | Platform | State |
 | --- | --- |
 | macOS, Apple silicon | Supported. The interface is used and checked here. |
-| Windows, x86-64 | The code passes the compiler's checks from a Mac. No program has been linked or opened on Windows yet. |
-| Linux, x86-64 | The code passes the compiler's checks from a Mac. No program has been linked or opened on Linux yet. |
+| Windows, x86-64 | Compiles on Windows. Nobody has opened and checked the interface there yet. |
+| Linux, x86-64 | Compiles on Linux. Nobody has opened and checked the interface there yet. |
 | iOS | The gallery has an entry for it, and the code passes the compiler's checks. It has not been opened on a device or simulator. |
 | Browser | The gallery runs in Chromium. Choosing files does not work, and the page cannot be read by a screen reader. Safari and Firefox have not been tried. |
 

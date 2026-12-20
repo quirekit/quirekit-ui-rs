@@ -108,9 +108,35 @@ fn every_part_has_its_cursor(cx: &mut TestAppContext) {
     has_cursors(cx, PARTS);
 }
 
+/// Basic controls, whose cursors are checked by element in `cursors`.
+const ELSEWHERE: &[&str] = &[
+    "Button",
+    "ToolButton",
+    "ToggleButton",
+    "Input",
+    "Field",
+    "Checkbox",
+    "Switch",
+    "RadioGroup",
+    "Segmented",
+    "Select",
+    "Tabs",
+    "Tooltip",
+    "Popover",
+    "Menu",
+    "Dialog",
+    "Stepper",
+    "IconChoices",
+    "Swatches",
+    "Icon",
+    "FileIcon",
+    "Spinner",
+    "Logo",
+];
+
 #[gpui_kit::test]
 fn a_page_to_press_declares_its_cursors(cx: &mut TestAppContext) {
-    declares_cursors(cx, PARTS, |_| true);
+    declares_cursors(cx, PARTS, |page| !ELSEWHERE.contains(&page));
 }
 
 /// What is held keeps its cursor after the pointer leaves it.

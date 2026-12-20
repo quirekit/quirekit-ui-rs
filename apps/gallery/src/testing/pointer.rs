@@ -145,7 +145,7 @@ pub fn has_cursors(cx: &mut TestAppContext, parts: &[Parts]) {
 /// A page with something to press, if `of` picks it, is among these parts.
 pub fn declares_cursors(cx: &mut TestAppContext, parts: &[Parts], of: impl Fn(&str) -> bool) {
     let mut missing = Vec::new();
-    for page in cx.update(|cx| crate::docs::kit_pages(cx)) {
+    for page in cx.update(|cx| crate::docs::pages(cx)) {
         if !of(page) || parts.iter().any(|(name, ..)| *name == page) {
             continue;
         }
