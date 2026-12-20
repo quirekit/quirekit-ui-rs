@@ -6,6 +6,8 @@ publish.workspace = true
 license = "MIT"
 authors = ["Wang Yishuai (王一帅)"]
 description = "Native controls for editors and document tools, built on GPUI Kit"
+repository = "https://github.com/quirekit/quirekit-ui-rs"
+homepage = "https://design.quirekit.com/en/gpui/"
 keywords = ["gpui", "ui", "gui", "editor", "components"]
 categories = ["gui"]
 

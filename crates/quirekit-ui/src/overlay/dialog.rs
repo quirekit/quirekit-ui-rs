@@ -6,10 +6,29 @@ use super::{
 use crate::IconName;
 use crate::{ButtonKind, Controls, tool_button};
 use gpui_kit::{
-    Animation, AnimationExt, AnyElement, App, ElementId, FocusHandle, FontWeight, MouseButton,
-    Pixels, SharedString, Size, TestSupportExt, Window, base, div, prelude::*, px,
+    Animation, AnimationExt, AnyElement, App, ElementId, FocusHandle, FontWeight, Global,
+    KeyBinding, MouseButton, NoAction, Pixels, SharedString, Size, TestSupportExt, Window, base,
+    div, prelude::*, px,
 };
 use std::rc::Rc;
+
+/// The content of a dialog without a main action.
+const CONTENT: &str = "QuireDialogContent";
+
+struct Bound;
+
+impl Global for Bound {}
+
+/// Binds the keys once per app.
+pub(crate) fn bind(cx: &mut App) {
+    if cx.has_global::<Bound>() {
+        return;
+    }
+    cx.set_global(Bound);
+    // Enter goes to the content as a plain key. Otherwise this dialog, or one
+    // around it, would take it to confirm.
+    cx.bind_keys([KeyBinding::new("enter", NoAction, Some(CONTENT))]);
+}
 
 type Action = Rc<dyn Fn(&mut Window, &mut App)>;
 
@@ -183,7 +202,8 @@ impl Dialog {
         self
     }
 
-    /// Run the main action when Enter is pressed outside a button.
+    /// Run the main action when Enter is pressed outside a button. Without one,
+    /// the content gets the key.
     pub fn on_confirm(mut self, confirm: impl Fn(&mut Window, &mut App) + 'static) -> Self {
         self.confirm = Some(Rc::new(confirm));
         self
@@ -334,6 +354,14 @@ impl RenderOnce for Dialog {
             .flex_col()
             .map(|s| attach(s, self.side, self.size, view))
             .when(!self.bare, |s| s.pb(edge))
+            .when(self.confirm.is_none(), |s| {
+                s.key_context(CONTENT).on_key_down(|event, _, cx| {
+                    // The page below does not answer it either.
+                    if event.keystroke.key == "enter" {
+                        cx.stop_propagation();
+                    }
+                })
+            })
             .bg(colors.overlay)
             .text_color(colors.text)
             .text_size(ui.font_size())

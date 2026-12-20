@@ -1,4 +1,9 @@
 use super::*;
+use gpui_kit::{
+    Entity,
+    component::input::{InputState, TextareaState},
+};
+use quirekit_ui::ButtonKind;
 use std::time::Duration;
 
 fn item(row: usize) -> gpui_kit::ElementId {
@@ -464,4 +469,286 @@ fn a_dialog_has_the_keyboard_after_the_menu_it_was_opened_from(cx: &mut TestAppC
     // Both change in one frame.
     assert_eq!(show(false, true), (false, true), "in the dialog");
     assert_eq!(show(false, false), (true, true), "on the page again");
+}
+
+#[gpui_kit::test]
+fn a_command_palette_runs_the_command_under_the_keyboard(cx: &mut TestAppContext) {
+    for (typed, keys, done) in [
+        ("pdf", &["enter"][..], true),
+        ("", &["down", "down", "up", "enter"][..], true),
+        ("没有这个命令", &["enter"][..], false),
+    ] {
+        let (handle, _) = open_gallery(cx, 1060., 1000.);
+        cx.update_window(handle.into(), |_, w, cx| {
+            w.render_frame(cx);
+            w.click("docs", cx);
+            open_page(w, "CommandPalette", cx);
+            focus(w, cx, "demo-command-open");
+            w.press("enter", cx);
+        })
+        .unwrap();
+        cx.run_until_parked();
+        cx.simulate_input(handle.into(), typed);
+        cx.run_until_parked();
+        for key in keys {
+            cx.simulate_keystrokes(handle.into(), key);
+            cx.run_until_parked();
+        }
+        cx.update_window(handle.into(), |_, w, cx| {
+            w.render_frame(cx);
+            let open = w.try_find("dialog-panel").is_some();
+            assert_eq!(open, !done, "{typed} {keys:?}");
+            if !open {
+                let said = gpui_kit::component::WindowExt::notifications(w, cx).len();
+                assert_eq!(said, 1, "{typed} {keys:?}");
+                assert_eq!(w.find("demo-command-open").focused(), Some(true));
+            }
+        })
+        .unwrap();
+    }
+}
+
+/// What holds the search box, or the text box, that has the keyboard.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Holder {
+    Dialog,
+    Drawer(quirekit_ui::Side),
+    Popover,
+}
+
+/// A layer on a page, and who answered the Enter key.
+struct Answers {
+    holder: Holder,
+    /// Whether the layer is inside a dialog that has a main action.
+    nested: bool,
+    /// Whether the layer, when it is a dialog, has a main action.
+    confirms: bool,
+    query: Entity<InputState>,
+    lines: Entity<TextareaState>,
+    log: Vec<&'static str>,
+}
+
+impl Render for Answers {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let ui = quirekit_ui::Controls::desktop(quirekit_ui::Colors::current(cx));
+        let view = cx.entity();
+        let note = move |who: &'static str| {
+            let view = view.clone();
+            move |cx: &mut App| view.update(cx, |view, _| view.log.push(who))
+        };
+        let chosen = cx.entity();
+        let choices = ["甲", "乙"].map(|name| quirekit_ui::Choice::new(name, name, name));
+        let content = div()
+            .child(ui.finder(
+                "finder",
+                "搜索",
+                &self.query,
+                choices,
+                &[],
+                move |&name, _, cx| {
+                    chosen.update(cx, |view, _| view.log.push(name));
+                },
+            ))
+            .child(ui.textarea("lines", "简介", &self.lines, 2));
+        let dialog = |side: Option<quirekit_ui::Side>| {
+            let confirm = note("confirm");
+            ui.dialog("inner", "里层", true, |_, _| {})
+                .when_some(side, |s, side| s.side(side))
+                .when(self.confirms, |s| s.on_confirm(move |_, cx| confirm(cx)))
+        };
+        let layer = match self.holder {
+            Holder::Dialog => dialog(None).child(content).into_any_element(),
+            Holder::Drawer(side) => dialog(Some(side)).child(content).into_any_element(),
+            Holder::Popover => ui
+                .popover("inner", ui.button("trigger", "打开", ButtonKind::Neutral))
+                .open(true)
+                .child(content)
+                .into_any_element(),
+        };
+        let (outer, page) = (note("outer"), note("page"));
+        div()
+            .size_full()
+            .on_key_down(move |event, _, cx| {
+                if event.keystroke.key == "enter" {
+                    page(cx);
+                }
+            })
+            .map(|s| match self.nested {
+                false => s.child(layer),
+                true => s.child(
+                    ui.dialog("outer", "外层", true, |_, _| {})
+                        .on_confirm(move |_, cx| outer(cx))
+                        .child(layer),
+                ),
+            })
+    }
+}
+
+const HOLDERS: [Holder; 6] = [
+    Holder::Dialog,
+    Holder::Drawer(quirekit_ui::Side::Start),
+    Holder::Drawer(quirekit_ui::Side::End),
+    Holder::Drawer(quirekit_ui::Side::Top),
+    Holder::Drawer(quirekit_ui::Side::Bottom),
+    Holder::Popover,
+];
+
+/// Presses Enter after `ready` has put the keyboard somewhere.
+fn enter_in(
+    cx: &mut TestAppContext,
+    (holder, nested, confirms): (Holder, bool, bool),
+    ready: impl FnOnce(&Answers, &mut Window, &mut App),
+) -> (Vec<&'static str>, String) {
+    cx.update(|cx| {
+        gpui_kit::init(cx);
+        quirekit_ui::apply_theme(cx);
+    });
+    let (view, cx) = cx.add_window_view(|window, cx| Answers {
+        holder,
+        nested,
+        confirms,
+        query: cx.new(|cx| InputState::new(window, cx)),
+        lines: cx.new(|cx| TextareaState::new(window, cx)),
+        log: Vec::new(),
+    });
+    cx.run_until_parked();
+    cx.update(|window, cx| {
+        let answers = view.read(cx);
+        let copy = Answers {
+            query: answers.query.clone(),
+            lines: answers.lines.clone(),
+            log: Vec::new(),
+            ..*answers
+        };
+        ready(&copy, window, cx);
+    });
+    cx.run_until_parked();
+    cx.simulate_keystrokes("enter");
+    cx.run_until_parked();
+    view.read_with(cx, |view, cx| {
+        (view.log.clone(), view.lines.read(cx).value().to_string())
+    })
+}
+
+fn in_the_search(view: &Answers, window: &mut Window, cx: &mut App) {
+    view.query.focus_handle(cx).focus(window, cx);
+}
+
+/// Only the innermost layer that has something to do answers.
+#[gpui_kit::test]
+fn enter_reaches_the_search_in_every_layer(cx: &mut TestAppContext) {
+    for holder in HOLDERS {
+        for nested in [false, true] {
+            let (log, _) = enter_in(cx, (holder, nested, false), in_the_search);
+            assert_eq!(log, ["甲"], "{holder:?}, nested: {nested}");
+            let (log, _) = enter_in(cx, (holder, nested, false), |view, window, cx| {
+                in_the_search(view, window, cx);
+                window.render_frame(cx);
+                window.press("down", cx);
+            });
+            assert_eq!(log, ["乙"], "{holder:?}, nested: {nested}");
+        }
+    }
+}
+
+#[gpui_kit::test]
+fn enter_still_confirms_a_dialog_with_a_main_action(cx: &mut TestAppContext) {
+    for holder in HOLDERS {
+        if holder == Holder::Popover {
+            continue;
+        }
+        let (log, _) = enter_in(cx, (holder, false, true), in_the_search);
+        assert_eq!(log, ["confirm"], "{holder:?}");
+    }
+}
+
+/// The dialog itself has the keyboard, or the search has nothing to choose.
+#[gpui_kit::test]
+fn enter_stays_in_a_dialog_where_nothing_answers(cx: &mut TestAppContext) {
+    let at = (Holder::Dialog, false, false);
+    let (log, _) = enter_in(cx, at, |_, _, _| {});
+    assert!(log.is_empty(), "{log:?}");
+    for nested in [false, true] {
+        let (log, _) = enter_in(cx, (Holder::Dialog, nested, false), |view, window, cx| {
+            let query = view.query.clone();
+            query.update(cx, |query, cx| query.set_value("丙", window, cx));
+            in_the_search(view, window, cx);
+        });
+        assert!(log.is_empty(), "nested: {nested}, {log:?}");
+    }
+}
+
+#[gpui_kit::test]
+fn enter_breaks_the_line_in_every_layer(cx: &mut TestAppContext) {
+    for holder in HOLDERS {
+        for confirms in [false, true] {
+            let (log, text) = enter_in(cx, (holder, true, confirms), |view, window, cx| {
+                view.lines.focus_handle(cx).focus(window, cx);
+            });
+            assert_eq!((log, text.as_str()), (vec![], "\n"), "{holder:?}");
+        }
+    }
+}
+
+/// The Enter key belongs to the input method until the characters are in.
+#[gpui_kit::test]
+fn enter_chooses_nothing_while_composing(cx: &mut TestAppContext) {
+    use gpui_kit::EntityInputHandler as _;
+    for holder in HOLDERS {
+        let (log, _) = enter_in(cx, (holder, false, false), |view, window, cx| {
+            in_the_search(view, window, cx);
+            view.query.clone().update(cx, |query, cx| {
+                query.replace_and_mark_text_in_range(None, "甲", Some(1..1), window, cx);
+            });
+        });
+        assert!(!log.contains(&"甲"), "{holder:?}, {log:?}");
+    }
+}
+
+/// A list of choices as a phone shows it.
+struct Sheet {
+    chosen: Vec<&'static str>,
+}
+
+impl Render for Sheet {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let ui = quirekit_ui::Controls::touch(quirekit_ui::Colors::current(cx));
+        let choices = ["甲", "乙"].map(|name| quirekit_ui::Choice::new(name, name, name));
+        let submit = cx.listener(|view, chosen: &[&'static str], _, cx| {
+            view.chosen = chosen.to_vec();
+            cx.notify();
+        });
+        ui.choice_picker("sheet", "标签", choices, self.chosen.clone(), submit)
+            .searchable()
+    }
+}
+
+#[gpui_kit::test]
+fn enter_chooses_from_the_search_of_a_sheet(cx: &mut TestAppContext) {
+    cx.update(|cx| {
+        gpui_kit::init(cx);
+        quirekit_ui::apply_theme(cx);
+    });
+    let (view, cx) = cx.add_window_view(|_, _| Sheet { chosen: Vec::new() });
+    cx.run_until_parked();
+    let part = |name| gpui_kit::ElementId::from((gpui_kit::ElementId::from("sheet"), name));
+    cx.update(|window, cx| {
+        window.render_frame(cx);
+        window.click(part("trigger"), cx);
+    });
+    cx.run_until_parked();
+    cx.update(|window, cx| {
+        window.render_frame(cx);
+        window.click(part("query"), cx);
+    });
+    cx.simulate_input("乙");
+    cx.run_until_parked();
+    for key in ["down", "enter"] {
+        cx.update(|window, cx| {
+            window.render_frame(cx);
+            window.press(key, cx);
+        });
+        cx.run_until_parked();
+    }
+    assert_eq!(view.read_with(cx, |view, _| view.chosen.clone()), ["乙"]);
 }

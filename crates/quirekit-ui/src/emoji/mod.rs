@@ -259,6 +259,7 @@ impl RenderOnce for EmojiPicker {
         });
         let jumps: Vec<_> = jumps.collect();
         let (choose, keyed) = (self.choose.clone(), state.clone());
+        let typed = query.clone();
         div()
             .id(self.id)
             .test_support()
@@ -269,6 +270,10 @@ impl RenderOnce for EmojiPicker {
             .flex_col()
             .text_color(colors.text)
             .on_key_down(move |event, window, cx| {
+                // The keys choose among the candidates of the input method.
+                if typed.read(cx).is_composing() {
+                    return;
+                }
                 let key = event.keystroke.key.as_str();
                 match key {
                     "up" | "down" | "left" | "right" => {

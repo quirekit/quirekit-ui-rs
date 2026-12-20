@@ -296,6 +296,10 @@ impl<T: Clone + PartialEq + 'static> RenderOnce for ChoicePicker<T> {
         let keys = {
             let browse = browse.clone();
             move |event: &gpui_kit::KeyDownEvent, window: &mut Window, cx: &mut App| {
+                // The keys choose among the candidates of the input method.
+                if browse.read(cx).query.read(cx).is_composing() {
+                    return;
+                }
                 let forward = match event.keystroke.key.as_str() {
                     "down" => true,
                     "up" => false,

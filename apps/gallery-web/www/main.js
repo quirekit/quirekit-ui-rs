@@ -5,7 +5,7 @@
 //   ?embed                  only its examples, for a frame in another document
 //   ?sample                 the title sample in place of the components
 //
-// A frame tells the document around it { quirekit: "ready" }, { quirekit: "failed" }
+// A frame tells the document around it { quirekit: "loading" } at once, then "ready" or "failed",
 // and { quirekit: "scroll", by }, and follows { quirekit: "theme", dark }.
 const asked = new URLSearchParams(location.search);
 const english = !(asked.get("lang") ?? navigator.language).toLowerCase().startsWith("zh");
@@ -19,6 +19,7 @@ if (!embed) status.textContent = english ? "Loading the components…" : "正在
 const tell = (message) => {
   if (parent !== window) parent.postMessage(message, "*");
 };
+tell({ quirekit: "loading" });
 globalThis.scrollOuterPage = (by) => tell({ quirekit: "scroll", by });
 
 // A frame leaves the keyboard to the document around it until it is pressed.
@@ -58,9 +59,9 @@ const bytes = async (name) => {
 };
 
 try {
-  const fonts = ["NotoSansSC-Regular", "NotoSansSC-Medium", "NotoSansSC-SemiBold", "DejaVuSansMono"];
+  const fonts = ["fonts/NotoSansSC-Regular.ttf", "fonts/NotoSansSC-Medium.ttf", "fonts/NotoSansSC-SemiBold.ttf", "fonts/DejaVuSansMono.ttf"];
   const { default: init, start, appearance } = await import("./gallery.js");
-  const [loaded] = await Promise.all([Promise.all(fonts.map((name) => bytes(`fonts/${name}.ttf`))), init()]);
+  const [loaded] = await Promise.all([Promise.all(fonts.map(bytes)), init()]);
   // The canvas arrives once the graphics are ready.
   new MutationObserver((_, watch) => {
     if (!document.querySelector("canvas")) return;

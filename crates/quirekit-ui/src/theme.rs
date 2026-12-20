@@ -267,6 +267,7 @@ pub fn apply_theme(cx: &mut App) {
     let colors = Colors::current(cx);
     fonts::register(cx);
     crate::toolbar::bind(cx);
+    crate::overlay::bind(cx);
     // Built-in text, such as the menu of a text field, matches this library.
     gpui_kit::component::set_locale(crate::locale().code);
     gpui_kit::component::Theme::update(cx, |theme| {

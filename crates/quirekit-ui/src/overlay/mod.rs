@@ -18,6 +18,7 @@ mod tooltip;
 pub use combobox::Combobox;
 pub use confirm::Confirm;
 pub use context::ContextMenu;
+pub(crate) use dialog::bind;
 pub use dialog::{Dialog, DialogSize, Side};
 pub use floating::FloatingPanel;
 pub(crate) use focus::hold_focus;

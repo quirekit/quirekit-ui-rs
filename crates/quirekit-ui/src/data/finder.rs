@@ -216,6 +216,7 @@ impl RenderOnce for Finder {
         let browse = self.browse.filter(|_| needle.is_empty());
         let (browse, inside) = browse.unzip();
         let choose = self.choose.clone();
+        let typed = self.query.clone();
         div()
             .id(self.id.clone())
             .w_full()
@@ -224,6 +225,8 @@ impl RenderOnce for Finder {
             .min_h_0()
             .on_key_down(
                 move |event, window, cx| match event.keystroke.key.as_str() {
+                    // These keys choose among the candidates of the input method.
+                    _ if typed.read(cx).is_composing() => {}
                     key if inside.is_some() => {
                         if let Some(inside) = inside.as_ref().filter(|_| key == "down") {
                             cx.stop_propagation();

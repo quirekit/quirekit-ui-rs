@@ -47,9 +47,11 @@ jobs:
         run: |
           rustup target add wasm32-unknown-unknown
           cargo clippy --locked -p quirekit-gallery-web --target wasm32-unknown-unknown -- -D warnings
-      # Stops when a text is missing or a link leads nowhere. Nothing is published.
+      # Stops when a text is missing, a link leads nowhere or a page and its Markdown differ. Nothing is published.
       - name: Build the pages of the documentation
         if: runner.os == 'Linux'
-        run: sh scripts/docs-site.sh https://example.com
+        run: |
+          python3 scripts/docs-site/test_build.py
+          sh scripts/docs-site.sh https://example.com
         env:
           PAGES_ONLY: 1
