@@ -52,6 +52,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           python3 scripts/docs-site/test_build.py
+          # The cache brings back the pages of an earlier run, whose folders may differ.
+          rm -rf target/docs-site
           sh scripts/docs-site.sh https://example.com
         env:
           PAGES_ONLY: 1
