@@ -6,6 +6,8 @@ mod installed;
 pub mod outline;
 pub mod paper;
 pub mod paragraph;
+#[cfg(test)]
+mod testing;
 
 pub use installed::{InstalledFont, installed_fonts};
 pub use parley;

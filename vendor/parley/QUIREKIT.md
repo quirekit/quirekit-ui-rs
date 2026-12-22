@@ -14,3 +14,4 @@
 - 不含行间隙的行高：`LineHeight::FaceRelative` 按字体的上伸加下伸取倍数，不取整。用于 Word 的东亚字体行高。
 - 不取整的行高：`LineHeight::UnroundedMetricsRelative` 与 `MetricsRelative` 相同，但不取整到像素。用于 Word 的西文字体行高。
 - 并排的行：调用方可以把几行放在同一高度的不同横向位置（文字绕排在对象两侧）。命中测试和光标找所在行时，同高的行按横坐标取最近的一行（`Layout::line_for_point`）。
+- 首个可用字体的兜底：样式的字体族一个都没装时，行框改用 `sans-serif` 的字体度量，不再用按拉丁字体估出的上伸 0.8、下伸 0.2。浏览器此时也用默认字体。

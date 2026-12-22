@@ -159,8 +159,11 @@ mod tests {
         assert_eq!(font("宋体-简"), Some(songti));
         let arial = font("Arial").expect("macOS has it");
         assert_eq!((arial.chinese.as_deref(), arial.han), (None, false));
-        // Its Chinese name is only in the Mac's own encoding.
-        let heiti = font("STHeiti").expect("macOS has it");
-        assert_eq!(heiti.chinese.as_deref(), Some("华文黑体"));
+        // Its Chinese name is only in the Mac's own encoding. Not every Mac
+        // has it installed.
+        match font("STHeiti") {
+            Some(heiti) => assert_eq!(heiti.chinese.as_deref(), Some("华文黑体")),
+            None => eprintln!("skipped STHeiti: not installed"),
+        }
     }
 }

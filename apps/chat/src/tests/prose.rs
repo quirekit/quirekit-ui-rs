@@ -85,13 +85,13 @@ fn text_is_selected_across_blocks_and_copied(cx: &mut TestAppContext) {
         window.drag(at(1., 10.), at(400., 110.), cx);
         let selected = markdown.read(cx).selected_text();
         assert_eq!(selected.as_deref(), Some("标题\n\n正文粗\n\n一\n二"));
-        window.press("cmd-c", cx);
+        window.press("secondary-c", cx);
         let copied = cx.read_from_clipboard().unwrap().text().unwrap();
         assert_eq!(Some(copied), selected);
 
         click(window, at(5., 55.), cx);
         assert_eq!(markdown.read(cx).selected_text(), None);
-        window.press("cmd-a", cx);
+        window.press("secondary-a", cx);
         assert_eq!(markdown.read(cx).selected_text(), selected);
     });
 }

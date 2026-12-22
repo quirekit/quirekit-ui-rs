@@ -10,9 +10,11 @@ use super::{
     TextEngine, Underline, UnderlinePattern, WrapSide,
 };
 
+use crate::testing::{bundled as engine, system};
+
 fn base() -> SpanStyle {
     SpanStyle {
-        family: Arc::from("PingFang SC"),
+        family: Arc::from("Noto Sans SC"),
         line_scale: Default::default(),
         face_weight: None,
         scripts: Default::default(),
@@ -54,7 +56,7 @@ fn lay(engine: &mut TextEngine, text: &str, width: f32) -> super::Paragraph {
 
 #[test]
 fn hit_testing_finds_the_caret_it_draws() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "轻书远行 QuireKit 原生编辑器 mixes 中文 and English，标点“引号”。";
     let paragraph = lay(&mut engine, text, 160.);
     assert!(paragraph.line_count() > 2);
@@ -68,7 +70,7 @@ fn hit_testing_finds_the_caret_it_draws() {
 
 #[test]
 fn a_soft_break_draws_the_caret_on_either_line() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay(&mut engine, &"字".repeat(30), 160.);
     let end_of_first = paragraph.line_end(Caret::new(0));
     assert!(end_of_first.offset > 0 && end_of_first.offset < 30);
@@ -92,7 +94,7 @@ fn a_soft_break_draws_the_caret_on_either_line() {
 
 #[test]
 fn an_empty_paragraph_has_a_line_and_a_caret() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let empty = lay(&mut engine, "", 300.);
     let one = lay(&mut engine, "字", 300.);
     assert_eq!(empty.len(), 0);
@@ -106,7 +108,7 @@ fn an_empty_paragraph_has_a_line_and_a_caret() {
 
 #[test]
 fn offsets_count_utf16_units() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay(&mut engine, "a😀\u{fffc}b", 300.);
     assert_eq!(paragraph.len(), 5);
     let mut offsets = vec![0];
@@ -120,7 +122,7 @@ fn offsets_count_utf16_units() {
 
 #[test]
 fn moving_by_lines_keeps_the_column_and_leaves_at_the_edges() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay(&mut engine, &"字".repeat(30), 160.);
     let lines = paragraph.line_count();
     let start = Caret::new(3);
@@ -143,7 +145,7 @@ fn moving_by_lines_keeps_the_column_and_leaves_at_the_edges() {
 
 #[test]
 fn selection_covers_each_line_it_touches() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay(&mut engine, &"字".repeat(30), 160.);
     let rects = paragraph.selection_rects(2..paragraph.len() - 2);
     assert_eq!(rects.len(), paragraph.line_count());
@@ -152,7 +154,7 @@ fn selection_covers_each_line_it_touches() {
 
 #[test]
 fn styled_spans_pick_their_faces() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let bold = SpanStyle {
         weight: 700.,
         ..base()
@@ -179,7 +181,7 @@ fn styled_spans_pick_their_faces() {
 
 #[test]
 fn underlines_sit_under_the_baseline_not_the_line_box() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = engine.paragraph(
         &[Span {
             text: "你好 typing",
@@ -211,7 +213,7 @@ fn underlines_sit_under_the_baseline_not_the_line_box() {
 
 #[test]
 fn line_extents_tile_the_paragraph() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "轻书远行的编辑器在原生窗口里排版中文与 English 混合的段落，".repeat(6);
     let paragraph = lay(&mut engine, &text, 240.);
     let extents: Vec<_> = paragraph.line_extents().collect();
@@ -226,7 +228,7 @@ fn line_extents_tile_the_paragraph() {
 
 #[test]
 fn a_word_longer_than_the_line_breaks_inside_itself() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "the longdocumentdocumentdocument runs to pages";
     let width = 120.;
     let paragraph = lay(&mut engine, text, width);
@@ -240,7 +242,7 @@ fn a_word_longer_than_the_line_breaks_inside_itself() {
 
 #[test]
 fn the_caret_is_as_tall_as_the_text_beside_it_not_the_line() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let big = SpanStyle {
         size: 32.,
         ..base()
@@ -297,7 +299,7 @@ fn caret_x(paragraph: &super::Paragraph, offset: usize) -> f32 {
 
 #[test]
 fn line_heights_follow_their_rule() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "行高 line height";
     let natural = set(
         &mut engine,
@@ -356,7 +358,7 @@ fn line_heights_follow_their_rule() {
 
 #[test]
 fn first_lines_indent_and_hang() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "首行缩进两个字符，后面的行从边上开始排，所以要写得足够长才能折行";
     let indented = set(
         &mut engine,
@@ -385,7 +387,7 @@ fn first_lines_indent_and_hang() {
 
 #[test]
 fn a_marker_hangs_and_the_text_starts_at_the_tab() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let marker = |gap| {
         Some(Arc::new(Marker {
             text: "1.".into(),
@@ -427,7 +429,7 @@ fn a_marker_hangs_and_the_text_starts_at_the_tab() {
 
 #[test]
 fn an_atom_shows_its_text_as_one_character() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let base = style(400.);
     let atom = SpanStyle {
         effects: Effects {
@@ -464,7 +466,7 @@ fn an_atom_shows_its_text_as_one_character() {
 
 #[test]
 fn tabs_take_text_to_their_stops() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let stop = |position, align, leader| TabStop {
         position,
         align,
@@ -506,7 +508,7 @@ fn tabs_take_text_to_their_stops() {
 
 #[test]
 fn a_stop_past_the_line_stands_at_its_end() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let stop = TabStop {
         position: 549.,
         align: TabAlign::End,
@@ -529,7 +531,7 @@ fn a_stop_past_the_line_stands_at_its_end() {
 
 #[test]
 fn lines_align_between_the_edges() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "对齐";
     let x = |engine: &mut TextEngine, align| {
         caret_x(
@@ -575,12 +577,12 @@ fn lines_align_between_the_edges() {
 
 #[test]
 fn script_families_set_their_own_scripts() {
-    let mut engine = TextEngine::default();
+    let mut engine = engine();
     let text = "Latin 中文 Latin";
     let mut style = style(600.);
-    style.base.family = Arc::from("Courier New");
+    style.base.family = Arc::from("DejaVu Sans Mono");
     style.base.scripts.east_asian = Some(ScriptFace {
-        family: Arc::from("Songti SC"),
+        family: Arc::from("Noto Sans SC"),
         line_scale: Default::default(),
         face_weight: None,
     });
@@ -597,12 +599,15 @@ fn script_families_set_their_own_scripts() {
         .map(|run| run.face.family.as_str())
         .collect();
     families.dedup();
-    assert_eq!(families, ["Courier New", "Songti SC", "Courier New"]);
+    assert_eq!(
+        families,
+        ["DejaVu Sans Mono", "Noto Sans SC", "DejaVu Sans Mono"]
+    );
 }
 
 #[test]
 fn a_script_can_set_its_lines_taller() {
-    let mut engine = TextEngine::default();
+    let mut engine = engine();
     let mut style = style(600.);
     style.line_height = LineHeight::Metrics(1.);
     let height = |engine: &mut TextEngine, style: &ParagraphStyle, text: &str| {
@@ -665,7 +670,7 @@ fn x_at(paragraph: &super::Paragraph, offset: usize) -> f32 {
 
 #[test]
 fn hidden_text_takes_no_space_and_keeps_its_positions() {
-    let mut engine = TextEngine::default();
+    let mut engine = engine();
     let paragraph = lay_spans(
         &mut engine,
         &[
@@ -681,7 +686,7 @@ fn hidden_text_takes_no_space_and_keeps_its_positions() {
 
 #[test]
 fn caps_change_letters_but_not_positions() {
-    let mut engine = TextEngine::default();
+    let mut engine = engine();
     let plain = lay_spans(&mut engine, &[("Caps", |_| {})]);
     let all = lay_spans(&mut engine, &[("Caps", |s| s.effects.caps = Caps::All)]);
     let small = lay_spans(&mut engine, &[("Caps", |s| s.effects.caps = Caps::Small)]);
@@ -696,7 +701,7 @@ fn caps_change_letters_but_not_positions() {
 
 #[test]
 fn strikes_fills_and_raising_follow_their_spans() {
-    let mut engine = TextEngine::default();
+    let mut engine = engine();
     let paragraph = lay_spans(
         &mut engine,
         &[
@@ -720,7 +725,7 @@ fn strikes_fills_and_raising_follow_their_spans() {
 
 #[test]
 fn atoms_and_markers_are_raised_too() {
-    let mut engine = TextEngine::default();
+    let mut engine = engine();
     let raised = SpanStyle {
         effects: Effects {
             shift: 4.,
@@ -758,7 +763,7 @@ fn atoms_and_markers_are_raised_too() {
 /// The x of the caret before each character of `text` laid out at
 /// `width`, with `align` and Word's automatic spacing.
 fn xs(text: &str, width: f32, align: Align) -> (super::Paragraph, Vec<f32>) {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = engine.paragraph(
         &[Span {
             text,
@@ -784,7 +789,7 @@ fn xs(text: &str, width: f32, align: Align) -> (super::Paragraph, Vec<f32>) {
 fn ideographs_and_latin_letters_or_digits_get_a_quarter_em_between() {
     let text = "中A文1中，B";
     let (_, spaced) = xs(text, 400., Align::Start);
-    let plain = lay(&mut TextEngine::new(), text, 400.);
+    let plain = lay(&mut engine(), text, 400.);
     let plain: Vec<f32> = (0..=7)
         .map(|offset| plain.caret_rect(Caret::new(offset), 1.).x)
         .collect();
@@ -832,7 +837,7 @@ fn justified_chinese_spreads_between_its_characters() {
         "{steps:?}"
     );
     // The last line keeps its natural spacing.
-    let natural = lay(&mut TextEngine::new(), "字字", 170.);
+    let natural = lay(&mut engine(), "字字", 170.);
     let last = xs[end + 1] - xs[end];
     assert!((last - natural.caret_rect(Caret::new(1), 1.).x).abs() < 0.01);
 }
@@ -853,7 +858,7 @@ fn spaced_and_justified_lines_hit_the_carets_they_draw() {
 
 #[test]
 fn emphasis_marks_sit_over_each_character_and_make_room() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let plain = lay_spans(&mut engine, &[("前文着重 号", |_| {})]);
     let dotted = lay_spans(
         &mut engine,
@@ -906,7 +911,7 @@ fn emphasis_marks_sit_over_each_character_and_make_room() {
 
 #[test]
 fn scaled_text_widens_its_advances_and_keeps_its_outlines() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let plain = lay_spans(&mut engine, &[("中文Ab", |_| {}), ("后", |_| {})]);
     let wide = lay_spans(
         &mut engine,
@@ -946,18 +951,18 @@ fn scaled_text_widens_its_advances_and_keeps_its_outlines() {
 
 #[test]
 fn faces_without_bold_or_italic_are_thickened_and_slanted() {
-    let mut engine = TextEngine::new();
-    // Monaco ships in one regular, upright face.
+    let mut engine = engine();
+    // DejaVu Sans Mono comes in one regular, upright face.
     let laid = lay_spans(
         &mut engine,
         &[
-            ("plain", |style| style.family = "Monaco".into()),
+            ("plain", |style| style.family = "DejaVu Sans Mono".into()),
             ("bold", |style| {
-                style.family = "Monaco".into();
+                style.family = "DejaVu Sans Mono".into();
                 style.weight = 700.;
             }),
             ("italic", |style| {
-                style.family = "Monaco".into();
+                style.family = "DejaVu Sans Mono".into();
                 style.italic = true;
             }),
         ],
@@ -972,7 +977,7 @@ fn faces_without_bold_or_italic_are_thickened_and_slanted() {
 
 #[test]
 fn letter_spacing_adds_after_each_character() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let plain = lay_spans(&mut engine, &[("字距Ab", |_| {}), ("后", |_| {})]);
     let spaced = lay_spans(
         &mut engine,
@@ -992,7 +997,7 @@ fn letter_spacing_adds_after_each_character() {
 
 #[test]
 fn inline_objects_take_their_size_and_stand_on_the_baseline() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let plain = lay_spans(&mut engine, &[("ab", |_| {})]);
     let paragraph = lay_spans(
         &mut engine,
@@ -1024,7 +1029,7 @@ fn inline_objects_take_their_size_and_stand_on_the_baseline() {
 
 #[test]
 fn inline_objects_reach_below_the_baseline_by_their_depth() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let plain = lay_spans(&mut engine, &[("ab", |_| {})]);
     let paragraph = lay_spans(
         &mut engine,
@@ -1051,7 +1056,7 @@ fn inline_objects_reach_below_the_baseline_by_their_depth() {
 
 #[test]
 fn the_mark_past_a_paragraphs_end_is_as_tall_as_its_lines_selection() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay(&mut engine, &"字".repeat(30), 160.);
     let end = paragraph.len();
     let last = *paragraph.selection_rects(0..end).last().unwrap();
@@ -1069,7 +1074,7 @@ fn the_mark_past_a_paragraphs_end_is_as_tall_as_its_lines_selection() {
 
 #[test]
 fn a_right_to_left_paragraph_starts_at_its_right_edge() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "abc";
     let lay_out = |engine: &mut TextEngine, direction| {
         engine.paragraph(
@@ -1097,7 +1102,7 @@ fn a_right_to_left_paragraph_starts_at_its_right_edge() {
 
 #[test]
 fn east_asian_characters_stand_upright_in_turned_lines() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "竖A，（";
     let set = |engine: &mut TextEngine, upright| {
         let spans = [Span {
@@ -1141,7 +1146,7 @@ fn east_asian_characters_stand_upright_in_turned_lines() {
 
 #[test]
 fn marked_text_takes_its_markup_and_a_bar_beside_its_lines() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let red = Ink(0xd13438ff);
     let mut marked = base();
     marked.effects.markup = Some(Arc::new(Markup {
@@ -1197,7 +1202,7 @@ fn underlined(underline: Underline) -> Effects {
 
 #[test]
 fn an_underline_runs_on_under_fonts_tabs_and_atoms() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let line = underlined(Underline::default());
     let field = Effects {
         atom: Some("第一".into()),
@@ -1226,7 +1231,7 @@ fn an_underline_runs_on_under_fonts_tabs_and_atoms() {
 
 #[test]
 fn word_underlines_leave_the_space_between_words() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let words = underlined(Underline {
         words: true,
         ..Underline::default()
@@ -1240,7 +1245,7 @@ fn word_underlines_leave_the_space_between_words() {
 
 #[test]
 fn underlines_are_heavy_double_dashed_or_wavy() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let mut set = |underline| {
         let paragraph = lay_underlined(&mut engine, &[("下划线", underlined(underline))]);
         paragraph.underlines()[0].clone()
@@ -1326,7 +1331,7 @@ fn grouped(text: &str, form: GroupForm) -> Option<Arc<Grouped>> {
 
 #[test]
 fn guided_text_is_one_unit_over_all_its_offsets() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay_underlined(
         &mut engine,
         &[
@@ -1350,7 +1355,7 @@ fn guided_text_is_one_unit_over_all_its_offsets() {
 
 #[test]
 fn a_guide_stands_over_its_text_and_the_line_makes_room() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let plain = lay_underlined(&mut engine, &[("汉", Effects::default())]);
     let mut set = |align| {
         let effects = guided("汉", "zhuang", align);
@@ -1392,7 +1397,7 @@ fn unit(text: &str, form: GroupForm, upright: bool) -> super::Paragraph {
         upright,
         ..style(400.)
     };
-    TextEngine::new().paragraph(&spans, &style)
+    engine().paragraph(&spans, &style)
 }
 
 /// Where the glyphs of the unit have their pens, from the unit's start and
@@ -1422,8 +1427,13 @@ fn two_lines_in_one_are_broken_at_half_their_width() {
         assert!(near(*pen, expected), "{pens:?}");
     }
     assert!((x_at(&set, 8) - x_at(&set, 1) - 24.).abs() < 0.1);
-    let plain = lay_underlined(&mut TextEngine::new(), &[("前", Effects::default())]);
-    assert!((set.height() - plain.height()).abs() < 0.1);
+    let plain = lay_underlined(&mut engine(), &[("前", Effects::default())]);
+    assert!(
+        (set.height() - plain.height()).abs() < 0.1,
+        "{} {}",
+        set.height(),
+        plain.height()
+    );
 
     let brackets = Some(('(', ')'));
     let framed = unit("一二三四五", GroupForm::TwoLines { brackets }, false);
@@ -1483,7 +1493,7 @@ fn units_stand_up_in_vertical_text() {
 
 #[test]
 fn a_hanging_first_line_keeps_out_with_what_hangs() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let beside = Exclusion {
         top: 0.,
         bottom: 1.,
@@ -1502,7 +1512,7 @@ fn a_hanging_first_line_keeps_out_with_what_hangs() {
 
 #[test]
 fn word_lines_go_by_their_text_not_the_paragraphs_style() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let small = SpanStyle {
         size: base().size / 2.,
         ..base()
@@ -1542,10 +1552,7 @@ fn line_tops(style: &ParagraphStyle, text: &str) -> Vec<(f32, f32)> {
         text,
         style: style.base.clone(),
     };
-    TextEngine::default()
-        .paragraph(&[span], style)
-        .line_extents()
-        .collect()
+    engine().paragraph(&[span], style).line_extents().collect()
 }
 
 #[test]
@@ -1571,14 +1578,13 @@ fn lines_take_whole_steps_of_the_grid() {
 fn a_font_box_leaves_out_the_line_gap_and_is_not_rounded() {
     let height = |line_scale: LineScale| {
         let mut style = style(600.);
-        style.base.family = Arc::from("Songti SC");
         style.base.line_scale = line_scale;
         style.line_height = LineHeight::Metrics(1.);
         let span = Span {
             text: "宋",
             style: style.base.clone(),
         };
-        TextEngine::default().paragraph(&[span], &style).height()
+        engine().paragraph(&[span], &style).height()
     };
     assert!((height(LineScale::Face(2.)) - 2. * height(LineScale::Face(1.))).abs() < 0.01);
     assert!((height(LineScale::Size(1.296875)) - 20.75).abs() < 0.01);
@@ -1586,7 +1592,7 @@ fn a_font_box_leaves_out_the_line_gap_and_is_not_rounded() {
 
 #[test]
 fn text_fills_both_sides_of_what_it_keeps_out_of() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let text = "The quick brown fox jumps over the lazy dog while seven wizards quietly box up \
         their jars of liquid and go home";
     let plain = set(&mut engine, text, &style(400.));
@@ -1613,7 +1619,18 @@ fn text_fills_both_sides_of_what_it_keeps_out_of() {
         assert!(runs.iter().any(|run| run.rect.x < 120.));
         assert!(runs.iter().any(|run| run.rect.x >= 260.));
         for run in runs {
-            assert!(run.rect.x + run.rect.width <= 120.5 || run.rect.x >= 259.5);
+            // Spaces ending the text before the gap may hang into it.
+            let reads = |&(start, end): &(u32, u32)| &run.text[start as usize..end as usize];
+            let spaces = run
+                .sources
+                .iter()
+                .rev()
+                .take_while(|source| reads(source).trim().is_empty());
+            let end = match run.glyphs.get(run.glyphs.len() - spaces.count()) {
+                Some(space) => space.1,
+                None => run.rect.x + run.rect.width,
+            };
+            assert!(end <= 120.5 || run.rect.x >= 259.5, "{row} {:?}", run.rect);
         }
     }
     let extents: Vec<_> = paragraph.line_extents().collect();
@@ -1657,7 +1674,10 @@ fn the_end_takes_room_in_the_last_line_only() {
     let plain = lines("一\n二", None);
     let ended = lines("一\n二", Some(32.));
     assert_eq!(ended[0], plain[0]);
-    assert!((ended[1] / plain[1] - 2.).abs() < 0.1);
+    assert!(
+        (ended[1] / plain[1] - 2.).abs() < 0.1,
+        "{plain:?} {ended:?}"
+    );
     // An end no taller than the text changes nothing.
     assert_eq!(lines("一\n二", Some(8.)), plain);
     // Lines of a set height stay as tall.
@@ -1678,7 +1698,7 @@ fn the_end_takes_room_in_the_last_line_only() {
 
 #[test]
 fn font_lines_are_not_rounded_to_pixels() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let mut height = |size: f32| {
         let mut style = style(6000.);
         style.line_height = LineHeight::Metrics(1.);
@@ -1705,8 +1725,11 @@ fn exact_lines_mixing_fonts_stay_exact() {
             ..base()
         },
     };
-    let spans = [span("text ", "Helvetica"), span("text", "Zapfino")];
-    let paragraph = TextEngine::new().paragraph(&spans, &style);
+    let spans = [
+        span("text ", "Noto Sans SC"),
+        span("text", "DejaVu Sans Mono"),
+    ];
+    let paragraph = engine().paragraph(&spans, &style);
     assert_eq!(paragraph.height(), 30.);
 }
 
@@ -1727,21 +1750,23 @@ fn read(paragraph: &super::Paragraph) -> Vec<Vec<&str>> {
 
 #[test]
 fn glyphs_know_the_characters_they_draw() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let paragraph = lay(&mut engine, "第一条 office，𠮷", 400.);
     let text: String = read(&paragraph).concat().concat();
     assert_eq!(text, "第一条 office，𠮷");
 
-    let mut serif = base();
-    serif.family = Arc::from("Times New Roman");
     let spans = [Span {
         text: "officer",
-        style: serif,
+        style: base(),
     }];
     let paragraph = engine.paragraph(&spans, &style(400.));
     let read_ = read(&paragraph).concat();
     assert_eq!(read_.concat(), "officer");
-    assert!(read_.contains(&"fi") || read_.len() == 7, "{read_:?}");
+    // A ligature reads all the letters it draws.
+    assert!(
+        read_.iter().any(|glyph| glyph.len() > 1) || read_.len() == 7,
+        "{read_:?}"
+    );
 
     // From the left, right-to-left text is read from its end.
     let paragraph = lay(&mut engine, "الكمية", 400.);
@@ -1753,28 +1778,37 @@ fn glyphs_know_the_characters_they_draw() {
 
 #[test]
 fn vertical_forms_read_as_the_characters_written() {
-    let mut engine = TextEngine::new();
     let mut vertical = style(400.);
     vertical.upright = true;
-    for family in ["PingFang SC", "Songti SC", "STKaiti"] {
-        let mut set = base();
-        set.family = Arc::from(family);
-        let spans = [Span {
-            text: "你好，世界。",
-            style: set,
-        }];
-        let paragraph = engine.paragraph(&spans, &vertical);
-        let mut text: Vec<char> = read(&paragraph).concat().concat().chars().collect();
-        text.sort_unstable();
-        let mut written: Vec<char> = "你好，世界。".chars().collect();
-        written.sort_unstable();
-        assert_eq!(text, written, "{family}");
+    let families = ["PingFang SC", "Songti SC", "STKaiti"];
+    let installed = system(&families).map(|engine| (engine, &families[..]));
+    for (mut engine, families) in [(engine(), &["Noto Sans SC"][..])]
+        .into_iter()
+        .chain(installed)
+    {
+        for &family in families {
+            let mut set = base();
+            set.family = Arc::from(family);
+            let spans = [Span {
+                text: "你好，世界。",
+                style: set,
+            }];
+            let paragraph = engine.paragraph(&spans, &vertical);
+            let mut text: Vec<char> = read(&paragraph).concat().concat().chars().collect();
+            text.sort_unstable();
+            let mut written: Vec<char> = "你好，世界。".chars().collect();
+            written.sort_unstable();
+            assert_eq!(text, written, "{family}");
+        }
     }
 }
 
 #[test]
 fn symbols_are_found_whatever_the_font() {
-    let mut engine = TextEngine::new();
+    // The symbols come from the fonts of symbols macOS has.
+    let Some(mut engine) = system(&["Helvetica Neue", "PingFang SC", "Apple Symbols"]) else {
+        return;
+    };
     let fonts = [
         "\"MS Gothic\", system-ui, sans-serif",
         "\"Helvetica Neue\", sans-serif",
@@ -1806,9 +1840,18 @@ fn symbols_are_found_whatever_the_font() {
 
 #[test]
 fn symbols_leave_the_text_around_them_in_its_font() {
-    let mut engine = TextEngine::new();
-    let alone = lay(&mut engine, "已归档", 400.);
-    let among = lay(&mut engine, "已归档☐", 400.);
+    let Some(mut engine) = system(&["PingFang SC", "Apple Symbols"]) else {
+        return;
+    };
+    let lay = |engine: &mut TextEngine, text| {
+        let style = SpanStyle {
+            family: Arc::from("PingFang SC"),
+            ..base()
+        };
+        engine.paragraph(&[Span { text, style }], &self::style(400.))
+    };
+    let alone = lay(&mut engine, "已归档");
+    let among = lay(&mut engine, "已归档☐");
     assert_eq!(among.runs()[0].face, alone.runs()[0].face);
     assert_eq!(among.runs()[0].glyphs, alone.runs()[0].glyphs);
 }
@@ -1816,7 +1859,7 @@ fn symbols_leave_the_text_around_them_in_its_font() {
 /// An engine on another thread finds the same fonts.
 #[test]
 fn engines_that_share_fonts_find_the_same_symbols() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let mut other = TextEngine::with_fonts(engine.fonts());
     let faces = |engine: &mut TextEngine| -> Vec<_> {
         let paragraph = lay(engine, "☐✔", 400.);
@@ -1828,7 +1871,7 @@ fn engines_that_share_fonts_find_the_same_symbols() {
 
 #[test]
 fn a_fitted_string_scales_to_its_target_and_breaks_only_at_the_edges() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let group = |text, id, width| {
         let mut style = base();
         style.effects.fit = Some(super::WidthGroup { id, width });
@@ -1859,7 +1902,7 @@ fn a_fitted_string_scales_to_its_target_and_breaks_only_at_the_edges() {
 
 #[test]
 fn closing_punctuation_lends_only_the_space_the_line_needs() {
-    let mut engine = TextEngine::new();
+    let mut engine = engine();
     let mut measure = |text: &str, width, compress| {
         let mut style = style(width);
         style.cjk_spacing.compress_punctuation = compress;

@@ -108,6 +108,7 @@ mod tests {
     use parley::{FontContext, FontFamily, LayoutContext, PositionedLayoutItem, StyleProperty};
 
     use super::face_names;
+    use crate::testing::system;
 
     /// Names of every face parley picks for `text` set in `family`.
     fn faces(family: &str, text: &str) -> Vec<super::FaceNames> {
@@ -129,6 +130,9 @@ mod tests {
 
     #[test]
     fn reads_family_weight_and_style() {
+        if system(&["Helvetica Neue"]).is_none() {
+            return;
+        }
         let names = faces("Helvetica Neue", "Kerning");
         assert_eq!(names.len(), 1);
         assert_eq!(names[0].family, "Helvetica Neue");
@@ -138,6 +142,9 @@ mod tests {
 
     #[test]
     fn names_the_fallback_face() {
+        if system(&["Menlo"]).is_none() {
+            return;
+        }
         let names = faces("Menlo", "let 中文");
         assert!(names.iter().any(|face| face.family == "Menlo"));
         assert!(names.iter().any(|face| face.family != "Menlo"));
@@ -149,6 +156,10 @@ mod tests {
     /// left.
     #[test]
     fn arabic_falls_back_to_a_face_drawn_from_outlines() {
+        // The Arabic face macOS falls back to is one GPUI cannot load by name.
+        if system(&["PingFang SC", "Geeza Pro"]).is_none() {
+            return;
+        }
         use std::sync::Arc;
 
         use read_fonts::TableProvider;
@@ -211,6 +222,9 @@ mod tests {
     /// table of old Mac codes.
     #[test]
     fn fonts_of_signs_are_drawn_from_outlines() {
+        if system(&["Zapf Dingbats", "Symbol"]).is_none() {
+            return;
+        }
         for (family, text) in [("Zapf Dingbats", "✔"), ("Symbol", "∑")] {
             let faces = faces(family, text);
             assert_eq!(faces[0].family, family);

@@ -108,6 +108,12 @@ fn inline_code_has_room_beside_it() {
 
 #[test]
 fn sizes_match_the_web() {
+    // The web's sizes were measured in a browser on macOS, in its fonts.
+    let fonts = quirekit_text::installed_fonts();
+    if !fonts.iter().any(|font| font.family == "PingFang SC") {
+        eprintln!("skipped: the system has no PingFang SC");
+        return;
+    }
     let desk = Desk::new(SAMPLE);
     let heights: Vec<_> = desk
         .placed

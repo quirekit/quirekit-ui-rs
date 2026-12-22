@@ -52,7 +52,7 @@ use alloc::vec::Vec;
 #[cfg(feature = "libm")]
 #[allow(unused_imports)]
 use core_maths::CoreFloat;
-use fontique::{Query, QueryFamily};
+use fontique::{GenericFamily, Query, QueryFamily};
 use parley_engine::{FontInstance, FontMetrics, Shaper};
 
 use crate::resolve::{ResolveContext, ResolvedStyle};
@@ -339,7 +339,11 @@ fn first_available_font<B: Brush>(
         weight: style.font_weight,
         style: style.font_style,
     });
-    let font = query.first_available_font()?;
+    // With none of its families installed, the default font stands in, as in a browser.
+    let font = query.first_available_font().or_else(|| {
+        query.set_families([QueryFamily::Generic(GenericFamily::SansSerif)]);
+        query.first_available_font()
+    })?;
     Some(FontInstance {
         font: FontData {
             data: font.blob,

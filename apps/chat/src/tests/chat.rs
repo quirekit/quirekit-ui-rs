@@ -263,7 +263,7 @@ fn pasted_pictures_and_files_are_handed_over(cx: &mut TestAppContext) {
     it.type_text(cx, "看图");
     let image = Image::from_bytes(ImageFormat::Png, vec![1, 2, 3]);
     cx.update(|cx| cx.write_to_clipboard(ClipboardItem::new_image(&image)));
-    it.press(cx, "cmd-v");
+    it.press(cx, "secondary-v");
     let files = heard.borrow().iter().any(
         |event| matches!(event, ComposerEvent::Files(it) if matches!(it[..], [Incoming::Image(_)])),
     );
