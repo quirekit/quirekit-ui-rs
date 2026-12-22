@@ -2,9 +2,11 @@
 """Cut the fonts of the browser gallery down to the characters it uses.
 
 Usage: web-fonts.py NOTO DEJAVU
-NOTO is an unpacked @fontsource/noto-sans-sc 5.3.0 and DEJAVU an unpacked
-dejavu-fonts-ttf 2.37.3, both from npm. Run it again after adding text with new
-characters; until then the browser draws those with a font of its own.
+NOTO is an unpacked @fontsource/noto-sans-sc 5.3.0 from npm and DEJAVU an
+unpacked dejavu-fonts-ttf-2.37 from the DejaVu releases on GitHub. Their
+licenses sit beside the fonts as LICENSE-*.txt. Run it again after adding
+text with new characters; until then the browser draws those with a font of
+its own, except in formatted text such as chat answers, which leaves them out.
 Needs fontTools and brotli.
 """
 import sys
@@ -16,13 +18,16 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "apps/gallery-web/fonts"
-SOURCES = [ROOT / "crates/quirekit-ui/src", ROOT / "apps/gallery/src"]
+SOURCES = [
+    ROOT / "crates/quirekit-ui/src", ROOT / "apps/gallery/src",
+    ROOT / "crates/quirekit-chat/src", ROOT / "apps/chat/src", ROOT / "apps/chat/assets", ROOT / "crates/quirekit-prose/samples",
+]
 LATIN = set(range(0x20, 0x7F)) | set(range(0xA0, 0x100)) | set(range(0x2010, 0x2027)) | {0x2030, 0x20AC, 0x2122}
 WEIGHTS = {400: "Regular", 500: "Medium", 600: "SemiBold"}
 
 
 def used():
-    text = "".join(path.read_text() for source in SOURCES for path in source.rglob("*.rs"))
+    text = "".join(path.read_text() for source in SOURCES for path in source.rglob("*") if path.suffix in (".rs", ".md"))
     return LATIN | {ord(letter) for letter in text if letter > "\x7f"}
 
 

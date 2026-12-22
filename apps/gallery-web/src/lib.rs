@@ -1,4 +1,4 @@
-//! The component gallery in a browser, drawn on one canvas.
+//! The component gallery in a browser, drawn on one canvas, with the pages of the chat components.
 #![cfg(target_family = "wasm")]
 
 use gpui_kit::{
@@ -10,6 +10,7 @@ use gpui_kit::{
     },
     web::{CanvasFontFallback, WebBackendPreference, WebPlatform},
 };
+use quirekit_chat_gallery::EXTENSION;
 use quirekit_gallery::{Embed, Start, launch, use_dark};
 use std::{borrow::Cow, cell::RefCell, rc::Rc};
 use wasm_bindgen::prelude::*;
@@ -45,7 +46,8 @@ pub fn start(
         CanvasFontFallback::EmojiAndCjk,
     );
     let application = Application::with_platform(Rc::new(platform));
-    let fonts = fonts.iter().map(|font| Cow::Owned(font.to_vec())).collect();
+    let files: Vec<Vec<u8>> = fonts.iter().map(|font| font.to_vec()).collect();
+    let fonts = files.iter().cloned().map(Cow::Owned).collect();
     let start = Start {
         docs,
         english,
@@ -55,11 +57,12 @@ pub fn start(
             scroll: |by, _| scroll_outer_page(by.as_f32()),
         }),
     };
-    launch(application, start, None, move |cx| {
+    launch(application, start, Some(&EXTENSION), move |cx| {
         OPEN.set(Some(cx.to_async()));
         cx.text_system()
             .add_fonts(fonts)
             .expect("the fonts of the page can be read");
+        quirekit_prose::add_fonts(files, cx);
         if cx.platform_info().is_mac() {
             bind_mac_keys(cx);
         }

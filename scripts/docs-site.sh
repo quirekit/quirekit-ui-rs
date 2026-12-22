@@ -19,7 +19,7 @@ readme=scripts/public/templates
 [ -n "${PAGES_ONLY:-}" ] || sh scripts/web-gallery.sh "$gallery"
 data=$(mktemp)
 trap 'rm -f "$data"' EXIT
-cargo run --locked --quiet --features test-support -p quirekit-gallery --example guide-data > "$data"
+cargo run --locked --quiet -p quirekit-chat-gallery --example guide-data > "$data"
 set -- "$data" "$out" --site "$site" --readme "$readme"
 [ ! -f "$gallery/gallery_bg.wasm" ] || set -- "$@" --gallery "$gallery"
 [ -z "${SOURCE:-}" ] || set -- "$@" --source "$SOURCE"

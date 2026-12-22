@@ -1,0 +1,21 @@
+[package]
+name = "quirekit-markdown"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT"
+authors = ["Wang Yishuai (王一帅)"]
+description = "Incremental Markdown parser, ported from the web version's lezer-markdown, extension syntax and reference parsing"
+repository = "https://github.com/quirekit/quirekit-ui-rs"
+
+[dependencies]
+web-time = "1"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+miniz_oxide = "0.8"
+
+[[bench]]
+name = "parse"
+harness = false

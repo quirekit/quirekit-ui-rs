@@ -96,7 +96,7 @@ mod tests {
 
     #[test]
     fn every_page_is_complete_in_both_languages() {
-        let data = guide_data();
+        let data = guide_data(None);
         let mut found = Vec::new();
         let mut names = HashSet::new();
         for page in data["groups"]

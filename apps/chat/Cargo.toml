@@ -1,0 +1,20 @@
+[package]
+name = "quirekit-chat-gallery"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT"
+authors = ["Wang Yishuai (王一帅)"]
+description = "The pages of the chat components and of Markdown reading, added to the component gallery"
+repository = "https://github.com/quirekit/quirekit-ui-rs"
+
+[dependencies]
+gpui-kit.workspace = true
+quirekit-chat.workspace = true
+quirekit-gallery.workspace = true
+quirekit-prose.workspace = true
+quirekit-ui.workspace = true
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+quirekit-gallery = { workspace = true, features = ["test-support"] }

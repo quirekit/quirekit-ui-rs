@@ -2,7 +2,7 @@
 """Write the documentation site: plain HTML and Markdown pages that read without JavaScript.
 
 Usage: build.py DATA OUT --site https://example.com [--gallery FOLDER] [--source URL] [--readme FOLDER]
-DATA comes from `cargo run -p quirekit-gallery --features test-support --example guide-data`.
+DATA comes from `cargo run -p quirekit-chat-gallery --example guide-data`.
 OUT gets gpui/ in Chinese, en/gpui/ in English and _headers. Both languages share the files of gpui/.
 Needs Python only. Stops when a text is missing, a link leads nowhere or a page and its Markdown differ.
 """
@@ -45,11 +45,13 @@ GROUPS = [
     ("提示与反馈", "Feedback", "Alert Toast Tooltip Skeleton Empty Spinner Progress"),
     ("弹窗与面板", "Dialogs and panels", "Dialog Drawer Popover HoverCard Confirm Inspector FloatingPanel"),
     ("菜单与操作", "Menus and actions", "Menu ContextMenu ActionSheet CommandPalette Toolbar EditBar SplitButton ToolSplit BlockHandle"),
+    ("AI 对话", "AI chat", "MessageList Message Composer MessageActions Confirmation Process ChatControls Prose"),
 ]
 SUGGESTED = {
     "Actions": "Essentials", "Forms & choices": "Forms and inputs", "Overlays": "Dialogs and panels",
     "Display": "Data display", "Feedback": "Feedback", "Data & navigation": "Data display",
     "Comments & revisions": "Data display", "Editor tools": "Menus and actions", "Icons & brand": "Essentials",
+    "Conversation": "AI chat", "Read": "AI chat",
 }
 # Addresses that the other editions give to the same component.
 SLUGS = {

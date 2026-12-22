@@ -1,0 +1,518 @@
+{"template":"fraction","label":"分数","english":"Fraction","group":"basic","pattern":"\\frac{◊}{}","keywords":["fraction","分子","分母"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"square-root","label":"平方根","english":"Square root","group":"basic","pattern":"\\sqrt{◊}","keywords":["root","sqrt","根式"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"cube-root","label":"立方根","english":"Cube root","group":"basic","pattern":"\\sqrt[3]{◊}","keywords":["root","根式"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"superscript","label":"上标","english":"Superscript","group":"basic","pattern":"{◊}^{}","keywords":["power","幂"],"preview":null,"capture":true,"completes":false,"scripts":{"superscript":""}}
+{"template":"subscript","label":"下标","english":"Subscript","group":"basic","pattern":"{◊}_{}","keywords":["subscript","脚标"],"preview":null,"capture":true,"completes":false,"scripts":{"subscript":""}}
+{"template":"square","label":"平方","english":"Square","group":"basic","pattern":"{◊}^{2}","keywords":["square","power","二次方"],"preview":null,"capture":true,"completes":true,"scripts":{"superscript":"2"}}
+{"template":"cube","label":"立方","english":"Cube","group":"basic","pattern":"{◊}^{3}","keywords":["cube","power","三次方"],"preview":null,"capture":true,"completes":true,"scripts":{"superscript":"3"}}
+{"template":"nth-root","label":"任意次根","english":"Nth root","group":"basic","pattern":"\\sqrt[]{◊}","keywords":["root","根指数","开方"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"subsuperscript","label":"上下标","english":"Subscript and superscript","group":"basic","pattern":"{◊}_{}^{}","keywords":["幂","脚标"],"preview":null,"capture":true,"completes":false,"scripts":{"subscript":"","superscript":""}}
+{"template":"reciprocal","label":"倒数","english":"Reciprocal","group":"basic","pattern":"\\frac{1}{◊}","keywords":[],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"derivative","label":"导数","english":"Derivative","group":"calculus","pattern":"\\frac{d{◊}}{dx}","keywords":["微分","derivative","differential"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"partial-derivative","label":"偏导数","english":"Partial derivative","group":"calculus","pattern":"\\frac{\\partial{◊}}{\\partial x}","keywords":["偏微分","partial"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"second-derivative","label":"二阶导数","english":"Second derivative","group":"calculus","pattern":"\\frac{d^{2}{◊}}{dx^{2}}","keywords":["导数","differential"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"integral","label":"积分","english":"Integral","group":"calculus","pattern":"\\int{◊}","keywords":["积分","int","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"definite-integral","label":"定积分","english":"Definite Integral","group":"calculus","pattern":"\\int_{}^{}{◊}","keywords":["定积分","上下限","int","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"integral-limits","label":"积分（上下限居中）","english":"Integral with stacked limits","group":"calculus","pattern":"\\int\\limits_{}^{}{◊}","keywords":["积分","上下限","limits","int"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"double-integral","label":"二重积分","english":"Double integral","group":"calculus","pattern":"\\iint{◊}","keywords":["积分","iint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bounded-double-integral","label":"二重积分（上下限）","english":"Definite Double integral","group":"calculus","pattern":"\\iint_{}^{}{◊}","keywords":["定积分","上下限","iint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"double-integral-limits","label":"二重积分（上下限居中）","english":"Double integral with stacked limits","group":"calculus","pattern":"\\iint\\limits_{}^{}{◊}","keywords":["积分","上下限","limits","iint"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"triple-integral","label":"三重积分","english":"Triple integral","group":"calculus","pattern":"\\iiint{◊}","keywords":["积分","iiint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bounded-triple-integral","label":"三重积分（上下限）","english":"Definite Triple integral","group":"calculus","pattern":"\\iiint_{}^{}{◊}","keywords":["定积分","上下限","iiint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"triple-integral-limits","label":"三重积分（上下限居中）","english":"Triple integral with stacked limits","group":"calculus","pattern":"\\iiint\\limits_{}^{}{◊}","keywords":["积分","上下限","limits","iiint"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"contour-integral","label":"环路积分","english":"Contour integral","group":"calculus","pattern":"\\oint{◊}","keywords":["积分","oint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bounded-contour-integral","label":"环路积分（上下限）","english":"Definite Contour integral","group":"calculus","pattern":"\\oint_{}^{}{◊}","keywords":["定积分","上下限","oint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"contour-integral-limits","label":"环路积分（上下限居中）","english":"Contour integral with stacked limits","group":"calculus","pattern":"\\oint\\limits_{}^{}{◊}","keywords":["积分","上下限","limits","oint"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"surface-integral","label":"曲面积分","english":"Surface integral","group":"calculus","pattern":"\\oiint{◊}","keywords":["积分","oiint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bounded-surface-integral","label":"曲面积分（上下限）","english":"Definite Surface integral","group":"calculus","pattern":"\\oiint_{}^{}{◊}","keywords":["定积分","上下限","oiint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"surface-integral-limits","label":"曲面积分（上下限居中）","english":"Surface integral with stacked limits","group":"calculus","pattern":"\\oiint\\limits_{}^{}{◊}","keywords":["积分","上下限","limits","oiint"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"volume-integral","label":"闭合体积分","english":"Closed volume integral","group":"calculus","pattern":"\\oiiint{◊}","keywords":["积分","oiiint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bounded-volume-integral","label":"闭合体积分（上下限）","english":"Definite Closed volume integral","group":"calculus","pattern":"\\oiiint_{}^{}{◊}","keywords":["定积分","上下限","oiiint","integral","∫"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"volume-integral-limits","label":"闭合体积分（上下限居中）","english":"Closed volume integral with stacked limits","group":"calculus","pattern":"\\oiiint\\limits_{}^{}{◊}","keywords":["积分","上下限","limits","oiiint"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"summation","label":"求和","english":"Summation","group":"operators","pattern":"\\sum_{}^{}{◊}","keywords":["数列","sum","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"summation-bare","label":"求和（无上下限）","english":"Summation without limits","group":"operators","pattern":"\\sum{◊}","keywords":["sum","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"product","label":"连乘","english":"Product","group":"operators","pattern":"\\prod_{}^{}{◊}","keywords":["数列","prod","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"product-bare","label":"连乘（无上下限）","english":"Product without limits","group":"operators","pattern":"\\prod{◊}","keywords":["prod","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"coproduct","label":"余积","english":"Coproduct","group":"operators","pattern":"\\coprod_{}^{}{◊}","keywords":["数列","coprod","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"coproduct-bare","label":"余积（无上下限）","english":"Coproduct without limits","group":"operators","pattern":"\\coprod{◊}","keywords":["coprod","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-union","label":"大型并集","english":"Big union","group":"operators","pattern":"\\bigcup_{}^{}{◊}","keywords":["数列","bigcup","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-union-bare","label":"大型并集（无上下限）","english":"Big union without limits","group":"operators","pattern":"\\bigcup{◊}","keywords":["bigcup","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-intersection","label":"大型交集","english":"Big intersection","group":"operators","pattern":"\\bigcap_{}^{}{◊}","keywords":["数列","bigcap","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-intersection-bare","label":"大型交集（无上下限）","english":"Big intersection without limits","group":"operators","pattern":"\\bigcap{◊}","keywords":["bigcap","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-disjunction","label":"大型逻辑或","english":"Big disjunction","group":"operators","pattern":"\\bigvee_{}^{}{◊}","keywords":["数列","bigvee","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-disjunction-bare","label":"大型逻辑或（无上下限）","english":"Big disjunction without limits","group":"operators","pattern":"\\bigvee{◊}","keywords":["bigvee","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-conjunction","label":"大型逻辑与","english":"Big conjunction","group":"operators","pattern":"\\bigwedge_{}^{}{◊}","keywords":["数列","bigwedge","大型运算","∑","Σ"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"big-conjunction-bare","label":"大型逻辑与（无上下限）","english":"Big conjunction without limits","group":"operators","pattern":"\\bigwedge{◊}","keywords":["bigwedge","大型运算"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"summation-side","label":"求和（侧置上下限）","english":"Summation with side limits","group":"operators","pattern":"\\sum\\nolimits_{}^{}{◊}","keywords":["sum","求和"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"product-side","label":"连乘（侧置上下限）","english":"Product with side limits","group":"operators","pattern":"\\prod\\nolimits_{}^{}{◊}","keywords":["prod","连乘"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"limit","label":"极限","english":"Limit","group":"calculus","pattern":"\\lim_{}{◊}","keywords":["lim","limit"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"limit-zero","label":"趋于零的极限","english":"Limit at zero","group":"calculus","pattern":"\\lim_{x\\to0}{◊}","keywords":["lim","极限"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"maximum","label":"最大值","english":"Maximum","group":"operators","pattern":"\\max_{}{◊}","keywords":["max","极值"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"minimum","label":"最小值","english":"Minimum","group":"operators","pattern":"\\min_{}{◊}","keywords":["min","极值"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sin","label":"正弦","english":"Sine","group":"functions","pattern":"\\sin{◊}","keywords":["sin","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-cos","label":"余弦","english":"Cosine","group":"functions","pattern":"\\cos{◊}","keywords":["cos","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-tan","label":"正切","english":"Tangent","group":"functions","pattern":"\\tan{◊}","keywords":["tan","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-cot","label":"余切","english":"Cotangent","group":"functions","pattern":"\\cot{◊}","keywords":["cot","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sec","label":"正割","english":"Secant","group":"functions","pattern":"\\sec{◊}","keywords":["sec","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-csc","label":"余割","english":"Cosecant","group":"functions","pattern":"\\csc{◊}","keywords":["csc","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-arcsin","label":"反正弦","english":"Arcsine","group":"functions","pattern":"\\arcsin{◊}","keywords":["arcsin","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-arccos","label":"反余弦","english":"Arccosine","group":"functions","pattern":"\\arccos{◊}","keywords":["arccos","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-arctan","label":"反正切","english":"Arctangent","group":"functions","pattern":"\\arctan{◊}","keywords":["arctan","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sinh","label":"双曲正弦","english":"Hyperbolic sine","group":"functions","pattern":"\\sinh{◊}","keywords":["sinh","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-cosh","label":"双曲余弦","english":"Hyperbolic cosine","group":"functions","pattern":"\\cosh{◊}","keywords":["cosh","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-tanh","label":"双曲正切","english":"Hyperbolic tangent","group":"functions","pattern":"\\tanh{◊}","keywords":["tanh","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-coth","label":"双曲余切","english":"Hyperbolic cotangent","group":"functions","pattern":"\\coth{◊}","keywords":["coth","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sech","label":"双曲正割","english":"Hyperbolic secant","group":"functions","pattern":"\\sech{◊}","keywords":["sech","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-csch","label":"双曲余割","english":"Hyperbolic cosecant","group":"functions","pattern":"\\csch{◊}","keywords":["csch","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-log","label":"对数","english":"Logarithm","group":"functions","pattern":"\\log{◊}","keywords":["log","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-ln","label":"自然对数","english":"Natural logarithm","group":"functions","pattern":"\\ln{◊}","keywords":["ln","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-lg","label":"常用对数","english":"Common logarithm","group":"functions","pattern":"\\lg{◊}","keywords":["lg","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-exp","label":"指数函数","english":"Exponential","group":"functions","pattern":"\\exp{◊}","keywords":["exp","函数","function"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sin-inverse","label":"正弦逆函数","english":"Inverse Sine","group":"functions","pattern":"\\sin^{-1}{◊}","keywords":["sin","反函数","inverse"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-cos-inverse","label":"余弦逆函数","english":"Inverse Cosine","group":"functions","pattern":"\\cos^{-1}{◊}","keywords":["cos","反函数","inverse"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-tan-inverse","label":"正切逆函数","english":"Inverse Tangent","group":"functions","pattern":"\\tan^{-1}{◊}","keywords":["tan","反函数","inverse"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-cot-inverse","label":"余切逆函数","english":"Inverse Cotangent","group":"functions","pattern":"\\cot^{-1}{◊}","keywords":["cot","反函数","inverse"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sec-inverse","label":"正割逆函数","english":"Inverse Secant","group":"functions","pattern":"\\sec^{-1}{◊}","keywords":["sec","反函数","inverse"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-csc-inverse","label":"余割逆函数","english":"Inverse Cosecant","group":"functions","pattern":"\\csc^{-1}{◊}","keywords":["csc","反函数","inverse"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-sin-square","label":"正弦平方","english":"Sine squared","group":"functions","pattern":"\\sin^{2}{◊}","keywords":["sin","幂"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"function-cos-square","label":"余弦平方","english":"Cosine squared","group":"functions","pattern":"\\cos^{2}{◊}","keywords":["cos","幂"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"log-base","label":"任意底对数","english":"Logarithm with base","group":"functions","pattern":"\\log_{}{◊}","keywords":["log","对数","base"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"hat","label":"帽子重音","english":"Hat","group":"accents","pattern":"\\hat{◊}","keywords":["hat","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"widehat","label":"宽帽子重音","english":"Wide hat","group":"accents","pattern":"\\widehat{◊}","keywords":["widehat","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"check","label":"倒帽重音","english":"Check","group":"accents","pattern":"\\check{◊}","keywords":["check","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"grave","label":"抑音重音","english":"Grave","group":"accents","pattern":"\\grave{◊}","keywords":["grave","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"acute","label":"锐音重音","english":"Acute","group":"accents","pattern":"\\acute{◊}","keywords":["acute","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"tilde","label":"波浪重音","english":"Tilde","group":"accents","pattern":"\\tilde{◊}","keywords":["tilde","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"widetilde","label":"宽波浪重音","english":"Wide tilde","group":"accents","pattern":"\\widetilde{◊}","keywords":["widetilde","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"breve","label":"短音重音","english":"Breve","group":"accents","pattern":"\\breve{◊}","keywords":["breve","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bar","label":"短横重音","english":"Bar","group":"accents","pattern":"\\bar{◊}","keywords":["bar","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"overline","label":"上横线","english":"Overline","group":"accents","pattern":"\\overline{◊}","keywords":["overline","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"underline","label":"下划线","english":"Underline","group":"accents","pattern":"\\underline{◊}","keywords":["underline","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"vec","label":"向量","english":"Vector","group":"accents","pattern":"\\vec{◊}","keywords":["vec","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"overrightarrow","label":"右箭头重音","english":"Right arrow","group":"accents","pattern":"\\overrightarrow{◊}","keywords":["overrightarrow","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"overleftarrow","label":"左箭头重音","english":"Left arrow","group":"accents","pattern":"\\overleftarrow{◊}","keywords":["overleftarrow","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"overleftrightarrow","label":"双向箭头重音","english":"Bidirectional arrow","group":"accents","pattern":"\\overleftrightarrow{◊}","keywords":["overleftrightarrow","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"dot","label":"一阶点导数","english":"Dot derivative","group":"accents","pattern":"\\dot{◊}","keywords":["dot","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"ddot","label":"二阶点导数","english":"Double dot derivative","group":"accents","pattern":"\\ddot{◊}","keywords":["ddot","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"overbrace","label":"上括弧","english":"Overbrace","group":"accents","pattern":"\\overbrace{◊}","keywords":["overbrace","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"underbrace","label":"下括弧","english":"Underbrace","group":"accents","pattern":"\\underbrace{◊}","keywords":["underbrace","重音","accent"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"annotated-overbrace","label":"带注释上括弧","english":"Annotated overbrace","group":"accents","pattern":"\\overbrace{◊}^{}","keywords":["overbrace","注释"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"annotated-underbrace","label":"带注释下括弧","english":"Annotated underbrace","group":"accents","pattern":"\\underbrace{◊}_{}","keywords":["underbrace","注释"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"overset","label":"上方注释","english":"Overset","group":"accents","pattern":"\\overset{}{◊}","keywords":["overset","注释"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"underset","label":"下方注释","english":"Underset","group":"accents","pattern":"\\underset{}{◊}","keywords":["underset","注释"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"parentheses","label":"圆括号","english":"Parentheses","group":"delimiters","pattern":"\\left({◊}\\right)","keywords":["parentheses","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"brackets","label":"方括号","english":"Brackets","group":"delimiters","pattern":"\\left[{◊}\\right]","keywords":["brackets","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"braces","label":"花括号","english":"Braces","group":"delimiters","pattern":"\\left\\{{◊}\\right\\}","keywords":["braces","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"absolute-value","label":"绝对值","english":"Absolute value","group":"delimiters","pattern":"\\left|{◊}\\right|","keywords":["absolute-value","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"norm","label":"范数","english":"Norm","group":"delimiters","pattern":"\\left\\Vert{◊}\\right\\Vert","keywords":["norm","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"angle-brackets","label":"尖括号","english":"Angle brackets","group":"delimiters","pattern":"\\left\\langle{◊}\\right\\rangle","keywords":["angle-brackets","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"floor","label":"向下取整","english":"Floor","group":"delimiters","pattern":"\\left\\lfloor{◊}\\right\\rfloor","keywords":["floor","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"ceiling","label":"向上取整","english":"Ceiling","group":"delimiters","pattern":"\\left\\lceil{◊}\\right\\rceil","keywords":["ceiling","括号","delimiter"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-matrix","label":"无括号矩阵","english":"Matrix","group":"matrix","pattern":"\\begin{matrix}◊&\\\\&\\end{matrix}","keywords":["matrix","矩阵","数组","行列式","分段","matrix"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-pmatrix","label":"圆括号矩阵","english":"Parenthesized matrix","group":"matrix","pattern":"\\begin{pmatrix}◊&\\\\&\\end{pmatrix}","keywords":["matrix","矩阵","数组","行列式","分段","pmatrix"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-bmatrix","label":"方括号矩阵","english":"Bracketed matrix","group":"matrix","pattern":"\\begin{bmatrix}◊&\\\\&\\end{bmatrix}","keywords":["matrix","矩阵","数组","行列式","分段","bmatrix"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-Bmatrix","label":"花括号矩阵","english":"Braced matrix","group":"matrix","pattern":"\\begin{Bmatrix}◊&\\\\&\\end{Bmatrix}","keywords":["matrix","矩阵","数组","行列式","分段","Bmatrix"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-vmatrix","label":"行列式","english":"Determinant","group":"matrix","pattern":"\\begin{vmatrix}◊&\\\\&\\end{vmatrix}","keywords":["matrix","矩阵","数组","行列式","分段","vmatrix"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-Vmatrix","label":"双竖线矩阵","english":"Double-bar matrix","group":"matrix","pattern":"\\begin{Vmatrix}◊&\\\\&\\end{Vmatrix}","keywords":["matrix","矩阵","数组","行列式","分段","Vmatrix"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"matrix-cases","label":"分段函数","english":"Piecewise function","group":"matrix","pattern":"\\begin{cases}◊&\\\\&\\end{cases}","keywords":["matrix","矩阵","数组","行列式","分段","cases"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"arithmetic-sequence","label":"等差数列通项","english":"Arithmetic sequence","group":"sequences","pattern":"a_n=a_1+(n-1){◊}","keywords":["数列","等差","sequence","progression"],"preview":"a_n=a_1+(n-1)d","capture":false,"completes":false,"scripts":null}
+{"template":"geometric-sequence","label":"等比数列通项","english":"Geometric sequence","group":"sequences","pattern":"a_n=a_1{◊}^{n-1}","keywords":["数列","等比","sequence","progression"],"preview":"a_n=a_1q^{n-1}","capture":false,"completes":false,"scripts":null}
+{"template":"arithmetic-series","label":"等差数列求和","english":"Arithmetic series","group":"sequences","pattern":"S_n=\\frac{n(a_1+a_n)}{2}◊","keywords":["数列","求和","series"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"geometric-series","label":"等比数列求和","english":"Geometric series","group":"sequences","pattern":"S_n=\\frac{a_1(1-q^{n})}{1-q}◊","keywords":["数列","求和","series"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"sequence-sum","label":"数列求和","english":"Finite sequence sum","group":"sequences","pattern":"S_n=\\sum_{k=1}^{n}{a_k}◊","keywords":["数列","求和","sum","series"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"infinite-series","label":"无穷级数","english":"Infinite series","group":"sequences","pattern":"\\sum_{n=1}^{\\infty}{a_n}◊","keywords":["数列","级数","series"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"recurrence","label":"递推数列","english":"Recurrence relation","group":"sequences","pattern":"a_{n+1}={◊}a_n+b","keywords":["数列","递推","recurrence"],"preview":"a_{n+1}=qa_n+b","capture":false,"completes":false,"scripts":null}
+{"template":"fibonacci","label":"斐波那契递推","english":"Fibonacci recurrence","group":"sequences","pattern":"a_{n+2}=a_{n+1}+a_n◊","keywords":["数列","fibonacci"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"sequence-limit","label":"数列极限","english":"Sequence limit","group":"sequences","pattern":"\\lim_{n\\to\\infty}{a_n}◊","keywords":["数列","极限","lim"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"sequence-elements","label":"数列展开","english":"Sequence elements","group":"sequences","pattern":"a_1,a_2,\\ldots,a_n◊","keywords":["数列","省略号","sequence"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"quadratic-formula","label":"一元二次方程求根","english":"Quadratic formula","group":"common","pattern":"x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}◊","keywords":["代数","求根"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"binomial-square","label":"完全平方公式","english":"Binomial square","group":"common","pattern":"(a+b)^{2}=a^{2}+2ab+b^{2}◊","keywords":["代数"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"difference-squares","label":"平方差公式","english":"Difference of squares","group":"common","pattern":"a^{2}-b^{2}=(a+b)(a-b)◊","keywords":["代数"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"pythagorean","label":"勾股定理","english":"Pythagorean theorem","group":"common","pattern":"a^{2}+b^{2}=c^{2}◊","keywords":["几何"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"circle-area","label":"圆的面积","english":"Circle area","group":"common","pattern":"S=\\pi r^{2}◊","keywords":["几何"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"trigonometric-identity","label":"三角恒等式","english":"Trigonometric identity","group":"common","pattern":"\\sin^{2}{x}+\\cos^{2}{x}=1◊","keywords":["三角","函数"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"integration-by-parts","label":"分部积分","english":"Integration by parts","group":"common","pattern":"\\int{u}dv=uv-\\int{v}du◊","keywords":["积分","calculus"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"fundamental-calculus","label":"微积分基本定理","english":"Fundamental theorem of calculus","group":"common","pattern":"\\int_{a}^{b}{f(x)}dx=F(b)-F(a)◊","keywords":["积分","calculus"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"power-integral","label":"幂函数积分","english":"Power rule integral","group":"common","pattern":"\\int{x^{n}}dx=\\frac{x^{n+1}}{n+1}+C◊","keywords":["积分","calculus"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"euler-identity","label":"欧拉公式","english":"Euler identity","group":"common","pattern":"e^{i\\pi}+1=0◊","keywords":["复数"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"mean","label":"平均数","english":"Arithmetic mean","group":"common","pattern":"\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}{x_i}◊","keywords":["统计","平均值"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"variance","label":"方差","english":"Variance","group":"common","pattern":"\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}{(x_i-\\bar{x})^{2}}◊","keywords":["统计"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"normal-density","label":"正态分布密度","english":"Normal distribution density","group":"common","pattern":"f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}}◊","keywords":["统计","概率"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"bayes","label":"贝叶斯公式","english":"Bayes theorem","group":"common","pattern":"P(A|B)=\\frac{P(B|A)P(A)}{P(B)}◊","keywords":["统计","概率"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"determinant-2x2","label":"二阶行列式","english":"Two by two determinant","group":"common","pattern":"\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc◊","keywords":["矩阵","行列式"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"identity-matrix","label":"单位矩阵","english":"Identity matrix","group":"common","pattern":"I=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}◊","keywords":["矩阵"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"piecewise-example","label":"绝对值分段函数","english":"Absolute value piecewise","group":"common","pattern":"f(x)=\\begin{cases}x&x\\ge0\\\\-x&x<0\\end{cases}◊","keywords":["分段","函数"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"mass-energy","label":"质能关系","english":"Mass energy equivalence","group":"common","pattern":"E=mc^{2}◊","keywords":["物理"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"newton","label":"牛顿第二定律","english":"Newton second law","group":"common","pattern":"F=ma◊","keywords":["物理"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"template":"ohm","label":"欧姆定律","english":"Ohm law","group":"common","pattern":"U=IR◊","keywords":["物理"],"preview":null,"capture":false,"completes":false,"scripts":null}
+{"command":"fraction","label":"分数","english":"Fraction","keywords":["fraction","分子","分母"],"group":"basic","latex":"\\frac{a}{b}"}
+{"command":"square-root","label":"平方根","english":"Square root","keywords":["root","sqrt","根式"],"group":"basic","latex":"\\sqrt{x}"}
+{"command":"cube-root","label":"立方根","english":"Cube root","keywords":["root","根式"],"group":"basic","latex":"\\sqrt[3]{x}"}
+{"command":"superscript","label":"上标","english":"Superscript","keywords":["power","幂"],"group":"basic","latex":"{x}^{n}"}
+{"command":"subscript","label":"下标","english":"Subscript","keywords":["subscript","脚标"],"group":"basic","latex":"{x}_{i}"}
+{"command":"square","label":"平方","english":"Square","keywords":["square","power","二次方"],"group":"basic","latex":"{x}^{2}"}
+{"command":"cube","label":"立方","english":"Cube","keywords":["cube","power","三次方"],"group":"basic","latex":"{x}^{3}"}
+{"command":"nth-root","label":"任意次根","english":"Nth root","keywords":["root","根指数","开方"],"group":"basic","latex":"\\sqrt[n]{x}"}
+{"command":"subsuperscript","label":"上下标","english":"Subscript and superscript","keywords":["幂","脚标"],"group":"basic","latex":"{x}_{i}^{n}"}
+{"command":"reciprocal","label":"倒数","english":"Reciprocal","keywords":[],"group":"basic","latex":"\\frac{1}{b}"}
+{"command":"derivative","label":"导数","english":"Derivative","keywords":["微分","derivative","differential"],"group":"calculus","latex":"\\frac{d{f(x)}}{dx}"}
+{"command":"partial-derivative","label":"偏导数","english":"Partial derivative","keywords":["偏微分","partial"],"group":"calculus","latex":"\\frac{\\partial{f(x)}}{\\partial x}"}
+{"command":"second-derivative","label":"二阶导数","english":"Second derivative","keywords":["导数","differential"],"group":"calculus","latex":"\\frac{d^{2}{f(x)}}{dx^{2}}"}
+{"command":"integral","label":"积分","english":"Integral","keywords":["积分","int","integral","∫"],"group":"calculus","latex":"\\int{f(x)}"}
+{"command":"definite-integral","label":"定积分","english":"Definite Integral","keywords":["定积分","上下限","int","integral","∫"],"group":"calculus","latex":"\\int_{0}^{1}{f(x)}"}
+{"command":"integral-limits","label":"积分（上下限居中）","english":"Integral with stacked limits","keywords":["积分","上下限","limits","int"],"group":"calculus","latex":"\\int\\limits_{0}^{1}{f(x)}"}
+{"command":"double-integral","label":"二重积分","english":"Double integral","keywords":["积分","iint","integral","∫"],"group":"calculus","latex":"\\iint{f(x)}"}
+{"command":"bounded-double-integral","label":"二重积分（上下限）","english":"Definite Double integral","keywords":["定积分","上下限","iint","integral","∫"],"group":"calculus","latex":"\\iint_{0}^{1}{f(x)}"}
+{"command":"double-integral-limits","label":"二重积分（上下限居中）","english":"Double integral with stacked limits","keywords":["积分","上下限","limits","iint"],"group":"calculus","latex":"\\iint\\limits_{0}^{1}{f(x)}"}
+{"command":"triple-integral","label":"三重积分","english":"Triple integral","keywords":["积分","iiint","integral","∫"],"group":"calculus","latex":"\\iiint{f(x)}"}
+{"command":"bounded-triple-integral","label":"三重积分（上下限）","english":"Definite Triple integral","keywords":["定积分","上下限","iiint","integral","∫"],"group":"calculus","latex":"\\iiint_{0}^{1}{f(x)}"}
+{"command":"triple-integral-limits","label":"三重积分（上下限居中）","english":"Triple integral with stacked limits","keywords":["积分","上下限","limits","iiint"],"group":"calculus","latex":"\\iiint\\limits_{0}^{1}{f(x)}"}
+{"command":"contour-integral","label":"环路积分","english":"Contour integral","keywords":["积分","oint","integral","∫"],"group":"calculus","latex":"\\oint{f(x)}"}
+{"command":"bounded-contour-integral","label":"环路积分（上下限）","english":"Definite Contour integral","keywords":["定积分","上下限","oint","integral","∫"],"group":"calculus","latex":"\\oint_{0}^{1}{f(x)}"}
+{"command":"contour-integral-limits","label":"环路积分（上下限居中）","english":"Contour integral with stacked limits","keywords":["积分","上下限","limits","oint"],"group":"calculus","latex":"\\oint\\limits_{0}^{1}{f(x)}"}
+{"command":"surface-integral","label":"曲面积分","english":"Surface integral","keywords":["积分","oiint","integral","∫"],"group":"calculus","latex":"\\oiint{f(x)}"}
+{"command":"bounded-surface-integral","label":"曲面积分（上下限）","english":"Definite Surface integral","keywords":["定积分","上下限","oiint","integral","∫"],"group":"calculus","latex":"\\oiint_{0}^{1}{f(x)}"}
+{"command":"surface-integral-limits","label":"曲面积分（上下限居中）","english":"Surface integral with stacked limits","keywords":["积分","上下限","limits","oiint"],"group":"calculus","latex":"\\oiint\\limits_{0}^{1}{f(x)}"}
+{"command":"volume-integral","label":"闭合体积分","english":"Closed volume integral","keywords":["积分","oiiint","integral","∫"],"group":"calculus","latex":"\\oiiint{f(x)}"}
+{"command":"bounded-volume-integral","label":"闭合体积分（上下限）","english":"Definite Closed volume integral","keywords":["定积分","上下限","oiiint","integral","∫"],"group":"calculus","latex":"\\oiiint_{0}^{1}{f(x)}"}
+{"command":"volume-integral-limits","label":"闭合体积分（上下限居中）","english":"Closed volume integral with stacked limits","keywords":["积分","上下限","limits","oiiint"],"group":"calculus","latex":"\\oiiint\\limits_{0}^{1}{f(x)}"}
+{"command":"summation","label":"求和","english":"Summation","keywords":["数列","sum","大型运算","∑","Σ"],"group":"operators","latex":"\\sum_{i=1}^{n}{a_i}"}
+{"command":"summation-bare","label":"求和（无上下限）","english":"Summation without limits","keywords":["sum","大型运算"],"group":"operators","latex":"\\sum{a_i}"}
+{"command":"product","label":"连乘","english":"Product","keywords":["数列","prod","大型运算","∑","Σ"],"group":"operators","latex":"\\prod_{i=1}^{n}{a_i}"}
+{"command":"product-bare","label":"连乘（无上下限）","english":"Product without limits","keywords":["prod","大型运算"],"group":"operators","latex":"\\prod{a_i}"}
+{"command":"coproduct","label":"余积","english":"Coproduct","keywords":["数列","coprod","大型运算","∑","Σ"],"group":"operators","latex":"\\coprod_{i=1}^{n}{a_i}"}
+{"command":"coproduct-bare","label":"余积（无上下限）","english":"Coproduct without limits","keywords":["coprod","大型运算"],"group":"operators","latex":"\\coprod{a_i}"}
+{"command":"big-union","label":"大型并集","english":"Big union","keywords":["数列","bigcup","大型运算","∑","Σ"],"group":"operators","latex":"\\bigcup_{i=1}^{n}{a_i}"}
+{"command":"big-union-bare","label":"大型并集（无上下限）","english":"Big union without limits","keywords":["bigcup","大型运算"],"group":"operators","latex":"\\bigcup{a_i}"}
+{"command":"big-intersection","label":"大型交集","english":"Big intersection","keywords":["数列","bigcap","大型运算","∑","Σ"],"group":"operators","latex":"\\bigcap_{i=1}^{n}{a_i}"}
+{"command":"big-intersection-bare","label":"大型交集（无上下限）","english":"Big intersection without limits","keywords":["bigcap","大型运算"],"group":"operators","latex":"\\bigcap{a_i}"}
+{"command":"big-disjunction","label":"大型逻辑或","english":"Big disjunction","keywords":["数列","bigvee","大型运算","∑","Σ"],"group":"operators","latex":"\\bigvee_{i=1}^{n}{a_i}"}
+{"command":"big-disjunction-bare","label":"大型逻辑或（无上下限）","english":"Big disjunction without limits","keywords":["bigvee","大型运算"],"group":"operators","latex":"\\bigvee{a_i}"}
+{"command":"big-conjunction","label":"大型逻辑与","english":"Big conjunction","keywords":["数列","bigwedge","大型运算","∑","Σ"],"group":"operators","latex":"\\bigwedge_{i=1}^{n}{a_i}"}
+{"command":"big-conjunction-bare","label":"大型逻辑与（无上下限）","english":"Big conjunction without limits","keywords":["bigwedge","大型运算"],"group":"operators","latex":"\\bigwedge{a_i}"}
+{"command":"summation-side","label":"求和（侧置上下限）","english":"Summation with side limits","keywords":["sum","求和"],"group":"operators","latex":"\\sum\\nolimits_{i=1}^{n}{a_i}"}
+{"command":"product-side","label":"连乘（侧置上下限）","english":"Product with side limits","keywords":["prod","连乘"],"group":"operators","latex":"\\prod\\nolimits_{i=1}^{n}{a_i}"}
+{"command":"limit","label":"极限","english":"Limit","keywords":["lim","limit"],"group":"calculus","latex":"\\lim_{x\\to0}{f(x)}"}
+{"command":"limit-zero","label":"趋于零的极限","english":"Limit at zero","keywords":["lim","极限"],"group":"calculus","latex":"\\lim_{x\\to0}{f(x)}"}
+{"command":"maximum","label":"最大值","english":"Maximum","keywords":["max","极值"],"group":"operators","latex":"\\max_{i=1}{a_i}"}
+{"command":"minimum","label":"最小值","english":"Minimum","keywords":["min","极值"],"group":"operators","latex":"\\min_{i=1}{a_i}"}
+{"command":"function-sin","label":"正弦","english":"Sine","keywords":["sin","函数","function"],"group":"functions","latex":"\\sin{x}"}
+{"command":"function-cos","label":"余弦","english":"Cosine","keywords":["cos","函数","function"],"group":"functions","latex":"\\cos{x}"}
+{"command":"function-tan","label":"正切","english":"Tangent","keywords":["tan","函数","function"],"group":"functions","latex":"\\tan{x}"}
+{"command":"function-cot","label":"余切","english":"Cotangent","keywords":["cot","函数","function"],"group":"functions","latex":"\\cot{x}"}
+{"command":"function-sec","label":"正割","english":"Secant","keywords":["sec","函数","function"],"group":"functions","latex":"\\sec{x}"}
+{"command":"function-csc","label":"余割","english":"Cosecant","keywords":["csc","函数","function"],"group":"functions","latex":"\\csc{x}"}
+{"command":"function-arcsin","label":"反正弦","english":"Arcsine","keywords":["arcsin","函数","function"],"group":"functions","latex":"\\arcsin{x}"}
+{"command":"function-arccos","label":"反余弦","english":"Arccosine","keywords":["arccos","函数","function"],"group":"functions","latex":"\\arccos{x}"}
+{"command":"function-arctan","label":"反正切","english":"Arctangent","keywords":["arctan","函数","function"],"group":"functions","latex":"\\arctan{x}"}
+{"command":"function-sinh","label":"双曲正弦","english":"Hyperbolic sine","keywords":["sinh","函数","function"],"group":"functions","latex":"\\sinh{x}"}
+{"command":"function-cosh","label":"双曲余弦","english":"Hyperbolic cosine","keywords":["cosh","函数","function"],"group":"functions","latex":"\\cosh{x}"}
+{"command":"function-tanh","label":"双曲正切","english":"Hyperbolic tangent","keywords":["tanh","函数","function"],"group":"functions","latex":"\\tanh{x}"}
+{"command":"function-coth","label":"双曲余切","english":"Hyperbolic cotangent","keywords":["coth","函数","function"],"group":"functions","latex":"\\coth{x}"}
+{"command":"function-sech","label":"双曲正割","english":"Hyperbolic secant","keywords":["sech","函数","function"],"group":"functions","latex":"\\sech{x}"}
+{"command":"function-csch","label":"双曲余割","english":"Hyperbolic cosecant","keywords":["csch","函数","function"],"group":"functions","latex":"\\csch{x}"}
+{"command":"function-log","label":"对数","english":"Logarithm","keywords":["log","函数","function"],"group":"functions","latex":"\\log{x}"}
+{"command":"function-ln","label":"自然对数","english":"Natural logarithm","keywords":["ln","函数","function"],"group":"functions","latex":"\\ln{x}"}
+{"command":"function-lg","label":"常用对数","english":"Common logarithm","keywords":["lg","函数","function"],"group":"functions","latex":"\\lg{x}"}
+{"command":"function-exp","label":"指数函数","english":"Exponential","keywords":["exp","函数","function"],"group":"functions","latex":"\\exp{x}"}
+{"command":"function-sin-inverse","label":"正弦逆函数","english":"Inverse Sine","keywords":["sin","反函数","inverse"],"group":"functions","latex":"\\sin^{-1}{x}"}
+{"command":"function-cos-inverse","label":"余弦逆函数","english":"Inverse Cosine","keywords":["cos","反函数","inverse"],"group":"functions","latex":"\\cos^{-1}{x}"}
+{"command":"function-tan-inverse","label":"正切逆函数","english":"Inverse Tangent","keywords":["tan","反函数","inverse"],"group":"functions","latex":"\\tan^{-1}{x}"}
+{"command":"function-cot-inverse","label":"余切逆函数","english":"Inverse Cotangent","keywords":["cot","反函数","inverse"],"group":"functions","latex":"\\cot^{-1}{x}"}
+{"command":"function-sec-inverse","label":"正割逆函数","english":"Inverse Secant","keywords":["sec","反函数","inverse"],"group":"functions","latex":"\\sec^{-1}{x}"}
+{"command":"function-csc-inverse","label":"余割逆函数","english":"Inverse Cosecant","keywords":["csc","反函数","inverse"],"group":"functions","latex":"\\csc^{-1}{x}"}
+{"command":"function-sin-square","label":"正弦平方","english":"Sine squared","keywords":["sin","幂"],"group":"functions","latex":"\\sin^{2}{x}"}
+{"command":"function-cos-square","label":"余弦平方","english":"Cosine squared","keywords":["cos","幂"],"group":"functions","latex":"\\cos^{2}{x}"}
+{"command":"log-base","label":"任意底对数","english":"Logarithm with base","keywords":["log","对数","base"],"group":"functions","latex":"\\log_{b}{x}"}
+{"command":"hat","label":"帽子重音","english":"Hat","keywords":["hat","重音","accent"],"group":"accents","latex":"\\hat{x}"}
+{"command":"widehat","label":"宽帽子重音","english":"Wide hat","keywords":["widehat","重音","accent"],"group":"accents","latex":"\\widehat{a+b}"}
+{"command":"check","label":"倒帽重音","english":"Check","keywords":["check","重音","accent"],"group":"accents","latex":"\\check{x}"}
+{"command":"grave","label":"抑音重音","english":"Grave","keywords":["grave","重音","accent"],"group":"accents","latex":"\\grave{x}"}
+{"command":"acute","label":"锐音重音","english":"Acute","keywords":["acute","重音","accent"],"group":"accents","latex":"\\acute{x}"}
+{"command":"tilde","label":"波浪重音","english":"Tilde","keywords":["tilde","重音","accent"],"group":"accents","latex":"\\tilde{x}"}
+{"command":"widetilde","label":"宽波浪重音","english":"Wide tilde","keywords":["widetilde","重音","accent"],"group":"accents","latex":"\\widetilde{a+b}"}
+{"command":"breve","label":"短音重音","english":"Breve","keywords":["breve","重音","accent"],"group":"accents","latex":"\\breve{x}"}
+{"command":"bar","label":"短横重音","english":"Bar","keywords":["bar","重音","accent"],"group":"accents","latex":"\\bar{x}"}
+{"command":"overline","label":"上横线","english":"Overline","keywords":["overline","重音","accent"],"group":"accents","latex":"\\overline{a+b}"}
+{"command":"underline","label":"下划线","english":"Underline","keywords":["underline","重音","accent"],"group":"accents","latex":"\\underline{a+b}"}
+{"command":"vec","label":"向量","english":"Vector","keywords":["vec","重音","accent"],"group":"accents","latex":"\\vec{x}"}
+{"command":"overrightarrow","label":"右箭头重音","english":"Right arrow","keywords":["overrightarrow","重音","accent"],"group":"accents","latex":"\\overrightarrow{x}"}
+{"command":"overleftarrow","label":"左箭头重音","english":"Left arrow","keywords":["overleftarrow","重音","accent"],"group":"accents","latex":"\\overleftarrow{x}"}
+{"command":"overleftrightarrow","label":"双向箭头重音","english":"Bidirectional arrow","keywords":["overleftrightarrow","重音","accent"],"group":"accents","latex":"\\overleftrightarrow{x}"}
+{"command":"dot","label":"一阶点导数","english":"Dot derivative","keywords":["dot","重音","accent"],"group":"accents","latex":"\\dot{x}"}
+{"command":"ddot","label":"二阶点导数","english":"Double dot derivative","keywords":["ddot","重音","accent"],"group":"accents","latex":"\\ddot{x}"}
+{"command":"overbrace","label":"上括弧","english":"Overbrace","keywords":["overbrace","重音","accent"],"group":"accents","latex":"\\overbrace{a+b}"}
+{"command":"underbrace","label":"下括弧","english":"Underbrace","keywords":["underbrace","重音","accent"],"group":"accents","latex":"\\underbrace{a+b}"}
+{"command":"annotated-overbrace","label":"带注释上括弧","english":"Annotated overbrace","keywords":["overbrace","注释"],"group":"accents","latex":"\\overbrace{a+b}^{n}"}
+{"command":"annotated-underbrace","label":"带注释下括弧","english":"Annotated underbrace","keywords":["underbrace","注释"],"group":"accents","latex":"\\underbrace{a+b}_{n}"}
+{"command":"overset","label":"上方注释","english":"Overset","keywords":["overset","注释"],"group":"accents","latex":"\\overset{n}{x}"}
+{"command":"underset","label":"下方注释","english":"Underset","keywords":["underset","注释"],"group":"accents","latex":"\\underset{n}{x}"}
+{"command":"parentheses","label":"圆括号","english":"Parentheses","keywords":["parentheses","括号","delimiter"],"group":"delimiters","latex":"\\left({x}\\right)"}
+{"command":"brackets","label":"方括号","english":"Brackets","keywords":["brackets","括号","delimiter"],"group":"delimiters","latex":"\\left[{x}\\right]"}
+{"command":"braces","label":"花括号","english":"Braces","keywords":["braces","括号","delimiter"],"group":"delimiters","latex":"\\left\\{{x}\\right\\}"}
+{"command":"absolute-value","label":"绝对值","english":"Absolute value","keywords":["absolute-value","括号","delimiter"],"group":"delimiters","latex":"\\left|{x}\\right|"}
+{"command":"norm","label":"范数","english":"Norm","keywords":["norm","括号","delimiter"],"group":"delimiters","latex":"\\left\\Vert{x}\\right\\Vert"}
+{"command":"angle-brackets","label":"尖括号","english":"Angle brackets","keywords":["angle-brackets","括号","delimiter"],"group":"delimiters","latex":"\\left\\langle{x}\\right\\rangle"}
+{"command":"floor","label":"向下取整","english":"Floor","keywords":["floor","括号","delimiter"],"group":"delimiters","latex":"\\left\\lfloor{x}\\right\\rfloor"}
+{"command":"ceiling","label":"向上取整","english":"Ceiling","keywords":["ceiling","括号","delimiter"],"group":"delimiters","latex":"\\left\\lceil{x}\\right\\rceil"}
+{"command":"matrix-matrix","label":"无括号矩阵","english":"Matrix","keywords":["matrix","矩阵","数组","行列式","分段","matrix"],"group":"matrix","latex":"\\begin{matrix}a&b\\\\c&d\\end{matrix}"}
+{"command":"matrix-pmatrix","label":"圆括号矩阵","english":"Parenthesized matrix","keywords":["matrix","矩阵","数组","行列式","分段","pmatrix"],"group":"matrix","latex":"\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"}
+{"command":"matrix-bmatrix","label":"方括号矩阵","english":"Bracketed matrix","keywords":["matrix","矩阵","数组","行列式","分段","bmatrix"],"group":"matrix","latex":"\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}"}
+{"command":"matrix-Bmatrix","label":"花括号矩阵","english":"Braced matrix","keywords":["matrix","矩阵","数组","行列式","分段","Bmatrix"],"group":"matrix","latex":"\\begin{Bmatrix}a&b\\\\c&d\\end{Bmatrix}"}
+{"command":"matrix-vmatrix","label":"行列式","english":"Determinant","keywords":["matrix","矩阵","数组","行列式","分段","vmatrix"],"group":"matrix","latex":"\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}"}
+{"command":"matrix-Vmatrix","label":"双竖线矩阵","english":"Double-bar matrix","keywords":["matrix","矩阵","数组","行列式","分段","Vmatrix"],"group":"matrix","latex":"\\begin{Vmatrix}a&b\\\\c&d\\end{Vmatrix}"}
+{"command":"matrix-cases","label":"分段函数","english":"Piecewise function","keywords":["matrix","矩阵","数组","行列式","分段","cases"],"group":"matrix","latex":"\\begin{cases}x&x\\ge0\\\\-x&x<0\\end{cases}"}
+{"command":"arithmetic-sequence","label":"等差数列通项","english":"Arithmetic sequence","keywords":["数列","等差","sequence","progression"],"group":"sequences","latex":"a_n=a_1+(n-1)d"}
+{"command":"geometric-sequence","label":"等比数列通项","english":"Geometric sequence","keywords":["数列","等比","sequence","progression"],"group":"sequences","latex":"a_n=a_1q^{n-1}"}
+{"command":"arithmetic-series","label":"等差数列求和","english":"Arithmetic series","keywords":["数列","求和","series"],"group":"sequences","latex":"S_n=\\frac{n(a_1+a_n)}{2}"}
+{"command":"geometric-series","label":"等比数列求和","english":"Geometric series","keywords":["数列","求和","series"],"group":"sequences","latex":"S_n=\\frac{a_1(1-q^{n})}{1-q}"}
+{"command":"sequence-sum","label":"数列求和","english":"Finite sequence sum","keywords":["数列","求和","sum","series"],"group":"sequences","latex":"S_n=\\sum_{k=1}^{n}{a_k}"}
+{"command":"infinite-series","label":"无穷级数","english":"Infinite series","keywords":["数列","级数","series"],"group":"sequences","latex":"\\sum_{n=1}^{\\infty}{a_n}"}
+{"command":"recurrence","label":"递推数列","english":"Recurrence relation","keywords":["数列","递推","recurrence"],"group":"sequences","latex":"a_{n+1}=qa_n+b"}
+{"command":"fibonacci","label":"斐波那契递推","english":"Fibonacci recurrence","keywords":["数列","fibonacci"],"group":"sequences","latex":"a_{n+2}=a_{n+1}+a_n"}
+{"command":"sequence-limit","label":"数列极限","english":"Sequence limit","keywords":["数列","极限","lim"],"group":"sequences","latex":"\\lim_{n\\to\\infty}{a_n}"}
+{"command":"sequence-elements","label":"数列展开","english":"Sequence elements","keywords":["数列","省略号","sequence"],"group":"sequences","latex":"a_1,a_2,\\ldots,a_n"}
+{"command":"quadratic-formula","label":"一元二次方程求根","english":"Quadratic formula","keywords":["代数","求根"],"group":"common","latex":"x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}"}
+{"command":"binomial-square","label":"完全平方公式","english":"Binomial square","keywords":["代数"],"group":"common","latex":"(a+b)^{2}=a^{2}+2ab+b^{2}"}
+{"command":"difference-squares","label":"平方差公式","english":"Difference of squares","keywords":["代数"],"group":"common","latex":"a^{2}-b^{2}=(a+b)(a-b)"}
+{"command":"pythagorean","label":"勾股定理","english":"Pythagorean theorem","keywords":["几何"],"group":"common","latex":"a^{2}+b^{2}=c^{2}"}
+{"command":"circle-area","label":"圆的面积","english":"Circle area","keywords":["几何"],"group":"common","latex":"S=\\pi r^{2}"}
+{"command":"trigonometric-identity","label":"三角恒等式","english":"Trigonometric identity","keywords":["三角","函数"],"group":"common","latex":"\\sin^{2}{x}+\\cos^{2}{x}=1"}
+{"command":"integration-by-parts","label":"分部积分","english":"Integration by parts","keywords":["积分","calculus"],"group":"common","latex":"\\int{u}dv=uv-\\int{v}du"}
+{"command":"fundamental-calculus","label":"微积分基本定理","english":"Fundamental theorem of calculus","keywords":["积分","calculus"],"group":"common","latex":"\\int_{a}^{b}{f(x)}dx=F(b)-F(a)"}
+{"command":"power-integral","label":"幂函数积分","english":"Power rule integral","keywords":["积分","calculus"],"group":"common","latex":"\\int{x^{n}}dx=\\frac{x^{n+1}}{n+1}+C"}
+{"command":"euler-identity","label":"欧拉公式","english":"Euler identity","keywords":["复数"],"group":"common","latex":"e^{i\\pi}+1=0"}
+{"command":"mean","label":"平均数","english":"Arithmetic mean","keywords":["统计","平均值"],"group":"common","latex":"\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}{x_i}"}
+{"command":"variance","label":"方差","english":"Variance","keywords":["统计"],"group":"common","latex":"\\sigma^{2}=\\frac{1}{n}\\sum_{i=1}^{n}{(x_i-\\bar{x})^{2}}"}
+{"command":"normal-density","label":"正态分布密度","english":"Normal distribution density","keywords":["统计","概率"],"group":"common","latex":"f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}}"}
+{"command":"bayes","label":"贝叶斯公式","english":"Bayes theorem","keywords":["统计","概率"],"group":"common","latex":"P(A|B)=\\frac{P(B|A)P(A)}{P(B)}"}
+{"command":"determinant-2x2","label":"二阶行列式","english":"Two by two determinant","keywords":["矩阵","行列式"],"group":"common","latex":"\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc"}
+{"command":"identity-matrix","label":"单位矩阵","english":"Identity matrix","keywords":["矩阵"],"group":"common","latex":"I=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}"}
+{"command":"piecewise-example","label":"绝对值分段函数","english":"Absolute value piecewise","keywords":["分段","函数"],"group":"common","latex":"f(x)=\\begin{cases}x&x\\ge0\\\\-x&x<0\\end{cases}"}
+{"command":"mass-energy","label":"质能关系","english":"Mass energy equivalence","keywords":["物理"],"group":"common","latex":"E=mc^{2}"}
+{"command":"newton","label":"牛顿第二定律","english":"Newton second law","keywords":["物理"],"group":"common","latex":"F=ma"}
+{"command":"ohm","label":"欧姆定律","english":"Ohm law","keywords":["物理"],"group":"common","latex":"U=IR"}
+{"command":"symbol:α","label":"阿尔法","english":"alpha","keywords":["alpha","α","希腊 greek","符号 symbol"],"group":"greek","latex":"\\alpha"}
+{"command":"symbol:β","label":"贝塔","english":"beta","keywords":["beta","β","希腊 greek","符号 symbol"],"group":"greek","latex":"\\beta"}
+{"command":"symbol:γ","label":"伽马","english":"gamma","keywords":["gamma","γ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\gamma"}
+{"command":"symbol:δ","label":"德尔塔","english":"delta","keywords":["delta","δ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\delta"}
+{"command":"symbol:ϵ","label":"艾普西隆","english":"epsilon","keywords":["epsilon","ϵ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\epsilon"}
+{"command":"symbol:ε","label":"变体艾普西隆","english":"varepsilon","keywords":["varepsilon","ε","希腊 greek","符号 symbol"],"group":"greek","latex":"\\varepsilon"}
+{"command":"symbol:ζ","label":"泽塔","english":"zeta","keywords":["zeta","ζ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\zeta"}
+{"command":"symbol:η","label":"伊塔","english":"eta","keywords":["eta","η","希腊 greek","符号 symbol"],"group":"greek","latex":"\\eta"}
+{"command":"symbol:θ","label":"西塔","english":"theta","keywords":["theta","θ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\theta"}
+{"command":"symbol:ϑ","label":"变体西塔","english":"vartheta","keywords":["vartheta","ϑ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\vartheta"}
+{"command":"symbol:ι","label":"约塔","english":"iota","keywords":["iota","ι","希腊 greek","符号 symbol"],"group":"greek","latex":"\\iota"}
+{"command":"symbol:κ","label":"卡帕","english":"kappa","keywords":["kappa","κ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\kappa"}
+{"command":"symbol:ϰ","label":"变体卡帕","english":"varkappa","keywords":["varkappa","ϰ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\varkappa"}
+{"command":"symbol:λ","label":"兰姆达","english":"lambda","keywords":["lambda","λ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\lambda"}
+{"command":"symbol:μ","label":"缪","english":"mu","keywords":["mu","μ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\mu"}
+{"command":"symbol:ν","label":"纽","english":"nu","keywords":["nu","ν","希腊 greek","符号 symbol"],"group":"greek","latex":"\\nu"}
+{"command":"symbol:ξ","label":"克西","english":"xi","keywords":["xi","ξ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\xi"}
+{"command":"symbol:ο","label":"奥米克戎","english":"omicron","keywords":["omicron","ο","希腊 greek","符号 symbol"],"group":"greek","latex":"\\omicron"}
+{"command":"symbol:π","label":"派","english":"pi","keywords":["pi","π","希腊 greek","符号 symbol"],"group":"greek","latex":"\\pi"}
+{"command":"symbol:ϖ","label":"变体派","english":"varpi","keywords":["varpi","ϖ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\varpi"}
+{"command":"symbol:ρ","label":"柔","english":"rho","keywords":["rho","ρ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\rho"}
+{"command":"symbol:ϱ","label":"变体柔","english":"varrho","keywords":["varrho","ϱ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\varrho"}
+{"command":"symbol:σ","label":"西格玛","english":"sigma","keywords":["sigma","σ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\sigma"}
+{"command":"symbol:ς","label":"变体西格玛","english":"varsigma","keywords":["varsigma","ς","希腊 greek","符号 symbol"],"group":"greek","latex":"\\varsigma"}
+{"command":"symbol:τ","label":"陶","english":"tau","keywords":["tau","τ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\tau"}
+{"command":"symbol:υ","label":"宇普西隆","english":"upsilon","keywords":["upsilon","υ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\upsilon"}
+{"command":"symbol:ϕ","label":"斐","english":"phi","keywords":["phi","ϕ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\phi"}
+{"command":"symbol:φ","label":"变体斐","english":"varphi","keywords":["varphi","φ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\varphi"}
+{"command":"symbol:χ","label":"希","english":"chi","keywords":["chi","χ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\chi"}
+{"command":"symbol:ψ","label":"普西","english":"psi","keywords":["psi","ψ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\psi"}
+{"command":"symbol:ω","label":"欧米伽","english":"omega","keywords":["omega","ω","希腊 greek","符号 symbol"],"group":"greek","latex":"\\omega"}
+{"command":"symbol:ϝ","label":"ϝ","english":"digamma","keywords":["digamma","ϝ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\digamma"}
+{"command":"symbol:Γ","label":"大写伽马","english":"Gamma","keywords":["Gamma","Γ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Gamma"}
+{"command":"symbol:Δ","label":"大写德尔塔","english":"Delta","keywords":["Delta","Δ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Delta"}
+{"command":"symbol:Θ","label":"大写西塔","english":"Theta","keywords":["Theta","Θ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Theta"}
+{"command":"symbol:Λ","label":"大写兰姆达","english":"Lambda","keywords":["Lambda","Λ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Lambda"}
+{"command":"symbol:Ξ","label":"大写克西","english":"Xi","keywords":["Xi","Ξ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Xi"}
+{"command":"symbol:Π","label":"大写派","english":"Pi","keywords":["Pi","Π","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Pi"}
+{"command":"symbol:Σ","label":"大写西格玛","english":"Sigma","keywords":["Sigma","Σ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Sigma"}
+{"command":"symbol:Υ","label":"大写宇普西隆","english":"Upsilon","keywords":["Upsilon","Υ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Upsilon"}
+{"command":"symbol:Φ","label":"大写斐","english":"Phi","keywords":["Phi","Φ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Phi"}
+{"command":"symbol:Ψ","label":"大写普西","english":"Psi","keywords":["Psi","Ψ","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Psi"}
+{"command":"symbol:Ω","label":"大写欧米伽","english":"Omega","keywords":["Omega","Ω","希腊 greek","符号 symbol"],"group":"greek","latex":"\\Omega"}
+{"command":"symbol:×","label":"乘号","english":"Multiply","keywords":["times","×","运算 operator","符号 symbol"],"group":"symbols","latex":"\\times"}
+{"command":"symbol:⋅","label":"点乘","english":"Dot product","keywords":["cdot","⋅","运算 operator","符号 symbol"],"group":"symbols","latex":"\\cdot"}
+{"command":"symbol:÷","label":"除号","english":"Divide","keywords":["div","÷","运算 operator","符号 symbol"],"group":"symbols","latex":"\\div"}
+{"command":"symbol:±","label":"正负号","english":"Plus or minus","keywords":["pm","±","运算 operator","符号 symbol"],"group":"symbols","latex":"\\pm"}
+{"command":"symbol:∓","label":"负正号","english":"Minus or plus","keywords":["mp","∓","运算 operator","符号 symbol"],"group":"symbols","latex":"\\mp"}
+{"command":"symbol:∗","label":"∗","english":"ast","keywords":["ast","∗","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ast"}
+{"command":"symbol:⋆","label":"⋆","english":"star","keywords":["star","⋆","运算 operator","符号 symbol"],"group":"symbols","latex":"\\star"}
+{"command":"symbol:∘","label":"∘","english":"circ","keywords":["circ","∘","运算 operator","符号 symbol"],"group":"symbols","latex":"\\circ"}
+{"command":"symbol:∙","label":"∙","english":"bullet","keywords":["bullet","∙","运算 operator","符号 symbol"],"group":"symbols","latex":"\\bullet"}
+{"command":"symbol:⊕","label":"直和","english":"Direct sum","keywords":["oplus","⊕","运算 operator","符号 symbol"],"group":"symbols","latex":"\\oplus"}
+{"command":"symbol:⊖","label":"⊖","english":"ominus","keywords":["ominus","⊖","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ominus"}
+{"command":"symbol:⊗","label":"张量积","english":"Tensor product","keywords":["otimes","⊗","运算 operator","符号 symbol"],"group":"symbols","latex":"\\otimes"}
+{"command":"symbol:⊘","label":"⊘","english":"oslash","keywords":["oslash","⊘","运算 operator","符号 symbol"],"group":"symbols","latex":"\\oslash"}
+{"command":"symbol:⊙","label":"圆点乘","english":"Circled dot","keywords":["odot","⊙","运算 operator","符号 symbol"],"group":"symbols","latex":"\\odot"}
+{"command":"symbol:∪","label":"并集","english":"Union","keywords":["cup","∪","运算 operator","符号 symbol"],"group":"symbols","latex":"\\cup"}
+{"command":"symbol:∩","label":"交集","english":"Intersection","keywords":["cap","∩","运算 operator","符号 symbol"],"group":"symbols","latex":"\\cap"}
+{"command":"symbol:⊔","label":"⊔","english":"sqcup","keywords":["sqcup","⊔","运算 operator","符号 symbol"],"group":"symbols","latex":"\\sqcup"}
+{"command":"symbol:⊓","label":"⊓","english":"sqcap","keywords":["sqcap","⊓","运算 operator","符号 symbol"],"group":"symbols","latex":"\\sqcap"}
+{"command":"symbol:⊎","label":"⊎","english":"uplus","keywords":["uplus","⊎","运算 operator","符号 symbol"],"group":"symbols","latex":"\\uplus"}
+{"command":"symbol:∨","label":"∨","english":"vee","keywords":["vee","∨","运算 operator","符号 symbol"],"group":"symbols","latex":"\\vee"}
+{"command":"symbol:∧","label":"∧","english":"wedge","keywords":["wedge","∧","运算 operator","符号 symbol"],"group":"symbols","latex":"\\wedge"}
+{"command":"symbol:∖","label":"∖","english":"setminus","keywords":["setminus","∖","运算 operator","符号 symbol"],"group":"symbols","latex":"\\setminus"}
+{"command":"symbol:≀","label":"≀","english":"wr","keywords":["wr","≀","运算 operator","符号 symbol"],"group":"symbols","latex":"\\wr"}
+{"command":"symbol:⋄","label":"⋄","english":"diamond","keywords":["diamond","⋄","运算 operator","符号 symbol"],"group":"symbols","latex":"\\diamond"}
+{"command":"symbol:△","label":"△","english":"bigtriangleup","keywords":["bigtriangleup","△","运算 operator","符号 symbol"],"group":"symbols","latex":"\\bigtriangleup"}
+{"command":"symbol:▽","label":"▽","english":"bigtriangledown","keywords":["bigtriangledown","▽","运算 operator","符号 symbol"],"group":"symbols","latex":"\\bigtriangledown"}
+{"command":"symbol:◃","label":"◃","english":"triangleleft","keywords":["triangleleft","◃","运算 operator","符号 symbol"],"group":"symbols","latex":"\\triangleleft"}
+{"command":"symbol:▹","label":"▹","english":"triangleright","keywords":["triangleright","▹","运算 operator","符号 symbol"],"group":"symbols","latex":"\\triangleright"}
+{"command":"symbol:⨿","label":"⨿","english":"amalg","keywords":["amalg","⨿","运算 operator","符号 symbol"],"group":"symbols","latex":"\\amalg"}
+{"command":"symbol:†","label":"†","english":"dagger","keywords":["dagger","†","运算 operator","符号 symbol"],"group":"symbols","latex":"\\dagger"}
+{"command":"symbol:‡","label":"‡","english":"ddagger","keywords":["ddagger","‡","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ddagger"}
+{"command":"symbol:⋉","label":"⋉","english":"ltimes","keywords":["ltimes","⋉","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ltimes"}
+{"command":"symbol:⋊","label":"⋊","english":"rtimes","keywords":["rtimes","⋊","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rtimes"}
+{"command":"symbol:⊞","label":"⊞","english":"boxplus","keywords":["boxplus","⊞","运算 operator","符号 symbol"],"group":"symbols","latex":"\\boxplus"}
+{"command":"symbol:⊠","label":"⊠","english":"boxtimes","keywords":["boxtimes","⊠","运算 operator","符号 symbol"],"group":"symbols","latex":"\\boxtimes"}
+{"command":"symbol:≤","label":"小于等于","english":"Less than or equal","keywords":["le","≤","运算 operator","符号 symbol"],"group":"symbols","latex":"\\le"}
+{"command":"symbol:≥","label":"大于等于","english":"Greater than or equal","keywords":["ge","≥","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ge"}
+{"command":"symbol:≠","label":"不等于","english":"Not equal","keywords":["ne","≠","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ne"}
+{"command":"symbol:<","label":"<","english":"lt","keywords":["lt","<","运算 operator","符号 symbol"],"group":"symbols","latex":"\\lt"}
+{"command":"symbol:>","label":">","english":"gt","keywords":["gt",">","运算 operator","符号 symbol"],"group":"symbols","latex":"\\gt"}
+{"command":"symbol:⩽","label":"⩽","english":"leqslant","keywords":["leqslant","⩽","运算 operator","符号 symbol"],"group":"symbols","latex":"\\leqslant"}
+{"command":"symbol:⩾","label":"⩾","english":"geqslant","keywords":["geqslant","⩾","运算 operator","符号 symbol"],"group":"symbols","latex":"\\geqslant"}
+{"command":"symbol:≪","label":"≪","english":"ll","keywords":["ll","≪","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ll"}
+{"command":"symbol:≫","label":"≫","english":"gg","keywords":["gg","≫","运算 operator","符号 symbol"],"group":"symbols","latex":"\\gg"}
+{"command":"symbol:≡","label":"恒等于","english":"Equivalent","keywords":["equiv","≡","运算 operator","符号 symbol"],"group":"symbols","latex":"\\equiv"}
+{"command":"symbol:∼","label":"相似","english":"Similar","keywords":["sim","∼","运算 operator","符号 symbol"],"group":"symbols","latex":"\\sim"}
+{"command":"symbol:≃","label":"渐近等于","english":"Asymptotically equal","keywords":["simeq","≃","运算 operator","符号 symbol"],"group":"symbols","latex":"\\simeq"}
+{"command":"symbol:≈","label":"约等于","english":"Approximately equal","keywords":["approx","≈","运算 operator","符号 symbol"],"group":"symbols","latex":"\\approx"}
+{"command":"symbol:≊","label":"≊","english":"approxeq","keywords":["approxeq","≊","运算 operator","符号 symbol"],"group":"symbols","latex":"\\approxeq"}
+{"command":"symbol:≅","label":"≅","english":"cong","keywords":["cong","≅","运算 operator","符号 symbol"],"group":"symbols","latex":"\\cong"}
+{"command":"symbol:∝","label":"正比于","english":"Proportional","keywords":["propto","∝","运算 operator","符号 symbol"],"group":"symbols","latex":"\\propto"}
+{"command":"symbol:≍","label":"≍","english":"asymp","keywords":["asymp","≍","运算 operator","符号 symbol"],"group":"symbols","latex":"\\asymp"}
+{"command":"symbol:≐","label":"≐","english":"doteq","keywords":["doteq","≐","运算 operator","符号 symbol"],"group":"symbols","latex":"\\doteq"}
+{"command":"symbol:≜","label":"≜","english":"triangleq","keywords":["triangleq","≜","运算 operator","符号 symbol"],"group":"symbols","latex":"\\triangleq"}
+{"command":"symbol:⊨","label":"⊨","english":"models","keywords":["models","⊨","运算 operator","符号 symbol"],"group":"symbols","latex":"\\models"}
+{"command":"symbol:⊢","label":"⊢","english":"vdash","keywords":["vdash","⊢","运算 operator","符号 symbol"],"group":"symbols","latex":"\\vdash"}
+{"command":"symbol:⊣","label":"⊣","english":"dashv","keywords":["dashv","⊣","运算 operator","符号 symbol"],"group":"symbols","latex":"\\dashv"}
+{"command":"symbol:∣","label":"∣","english":"mid","keywords":["mid","∣","运算 operator","符号 symbol"],"group":"symbols","latex":"\\mid"}
+{"command":"symbol:∤","label":"∤","english":"nmid","keywords":["nmid","∤","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nmid"}
+{"command":"symbol:∥","label":"平行","english":"Parallel","keywords":["parallel","∥","运算 operator","符号 symbol"],"group":"symbols","latex":"\\parallel"}
+{"command":"symbol:∦","label":"∦","english":"nparallel","keywords":["nparallel","∦","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nparallel"}
+{"command":"symbol:⊥","label":"垂直","english":"Perpendicular","keywords":["perp","⊥","运算 operator","符号 symbol"],"group":"symbols","latex":"\\perp"}
+{"command":"symbol:≺","label":"≺","english":"prec","keywords":["prec","≺","运算 operator","符号 symbol"],"group":"symbols","latex":"\\prec"}
+{"command":"symbol:≻","label":"≻","english":"succ","keywords":["succ","≻","运算 operator","符号 symbol"],"group":"symbols","latex":"\\succ"}
+{"command":"symbol:⪯","label":"⪯","english":"preceq","keywords":["preceq","⪯","运算 operator","符号 symbol"],"group":"symbols","latex":"\\preceq"}
+{"command":"symbol:⪰","label":"⪰","english":"succeq","keywords":["succeq","⪰","运算 operator","符号 symbol"],"group":"symbols","latex":"\\succeq"}
+{"command":"symbol:∈","label":"属于","english":"Element of","keywords":["in","∈","运算 operator","符号 symbol"],"group":"symbols","latex":"\\in"}
+{"command":"symbol:∋","label":"∋","english":"ni","keywords":["ni","∋","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ni"}
+{"command":"symbol:∉","label":"不属于","english":"Not an element of","keywords":["notin","∉","运算 operator","符号 symbol"],"group":"symbols","latex":"\\notin"}
+{"command":"symbol:⊂","label":"子集","english":"Subset","keywords":["subset","⊂","运算 operator","符号 symbol"],"group":"symbols","latex":"\\subset"}
+{"command":"symbol:⊃","label":"超集","english":"Superset","keywords":["supset","⊃","运算 operator","符号 symbol"],"group":"symbols","latex":"\\supset"}
+{"command":"symbol:⊆","label":"子集或相等","english":"Subset or equal","keywords":["subseteq","⊆","运算 operator","符号 symbol"],"group":"symbols","latex":"\\subseteq"}
+{"command":"symbol:⊇","label":"超集或相等","english":"Superset or equal","keywords":["supseteq","⊇","运算 operator","符号 symbol"],"group":"symbols","latex":"\\supseteq"}
+{"command":"symbol:⊊","label":"⊊","english":"subsetneq","keywords":["subsetneq","⊊","运算 operator","符号 symbol"],"group":"symbols","latex":"\\subsetneq"}
+{"command":"symbol:⊋","label":"⊋","english":"supsetneq","keywords":["supsetneq","⊋","运算 operator","符号 symbol"],"group":"symbols","latex":"\\supsetneq"}
+{"command":"symbol:⊈","label":"⊈","english":"nsubseteq","keywords":["nsubseteq","⊈","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nsubseteq"}
+{"command":"symbol:⊉","label":"⊉","english":"nsupseteq","keywords":["nsupseteq","⊉","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nsupseteq"}
+{"command":"symbol:⊑","label":"⊑","english":"sqsubseteq","keywords":["sqsubseteq","⊑","运算 operator","符号 symbol"],"group":"symbols","latex":"\\sqsubseteq"}
+{"command":"symbol:⊒","label":"⊒","english":"sqsupseteq","keywords":["sqsupseteq","⊒","运算 operator","符号 symbol"],"group":"symbols","latex":"\\sqsupseteq"}
+{"command":"symbol:≲","label":"≲","english":"lesssim","keywords":["lesssim","≲","运算 operator","符号 symbol"],"group":"symbols","latex":"\\lesssim"}
+{"command":"symbol:≳","label":"≳","english":"gtrsim","keywords":["gtrsim","≳","运算 operator","符号 symbol"],"group":"symbols","latex":"\\gtrsim"}
+{"command":"symbol:≮","label":"≮","english":"nless","keywords":["nless","≮","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nless"}
+{"command":"symbol:≯","label":"≯","english":"ngtr","keywords":["ngtr","≯","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ngtr"}
+{"command":"symbol:≰","label":"≰","english":"nleq","keywords":["nleq","≰","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nleq"}
+{"command":"symbol:≱","label":"≱","english":"ngeq","keywords":["ngeq","≱","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ngeq"}
+{"command":"symbol:≁","label":"≁","english":"nsim","keywords":["nsim","≁","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nsim"}
+{"command":"symbol:≇","label":"≇","english":"ncong","keywords":["ncong","≇","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ncong"}
+{"command":"symbol:⌣","label":"⌣","english":"smile","keywords":["smile","⌣","运算 operator","符号 symbol"],"group":"symbols","latex":"\\smile"}
+{"command":"symbol:⌢","label":"⌢","english":"frown","keywords":["frown","⌢","运算 operator","符号 symbol"],"group":"symbols","latex":"\\frown"}
+{"command":"symbol:⋈","label":"⋈","english":"bowtie","keywords":["bowtie","⋈","运算 operator","符号 symbol"],"group":"symbols","latex":"\\bowtie"}
+{"command":"symbol::","label":":","english":"colon","keywords":["colon",":","运算 operator","符号 symbol"],"group":"symbols","latex":"\\colon"}
+{"command":"symbol:→","label":"右箭头","english":"Right arrow","keywords":["to","→","运算 operator","符号 symbol"],"group":"symbols","latex":"\\to"}
+{"command":"symbol:←","label":"←","english":"gets","keywords":["gets","←","运算 operator","符号 symbol"],"group":"symbols","latex":"\\gets"}
+{"command":"symbol:↔","label":"双向箭头","english":"Bidirectional arrow","keywords":["leftrightarrow","↔","运算 operator","符号 symbol"],"group":"symbols","latex":"\\leftrightarrow"}
+{"command":"symbol:⇒","label":"推出","english":"Implies","keywords":["Rightarrow","⇒","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Rightarrow"}
+{"command":"symbol:⇐","label":"由此得出","english":"Implied by","keywords":["Leftarrow","⇐","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Leftarrow"}
+{"command":"symbol:⇔","label":"等价","english":"If and only if","keywords":["Leftrightarrow","⇔","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Leftrightarrow"}
+{"command":"symbol:⟶","label":"⟶","english":"longrightarrow","keywords":["longrightarrow","⟶","运算 operator","符号 symbol"],"group":"symbols","latex":"\\longrightarrow"}
+{"command":"symbol:⟵","label":"⟵","english":"longleftarrow","keywords":["longleftarrow","⟵","运算 operator","符号 symbol"],"group":"symbols","latex":"\\longleftarrow"}
+{"command":"symbol:⟷","label":"⟷","english":"longleftrightarrow","keywords":["longleftrightarrow","⟷","运算 operator","符号 symbol"],"group":"symbols","latex":"\\longleftrightarrow"}
+{"command":"symbol:⟹","label":"⟹","english":"Longrightarrow","keywords":["Longrightarrow","⟹","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Longrightarrow"}
+{"command":"symbol:⟸","label":"⟸","english":"Longleftarrow","keywords":["Longleftarrow","⟸","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Longleftarrow"}
+{"command":"symbol:⟺","label":"⟺","english":"Longleftrightarrow","keywords":["Longleftrightarrow","⟺","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Longleftrightarrow"}
+{"command":"symbol:↦","label":"↦","english":"mapsto","keywords":["mapsto","↦","运算 operator","符号 symbol"],"group":"symbols","latex":"\\mapsto"}
+{"command":"symbol:⟼","label":"⟼","english":"longmapsto","keywords":["longmapsto","⟼","运算 operator","符号 symbol"],"group":"symbols","latex":"\\longmapsto"}
+{"command":"symbol:↑","label":"↑","english":"uparrow","keywords":["uparrow","↑","运算 operator","符号 symbol"],"group":"symbols","latex":"\\uparrow"}
+{"command":"symbol:↓","label":"↓","english":"downarrow","keywords":["downarrow","↓","运算 operator","符号 symbol"],"group":"symbols","latex":"\\downarrow"}
+{"command":"symbol:↕","label":"↕","english":"updownarrow","keywords":["updownarrow","↕","运算 operator","符号 symbol"],"group":"symbols","latex":"\\updownarrow"}
+{"command":"symbol:⇑","label":"⇑","english":"Uparrow","keywords":["Uparrow","⇑","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Uparrow"}
+{"command":"symbol:⇓","label":"⇓","english":"Downarrow","keywords":["Downarrow","⇓","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Downarrow"}
+{"command":"symbol:⇕","label":"⇕","english":"Updownarrow","keywords":["Updownarrow","⇕","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Updownarrow"}
+{"command":"symbol:↗","label":"↗","english":"nearrow","keywords":["nearrow","↗","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nearrow"}
+{"command":"symbol:↘","label":"↘","english":"searrow","keywords":["searrow","↘","运算 operator","符号 symbol"],"group":"symbols","latex":"\\searrow"}
+{"command":"symbol:↙","label":"↙","english":"swarrow","keywords":["swarrow","↙","运算 operator","符号 symbol"],"group":"symbols","latex":"\\swarrow"}
+{"command":"symbol:↖","label":"↖","english":"nwarrow","keywords":["nwarrow","↖","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nwarrow"}
+{"command":"symbol:↪","label":"↪","english":"hookrightarrow","keywords":["hookrightarrow","↪","运算 operator","符号 symbol"],"group":"symbols","latex":"\\hookrightarrow"}
+{"command":"symbol:↩","label":"↩","english":"hookleftarrow","keywords":["hookleftarrow","↩","运算 operator","符号 symbol"],"group":"symbols","latex":"\\hookleftarrow"}
+{"command":"symbol:⇀","label":"⇀","english":"rightharpoonup","keywords":["rightharpoonup","⇀","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rightharpoonup"}
+{"command":"symbol:↼","label":"↼","english":"leftharpoonup","keywords":["leftharpoonup","↼","运算 operator","符号 symbol"],"group":"symbols","latex":"\\leftharpoonup"}
+{"command":"symbol:⇌","label":"⇌","english":"rightleftharpoons","keywords":["rightleftharpoons","⇌","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rightleftharpoons"}
+{"command":"symbol:⇝","label":"⇝","english":"leadsto","keywords":["leadsto","⇝","运算 operator","符号 symbol"],"group":"symbols","latex":"\\leadsto"}
+{"command":"symbol:∞","label":"无穷","english":"Infinity","keywords":["infty","∞","运算 operator","符号 symbol"],"group":"symbols","latex":"\\infty"}
+{"command":"symbol:∂","label":"偏微分","english":"Partial derivative","keywords":["partial","∂","运算 operator","符号 symbol"],"group":"symbols","latex":"\\partial"}
+{"command":"symbol:∇","label":"梯度","english":"Nabla","keywords":["nabla","∇","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nabla"}
+{"command":"symbol:∀","label":"任意","english":"For all","keywords":["forall","∀","运算 operator","符号 symbol"],"group":"symbols","latex":"\\forall"}
+{"command":"symbol:∃","label":"存在","english":"Exists","keywords":["exists","∃","运算 operator","符号 symbol"],"group":"symbols","latex":"\\exists"}
+{"command":"symbol:∄","label":"∄","english":"nexists","keywords":["nexists","∄","运算 operator","符号 symbol"],"group":"symbols","latex":"\\nexists"}
+{"command":"symbol:¬","label":"逻辑非","english":"Logical negation","keywords":["neg","¬","运算 operator","符号 symbol"],"group":"symbols","latex":"\\neg"}
+{"command":"symbol:∅","label":"空集","english":"Empty set","keywords":["emptyset","∅","运算 operator","符号 symbol"],"group":"symbols","latex":"\\emptyset"}
+{"command":"symbol:∠","label":"角","english":"Angle","keywords":["angle","∠","运算 operator","符号 symbol"],"group":"symbols","latex":"\\angle"}
+{"command":"symbol:∡","label":"∡","english":"measuredangle","keywords":["measuredangle","∡","运算 operator","符号 symbol"],"group":"symbols","latex":"\\measuredangle"}
+{"command":"symbol:□","label":"□","english":"square","keywords":["square","□","运算 operator","符号 symbol"],"group":"symbols","latex":"\\square"}
+{"command":"symbol:◇","label":"◇","english":"Diamond","keywords":["Diamond","◇","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Diamond"}
+{"command":"symbol:°","label":"角度","english":"Degree","keywords":["degree","°","运算 operator","符号 symbol"],"group":"symbols","latex":"\\degree"}
+{"command":"symbol:ℏ","label":"ℏ","english":"hbar","keywords":["hbar","ℏ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\hbar"}
+{"command":"symbol:ℓ","label":"ℓ","english":"ell","keywords":["ell","ℓ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ell"}
+{"command":"symbol:℘","label":"℘","english":"wp","keywords":["wp","℘","运算 operator","符号 symbol"],"group":"symbols","latex":"\\wp"}
+{"command":"symbol:ℜ","label":"ℜ","english":"Re","keywords":["Re","ℜ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Re"}
+{"command":"symbol:ℑ","label":"ℑ","english":"Im","keywords":["Im","ℑ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Im"}
+{"command":"symbol:ℵ","label":"ℵ","english":"aleph","keywords":["aleph","ℵ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\aleph"}
+{"command":"symbol:ℶ","label":"ℶ","english":"beth","keywords":["beth","ℶ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\beth"}
+{"command":"symbol:ı","label":"ı","english":"imath","keywords":["imath","ı","运算 operator","符号 symbol"],"group":"symbols","latex":"\\imath"}
+{"command":"symbol:ȷ","label":"ȷ","english":"jmath","keywords":["jmath","ȷ","运算 operator","符号 symbol"],"group":"symbols","latex":"\\jmath"}
+{"command":"symbol:′","label":"′","english":"prime","keywords":["prime","′","运算 operator","符号 symbol"],"group":"symbols","latex":"\\prime"}
+{"command":"symbol:\\","label":"\\","english":"backslash","keywords":["backslash","\\","运算 operator","符号 symbol"],"group":"symbols","latex":"\\backslash"}
+{"command":"symbol:⊤","label":"⊤","english":"top","keywords":["top","⊤","运算 operator","符号 symbol"],"group":"symbols","latex":"\\top"}
+{"command":"symbol:♭","label":"♭","english":"flat","keywords":["flat","♭","运算 operator","符号 symbol"],"group":"symbols","latex":"\\flat"}
+{"command":"symbol:♮","label":"♮","english":"natural","keywords":["natural","♮","运算 operator","符号 symbol"],"group":"symbols","latex":"\\natural"}
+{"command":"symbol:♯","label":"♯","english":"sharp","keywords":["sharp","♯","运算 operator","符号 symbol"],"group":"symbols","latex":"\\sharp"}
+{"command":"symbol:♣","label":"♣","english":"clubsuit","keywords":["clubsuit","♣","运算 operator","符号 symbol"],"group":"symbols","latex":"\\clubsuit"}
+{"command":"symbol:♢","label":"♢","english":"diamondsuit","keywords":["diamondsuit","♢","运算 operator","符号 symbol"],"group":"symbols","latex":"\\diamondsuit"}
+{"command":"symbol:♡","label":"♡","english":"heartsuit","keywords":["heartsuit","♡","运算 operator","符号 symbol"],"group":"symbols","latex":"\\heartsuit"}
+{"command":"symbol:♠","label":"♠","english":"spadesuit","keywords":["spadesuit","♠","运算 operator","符号 symbol"],"group":"symbols","latex":"\\spadesuit"}
+{"command":"symbol:√","label":"√","english":"surd","keywords":["surd","√","运算 operator","符号 symbol"],"group":"symbols","latex":"\\surd"}
+{"command":"symbol:∴","label":"∴","english":"therefore","keywords":["therefore","∴","运算 operator","符号 symbol"],"group":"symbols","latex":"\\therefore"}
+{"command":"symbol:∵","label":"∵","english":"because","keywords":["because","∵","运算 operator","符号 symbol"],"group":"symbols","latex":"\\because"}
+{"command":"symbol:…","label":"省略号","english":"Ellipsis","keywords":["ldots","…","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ldots"}
+{"command":"symbol:⋯","label":"居中省略号","english":"Centered ellipsis","keywords":["cdots","⋯","运算 operator","符号 symbol"],"group":"symbols","latex":"\\cdots"}
+{"command":"symbol:⋮","label":"竖省略号","english":"Vertical ellipsis","keywords":["vdots","⋮","运算 operator","符号 symbol"],"group":"symbols","latex":"\\vdots"}
+{"command":"symbol:⋱","label":"对角省略号","english":"Diagonal ellipsis","keywords":["ddots","⋱","运算 operator","符号 symbol"],"group":"symbols","latex":"\\ddots"}
+{"command":"symbol:{","label":"{","english":"lbrace","keywords":["lbrace","{","运算 operator","符号 symbol"],"group":"symbols","latex":"\\lbrace"}
+{"command":"symbol:}","label":"}","english":"rbrace","keywords":["rbrace","}","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rbrace"}
+{"command":"symbol:⟨","label":"⟨","english":"langle","keywords":["langle","⟨","运算 operator","符号 symbol"],"group":"symbols","latex":"\\langle"}
+{"command":"symbol:⟩","label":"⟩","english":"rangle","keywords":["rangle","⟩","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rangle"}
+{"command":"symbol:⌊","label":"⌊","english":"lfloor","keywords":["lfloor","⌊","运算 operator","符号 symbol"],"group":"symbols","latex":"\\lfloor"}
+{"command":"symbol:⌋","label":"⌋","english":"rfloor","keywords":["rfloor","⌋","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rfloor"}
+{"command":"symbol:⌈","label":"⌈","english":"lceil","keywords":["lceil","⌈","运算 operator","符号 symbol"],"group":"symbols","latex":"\\lceil"}
+{"command":"symbol:⌉","label":"⌉","english":"rceil","keywords":["rceil","⌉","运算 operator","符号 symbol"],"group":"symbols","latex":"\\rceil"}
+{"command":"symbol:|","label":"|","english":"vert","keywords":["vert","|","运算 operator","符号 symbol"],"group":"symbols","latex":"\\vert"}
+{"command":"symbol:‖","label":"‖","english":"Vert","keywords":["Vert","‖","运算 operator","符号 symbol"],"group":"symbols","latex":"\\Vert"}
+{"query":"","found":["fraction","square-root","cube-root","superscript","subscript","square","cube","nth-root","subsuperscript","reciprocal","derivative","partial-derivative","second-derivative","integral","definite-integral","integral-limits","double-integral","bounded-double-integral","double-integral-limits","triple-integral","bounded-triple-integral","triple-integral-limits","contour-integral","bounded-contour-integral","contour-integral-limits","surface-integral","bounded-surface-integral","surface-integral-limits","volume-integral","bounded-volume-integral","volume-integral-limits","summation","summation-bare","product","product-bare","coproduct","coproduct-bare","big-union","big-union-bare","big-intersection","big-intersection-bare","big-disjunction","big-disjunction-bare","big-conjunction","big-conjunction-bare","summation-side","product-side","limit","limit-zero","maximum","minimum","function-sin","function-cos","function-tan","function-cot","function-sec","function-csc","function-arcsin","function-arccos","function-arctan","function-sinh","function-cosh","function-tanh","function-coth","function-sech","function-csch","function-log","function-ln","function-lg","function-exp","function-sin-inverse","function-cos-inverse","function-tan-inverse","function-cot-inverse","function-sec-inverse","function-csc-inverse","function-sin-square","function-cos-square","log-base","hat","widehat","check","grave","acute","tilde","widetilde","breve","bar","overline","underline","vec","overrightarrow","overleftarrow","overleftrightarrow","dot","ddot","overbrace","underbrace","annotated-overbrace","annotated-underbrace","overset","underset","parentheses","brackets","braces","absolute-value","norm","angle-brackets","floor","ceiling","matrix-matrix","matrix-pmatrix","matrix-bmatrix","matrix-Bmatrix","matrix-vmatrix","matrix-Vmatrix","matrix-cases","arithmetic-sequence","geometric-sequence","arithmetic-series","geometric-series","sequence-sum","infinite-series","recurrence","fibonacci","sequence-limit","sequence-elements","quadratic-formula","binomial-square","difference-squares","pythagorean","circle-area","trigonometric-identity","integration-by-parts","fundamental-calculus","power-integral","euler-identity","mean","variance","normal-density","bayes","determinant-2x2","identity-matrix","piecewise-example","mass-energy","newton","ohm","symbol:α","symbol:β","symbol:γ","symbol:δ","symbol:ϵ","symbol:ε","symbol:ζ","symbol:η","symbol:θ","symbol:ϑ","symbol:ι","symbol:κ","symbol:ϰ","symbol:λ","symbol:μ","symbol:ν","symbol:ξ","symbol:ο","symbol:π","symbol:ϖ","symbol:ρ","symbol:ϱ","symbol:σ","symbol:ς","symbol:τ","symbol:υ","symbol:ϕ","symbol:φ","symbol:χ","symbol:ψ","symbol:ω","symbol:ϝ","symbol:Γ","symbol:Δ","symbol:Θ","symbol:Λ","symbol:Ξ","symbol:Π","symbol:Σ","symbol:Υ","symbol:Φ","symbol:Ψ","symbol:Ω","symbol:×","symbol:⋅","symbol:÷","symbol:±","symbol:∓","symbol:∗","symbol:⋆","symbol:∘","symbol:∙","symbol:⊕","symbol:⊖","symbol:⊗","symbol:⊘","symbol:⊙","symbol:∪","symbol:∩","symbol:⊔","symbol:⊓","symbol:⊎","symbol:∨","symbol:∧","symbol:∖","symbol:≀","symbol:⋄","symbol:△","symbol:▽","symbol:◃","symbol:▹","symbol:⨿","symbol:†","symbol:‡","symbol:⋉","symbol:⋊","symbol:⊞","symbol:⊠","symbol:≤","symbol:≥","symbol:≠","symbol:<","symbol:>","symbol:⩽","symbol:⩾","symbol:≪","symbol:≫","symbol:≡","symbol:∼","symbol:≃","symbol:≈","symbol:≊","symbol:≅","symbol:∝","symbol:≍","symbol:≐","symbol:≜","symbol:⊨","symbol:⊢","symbol:⊣","symbol:∣","symbol:∤","symbol:∥","symbol:∦","symbol:⊥","symbol:≺","symbol:≻","symbol:⪯","symbol:⪰","symbol:∈","symbol:∋","symbol:∉","symbol:⊂","symbol:⊃","symbol:⊆","symbol:⊇","symbol:⊊","symbol:⊋","symbol:⊈","symbol:⊉","symbol:⊑","symbol:⊒","symbol:≲","symbol:≳","symbol:≮","symbol:≯","symbol:≰","symbol:≱","symbol:≁","symbol:≇","symbol:⌣","symbol:⌢","symbol:⋈","symbol::","symbol:→","symbol:←","symbol:↔","symbol:⇒","symbol:⇐","symbol:⇔","symbol:⟶","symbol:⟵","symbol:⟷","symbol:⟹","symbol:⟸","symbol:⟺","symbol:↦","symbol:⟼","symbol:↑","symbol:↓","symbol:↕","symbol:⇑","symbol:⇓","symbol:⇕","symbol:↗","symbol:↘","symbol:↙","symbol:↖","symbol:↪","symbol:↩","symbol:⇀","symbol:↼","symbol:⇌","symbol:⇝","symbol:∞","symbol:∂","symbol:∇","symbol:∀","symbol:∃","symbol:∄","symbol:¬","symbol:∅","symbol:∠","symbol:∡","symbol:□","symbol:◇","symbol:°","symbol:ℏ","symbol:ℓ","symbol:℘","symbol:ℜ","symbol:ℑ","symbol:ℵ","symbol:ℶ","symbol:ı","symbol:ȷ","symbol:′","symbol:\\","symbol:⊤","symbol:♭","symbol:♮","symbol:♯","symbol:♣","symbol:♢","symbol:♡","symbol:♠","symbol:√","symbol:∴","symbol:∵","symbol:…","symbol:⋯","symbol:⋮","symbol:⋱","symbol:{","symbol:}","symbol:⟨","symbol:⟩","symbol:⌊","symbol:⌋","symbol:⌈","symbol:⌉","symbol:|","symbol:‖"]}
+{"query":"积分","found":["integral","definite-integral","integral-limits","double-integral","bounded-double-integral","double-integral-limits","triple-integral","bounded-triple-integral","triple-integral-limits","contour-integral","bounded-contour-integral","contour-integral-limits","surface-integral","bounded-surface-integral","surface-integral-limits","volume-integral","bounded-volume-integral","volume-integral-limits","integration-by-parts","fundamental-calculus","power-integral"]}
+{"query":"sin","found":["function-sin","function-cos","function-arcsin","function-arccos","function-sinh","function-cosh","function-sin-inverse","function-cos-inverse","function-sin-square","function-cos-square"]}
+{"query":"alpha","found":["symbol:α"]}
+{"query":"matrix 矩阵","found":["matrix-matrix","matrix-pmatrix","matrix-bmatrix","matrix-Bmatrix","matrix-vmatrix","matrix-Vmatrix","matrix-cases","identity-matrix"]}
+{"query":"数列 求和","found":["summation","arithmetic-series","geometric-series","sequence-sum"]}
+{"query":"∑","found":["summation","product","coproduct","big-union","big-intersection","big-disjunction","big-conjunction"]}
+{"query":"ROOT","found":["square-root","cube-root","nth-root"]}
+{"query":"大写","found":["symbol:Γ","symbol:Δ","symbol:Θ","symbol:Λ","symbol:Ξ","symbol:Π","symbol:Σ","symbol:Υ","symbol:Φ","symbol:Ψ","symbol:Ω"]}
+{"query":"没有这个","found":[]}
+{"categories":[["basic","分数、根式与角标"],["calculus","积分与微分"],["operators","求和与大型运算"],["functions","函数与对数"],["accents","重音与注释"],["delimiters","括号与取整"],["matrix","矩阵与分段"],["sequences","数列与级数"],["greek","希腊字母"],["symbols","运算与关系"],["common","常用公式"]]}

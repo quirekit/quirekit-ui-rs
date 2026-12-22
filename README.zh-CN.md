@@ -153,6 +153,7 @@ QuireKit 自己的原生文档编辑器，工具栏、对话框、菜单、批�
 | 面板 | [Dialog](https://design.quirekit.com/gpui/components/dialog/)、[Drawer](https://design.quirekit.com/gpui/components/drawer/)、[Popover](https://design.quirekit.com/gpui/components/popover/)、[Menu](https://design.quirekit.com/gpui/components/menu/)、[ContextMenu](https://design.quirekit.com/gpui/components/context-menu/)、[CommandPalette](https://design.quirekit.com/gpui/components/command-palette/)、[Inspector](https://design.quirekit.com/gpui/components/inspector/)、[FloatingPanel](https://design.quirekit.com/gpui/components/floating-panel/)、[Split](https://design.quirekit.com/gpui/components/splitter/) |
 | 反馈 | [Toast](https://design.quirekit.com/gpui/components/toast/)、[Alert](https://design.quirekit.com/gpui/components/alert/)、[Progress](https://design.quirekit.com/gpui/components/progress/)、[Skeleton](https://design.quirekit.com/gpui/components/skeleton/)、[Empty](https://design.quirekit.com/gpui/components/empty-state/)、[Tooltip](https://design.quirekit.com/gpui/components/tooltip/) |
 | 图片 | [Image](https://design.quirekit.com/gpui/components/image/)、[ImagePreview](https://design.quirekit.com/gpui/components/image-preview/)、[Carousel](https://design.quirekit.com/gpui/components/carousel/)、[Attachments](https://design.quirekit.com/gpui/components/attachments/) |
+| AI 对话 | [MessageList](https://design.quirekit.com/gpui/components/message-list/)、[Message](https://design.quirekit.com/gpui/components/message/)、[Composer](https://design.quirekit.com/gpui/components/composer/)、[MessageActions](https://design.quirekit.com/gpui/components/message-actions/)、[Confirmation](https://design.quirekit.com/gpui/components/confirmation/)、[Process](https://design.quirekit.com/gpui/components/process/)、[ChatControls](https://design.quirekit.com/gpui/components/chat-controls/) |
 
 数据由你的应用保存。组件接收当前值并显示出来，再把用户的操作告诉你。
 
@@ -161,7 +162,13 @@ QuireKit 自己的原生文档编辑器，工具栏、对话框、菜单、批�
   <img src="docs/images/comment-light.png" alt="组件目录中的批注页">
 </picture>
 
-这里不含文字编辑器、排版引擎和文件格式读写。
+这里不含文字编辑器和文件格式读写。旁边还有几个 crate：
+
+- `quirekit-chat` 画出与 AI 助手的对话：消息列表，思考、工具步骤、确认和提问等片段，回答的操作与版本，以及带提及和草稿的输入框。数据由你的应用给出，操作以事件报告，它本身不连接模型。
+- `quirekit-prose` 把 Markdown、代码和公式排成适合阅读的样子，回答还在生成时也能显示。
+- `quirekit-markdown` 是增量的 Markdown 解析器，支持 GFM 以及公式、脚注、容器等扩展语法。
+- `quirekit-math` 解析 LaTeX，在 LaTeX 与 Word OMML 之间转换，并排版公式。
+- `quirekit-text` 排版段落，支持中文的间距与两端对齐。
 
 ## 可以核对的细节
 
@@ -297,7 +304,7 @@ fn use_system_language(tag: &str, cx: &mut App) {
 cargo run -p quirekit-gallery -- --docs
 ```
 
-加上 `--english` 以英文启动。去掉 `--docs` 会先打开一个组合使用多种组件的示例，`--compact` 打开手机大小的窗口。语言和主题都可以在右上角切换。
+对话组件和 Markdown 阅读的页面用 `cargo run -p quirekit-chat-gallery -- --docs` 打开。加上 `--english` 以英文启动。去掉 `--docs` 会先打开一个组合使用多种组件的示例，`--compact` 打开手机大小的窗口。语言和主题都可以在右上角切换。
 
 组件目录也能在浏览器里运行。构建后打开 <http://localhost:8473/>：
 
@@ -350,4 +357,4 @@ cargo test --locked --workspace
 
 ## 许可
 
-[MIT](LICENSE)。图标大多来自 Lucide，见[第三方声明](crates/quirekit-ui/THIRD_PARTY_NOTICES.md)。GPUI 和 GPUI Kit 有各自的许可。
+[MIT](LICENSE)。图标大多来自 Lucide，见[第三方声明](crates/quirekit-ui/THIRD_PARTY_NOTICES.md)。GPUI 和 GPUI Kit 有各自的许可。`quirekit-markdown` 与 `quirekit-math` 在各自的 `NOTICE.md` 里写明所依据的项目，许可文本放在旁边；`vendor/parley` 是修改过的 parley，按它自己的许可使用。

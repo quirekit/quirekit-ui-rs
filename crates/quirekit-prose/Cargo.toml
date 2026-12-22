@@ -1,0 +1,22 @@
+[package]
+name = "quirekit-prose"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT"
+authors = ["Wang Yishuai (王一帅)"]
+description = "Formatted Markdown, code and formulas for reading in GPUI, kept up to date while the text streams in"
+repository = "https://github.com/quirekit/quirekit-ui-rs"
+
+[dependencies]
+gpui-kit.workspace = true
+quirekit-markdown.workspace = true
+quirekit-math.workspace = true
+quirekit-text.workspace = true
+quirekit-ui.workspace = true
+unicode-segmentation = "1"
+
+# Language grammars are C sources, which need the full iPhone SDK to build and no browser runs.
+[target.'cfg(not(any(target_os = "ios", target_family = "wasm")))'.dependencies]
+gpui-kit = { workspace = true, features = ["tree-sitter", "tree-sitter-rust", "tree-sitter-javascript", "tree-sitter-typescript", "tree-sitter-python", "tree-sitter-bash"] }
+tree-sitter = "0.27.3"

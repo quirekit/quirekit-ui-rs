@@ -2,7 +2,7 @@
 pub mod language;
 pub mod pointer;
 
-use crate::Gallery;
+use crate::{Extension, Gallery};
 use gpui_kit::{
     App, Entity, TestAppContext, Window, WindowHandle, base::Root, prelude::*, px, size,
     test::TestWindowExt,
@@ -113,8 +113,11 @@ pub fn pages_show_all_sections(cx: &mut TestAppContext, of: impl Fn(&str) -> boo
 }
 
 /// The text of every page in both languages, for pages outside the window.
-pub fn guide_data() -> serde_json::Value {
+pub fn guide_data(extension: Option<&'static Extension>) -> serde_json::Value {
     let mut cx = TestAppContext::single();
+    if let Some(extension) = extension {
+        cx.update(|cx| crate::extend(extension, cx));
+    }
     let (handle, gallery) = open_gallery(&mut cx, 1060., 800.);
     cx.update_window(handle.into(), |_, window, cx| {
         gallery.update(cx, |gallery, cx| gallery.open_guide(window, cx));

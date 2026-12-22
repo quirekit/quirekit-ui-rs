@@ -1,0 +1,16 @@
+[package]
+name = "quirekit-text"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT"
+authors = ["Wang Yishuai (王一帅)"]
+description = "Paragraph layout on parley: fonts, line breaking, Chinese spacing and justification"
+repository = "https://github.com/quirekit/quirekit-ui-rs"
+
+[dependencies]
+encoding_rs = "0.8"
+parley = { version = "0.14", features = ["complex-scripts"] }
+read-fonts = "0.47"
+skrifa = "0.50"
+unicode-segmentation = "1"

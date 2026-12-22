@@ -1,6 +1,7 @@
 [workspace]
-members = ["crates/quirekit-ui", "apps/gallery", "apps/gallery-web"]
+members = ["crates/quirekit-ui", "crates/quirekit-text", "crates/quirekit-math", "crates/quirekit-markdown", "crates/quirekit-prose", "crates/quirekit-chat", "apps/gallery", "apps/gallery-web", "apps/chat"]
 resolver = "3"
+exclude = ["vendor/parley"]
 
 [workspace.package]
 edition = "2024"
@@ -9,7 +10,13 @@ publish = false
 
 [workspace.dependencies]
 gpui-kit = { version = "1.0.0", default-features = false, features = ["gpui-pre", "component", "assets"] }
+quirekit-chat = { path = "crates/quirekit-chat" }
+quirekit-chat-gallery = { path = "apps/chat" }
 quirekit-gallery = { path = "apps/gallery" }
+quirekit-markdown = { path = "crates/quirekit-markdown" }
+quirekit-math = { path = "crates/quirekit-math" }
+quirekit-prose = { path = "crates/quirekit-prose" }
+quirekit-text = { path = "crates/quirekit-text" }
 quirekit-ui = { path = "crates/quirekit-ui" }
 
 [profile.dev]
@@ -29,3 +36,7 @@ codegen-units = 1
 panic = "abort"
 # wasm-bindgen reads the features of the code from a section that a full strip removes.
 strip = "debuginfo"
+
+# parley with Chinese line layout: automatic CJK/Latin spacing and justification between ideographs.
+[patch.crates-io]
+parley = { path = "vendor/parley" }

@@ -153,6 +153,7 @@ A selection by purpose. The [documentation](https://design.quirekit.com/en/gpui/
 | Panels | [Dialog](https://design.quirekit.com/en/gpui/components/dialog/), [Drawer](https://design.quirekit.com/en/gpui/components/drawer/), [Popover](https://design.quirekit.com/en/gpui/components/popover/), [Menu](https://design.quirekit.com/en/gpui/components/menu/), [ContextMenu](https://design.quirekit.com/en/gpui/components/context-menu/), [CommandPalette](https://design.quirekit.com/en/gpui/components/command-palette/), [Inspector](https://design.quirekit.com/en/gpui/components/inspector/), [FloatingPanel](https://design.quirekit.com/en/gpui/components/floating-panel/), [Split](https://design.quirekit.com/en/gpui/components/splitter/) |
 | Feedback | [Toast](https://design.quirekit.com/en/gpui/components/toast/), [Alert](https://design.quirekit.com/en/gpui/components/alert/), [Progress](https://design.quirekit.com/en/gpui/components/progress/), [Skeleton](https://design.quirekit.com/en/gpui/components/skeleton/), [Empty](https://design.quirekit.com/en/gpui/components/empty-state/), [Tooltip](https://design.quirekit.com/en/gpui/components/tooltip/) |
 | Images | [Image](https://design.quirekit.com/en/gpui/components/image/), [ImagePreview](https://design.quirekit.com/en/gpui/components/image-preview/), [Carousel](https://design.quirekit.com/en/gpui/components/carousel/), [Attachments](https://design.quirekit.com/en/gpui/components/attachments/) |
+| AI chat | [MessageList](https://design.quirekit.com/en/gpui/components/message-list/), [Message](https://design.quirekit.com/en/gpui/components/message/), [Composer](https://design.quirekit.com/en/gpui/components/composer/), [MessageActions](https://design.quirekit.com/en/gpui/components/message-actions/), [Confirmation](https://design.quirekit.com/en/gpui/components/confirmation/), [Process](https://design.quirekit.com/en/gpui/components/process/), [ChatControls](https://design.quirekit.com/en/gpui/components/chat-controls/) |
 
 Your application keeps the values. A component receives the current value, draws it, and reports what the person did.
 
@@ -161,7 +162,13 @@ Your application keeps the values. A component receives the current value, draws
   <img src="docs/images/comment-light.png" alt="The gallery page of the comment component">
 </picture>
 
-It does not include a text editor, a layout engine or file formats.
+It does not include a text editor or file formats. A few crates beside it go further:
+
+- `quirekit-chat` draws the conversation with an AI assistant: the message list, parts such as thinking, tool steps, confirmations and questions, actions and versions of an answer, and a composer with mentions and drafts. Your application gives the data and receives events; nothing in it talks to a model.
+- `quirekit-prose` lays out Markdown, code and formulas for reading, also while an answer is still arriving.
+- `quirekit-markdown` is an incremental Markdown parser with GFM and extensions such as formulas, footnotes and containers.
+- `quirekit-math` parses LaTeX, converts between LaTeX and Word OMML, and lays out formulas.
+- `quirekit-text` lays out paragraphs, with spacing and justification for Chinese.
 
 ## What you can check
 
@@ -297,7 +304,7 @@ The gallery shows every component with working examples, its parameters and its 
 cargo run -p quirekit-gallery -- --docs --english
 ```
 
-Leave out `--docs` to start with a sample that uses the components together. `--compact` opens a window the size of a phone. Language and theme can be switched at the top right.
+The pages of the chat components and of Markdown reading come with `cargo run -p quirekit-chat-gallery -- --docs --english`. Leave out `--docs` to start with a sample that uses the components together. `--compact` opens a window the size of a phone. Language and theme can be switched at the top right.
 
 The gallery also runs in a browser. Build it, then open <http://localhost:8473/>:
 
@@ -350,4 +357,4 @@ The interface may still change between releases. Anything under `quirekit_ui::in
 
 ## License
 
-[MIT](LICENSE). Most icons come from Lucide; see the [third-party notices](crates/quirekit-ui/THIRD_PARTY_NOTICES.md). GPUI and GPUI Kit have their own licenses.
+[MIT](LICENSE). Most icons come from Lucide; see the [third-party notices](crates/quirekit-ui/THIRD_PARTY_NOTICES.md). GPUI and GPUI Kit have their own licenses. `quirekit-markdown` and `quirekit-math` name the work they draw on in their `NOTICE.md`, with its licenses beside it, and `vendor/parley` is a changed copy of parley under its own license.
